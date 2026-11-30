@@ -144,12 +144,30 @@ function MenuLink({ item, compact = false }: { item: NavItem; compact?: boolean 
 const MENU_CARD =
   'flex overflow-hidden rounded-2xl border border-line bg-white text-text shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55),0_0_0_1px_rgb(13_17_80/0.06)]';
 
-/** The section name, written sideways down a dropdown's left edge. */
-function MenuStrip({ text }: { text: string }) {
+/** Height of each stacked letter, in font sizes: capitals are 0.7em tall, so this leaves a small gap. */
+const STRIP_LETTER = 1.05;
+
+/**
+ * The section name down a dropdown's left edge: upright letters stacked close together, read from the top,
+ * in the middle of the strip. Medium size (26px; the taller Training menu a little bigger), smaller only
+ * when a short strip needs it to fit (100cqh is the strip's height, less 1.5rem for a little space at each end).
+ */
+function MenuStrip({ text, size = 26 }: { text: string; size?: number }) {
   return (
-    <div aria-hidden className="flex w-12 shrink-0 items-center justify-center bg-brand">
-      <span className="rotate-180 font-mono text-[11px] font-semibold uppercase tracking-[0.35em] text-white [writing-mode:vertical-rl]">
-        {text}
+    <div
+      aria-hidden
+      className="flex w-12 shrink-0 flex-col items-center justify-center overflow-hidden bg-brand [container-type:size]"
+    >
+      <span
+        className="flex flex-col items-center font-mono font-semibold uppercase text-white"
+        style={{
+          fontSize: `min(${size}px, calc((100cqh - 1.5rem) / ${(text.length * STRIP_LETTER).toFixed(2)}))`,
+          lineHeight: STRIP_LETTER,
+        }}
+      >
+        {[...text].map((letter, index) => (
+          <span key={index}>{letter}</span>
+        ))}
       </span>
     </div>
   );
@@ -176,7 +194,7 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
   return (
     <div className="flex items-start gap-2">
       <div className={cn(MENU_CARD, 'shrink-0')}>
-        <MenuStrip text={group.strip} />
+        <MenuStrip text={group.strip} size={32} />
         <ul className="w-60 space-y-0.5 p-2">
           {group.categories.map((category, index) => (
             <li key={category.label}>
