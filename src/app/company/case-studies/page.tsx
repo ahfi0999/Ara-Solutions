@@ -13,6 +13,7 @@ import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { LogoMarquee } from '@/components/home/LogoMarquee';
 import { ALUMNI_HEIGHT } from '@/components/home/Clientele';
+import { Testimonials } from '@/components/home/Testimonials';
 
 export const metadata: Metadata = {
   title: 'Case Studies',
@@ -172,6 +173,8 @@ export default function CaseStudiesPage() {
           </div>
         </Container>
       </section>
+
+      <Testimonials />
 
       <ClosingCta
         title="Hiring, or building your career?"
