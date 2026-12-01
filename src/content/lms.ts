@@ -41,5 +41,18 @@ export const lmsFeatures = [
 
 export type LmsFeatureKey = (typeof lmsFeatures)[number]['key'];
 
+/**
+ * Career support included with every program, as the course pages and FAQs already say: resume and LinkedIn
+ * help, mock interviews, interview preparation and placement assistance (which does not guarantee a job).
+ */
+export const careerIncluded = [
+  { key: 'mock', short: 'Mock Interviews' },
+  { key: 'prep', short: 'Interview Preparation' },
+  { key: 'resume', short: 'Resume and LinkedIn Help' },
+  { key: 'placement', short: 'Placement Assistance' },
+] as const;
+
+export type CareerKey = (typeof careerIncluded)[number]['key'];
+
 export const lmsIntro =
   'Every Program Runs on Our Own Learning Platform: Join Live Classes, Catch up on Recordings and Track Your Progress in One Place.';

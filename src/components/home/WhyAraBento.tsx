@@ -113,7 +113,7 @@ function SupportScene(props: SceneProps) {
                   minute: '2-digit',
                   timeZone: z.zone,
                 }).format(now)
-              : '--:--'}
+              : '\u00a0'}
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-300">
             <span className="relative flex size-1.5">
@@ -194,7 +194,7 @@ function VerificationScene(props: SceneProps) {
   );
 }
 
-/** Global hubs: Hyderabad connected to clients in the UK & Europe and the USA. */
+/** Reach: our Hyderabad team connected to clients in the USA and the UK, and recruitment across Europe. */
 function HubsScene(props: SceneProps) {
   const { from, to } = useScene(props);
   const nodes = [
@@ -592,7 +592,9 @@ export function WhyAraBento() {
           <span className="flex size-11 items-center justify-center rounded-xl bg-white/[0.08] text-brand-300">
             <Globe2 aria-hidden className="size-5" />
           </span>
-          <h3 className="mt-5 text-xl font-semibold tracking-tight">Global Hubs: US, EU and Asia</h3>
+          <h3 className="mt-5 text-xl font-semibold tracking-tight">
+            From Hyderabad to the USA, UK and Europe
+          </h3>
           <p className="mt-2 leading-relaxed text-white/65">
             {`Based in ${site.address.city}, with Clients in India, the USA and the UK, and Recruitment Coverage Across European Markets.`}
           </p>

@@ -87,7 +87,7 @@ Its page, menu entries, enquiry option and sitemap entry are generated automatic
 ```
 src/
   app/                  routes: home, services/[slug], training-placement, training-placement/[slug],
-                        company/about, company/approach, company/case-studies, careers, contact, privacy,
+                        company/about (also Our Approach and Case Studies), careers, contact, privacy,
                         api/enquiry, sitemap, robots, opengraph-image, not-found
   content/              all site content (single source of truth)
   components/

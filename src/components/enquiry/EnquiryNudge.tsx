@@ -15,7 +15,7 @@ import { useEnquiry, type OpenOptions } from './EnquiryProvider';
  */
 const SKIP_PAGES = ['/contact/', '/careers/', '/privacy/'];
 
-/** What the pop-up says depends on the page: a course, a staffing service, training in general, or anything. */
+/** What the pop-up is about depends on the page (its name for screen readers, and the course or service sent). */
 function optionsFor(pathname: string): OpenOptions {
   const [, section, slug] = pathname.split('/');
   if (section === 'training-placement') {
@@ -23,25 +23,20 @@ function optionsFor(pathname: string): OpenOptions {
     return program
       ? {
           title: `Questions About the ${program.shortName} Course?`,
-          intro:
-            'Leave Your Details and an Advisor Will Call You Back About the Syllabus, Batches and Placement Support.',
           interest: program.slug,
         }
       : {
           title: 'Need Help Choosing a Course?',
-          intro: 'Leave Your Details and an Advisor Will Call You Back to Help You Pick the Right Course.',
         };
   }
   if (section === 'services') {
     return {
       title: 'Hiring? Tell Us What You Need',
-      intro: 'Leave Your Details and Our Staffing Team Will Call You Back.',
       interest: (slug && getService(slug)?.slug) || undefined,
     };
   }
   return {
     title: 'Can We Help?',
-    intro: 'Leave Your Details and We Will Call You Back, for Hiring or for Training.',
   };
 }
 

@@ -14,6 +14,7 @@ import {
 } from '@/components/services/ServiceSections';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { Clientele } from '@/components/home/Clientele';
+import { Faq } from '@/components/home/Faq';
 import { Container, SectionHeading } from '@/components/ui/Section';
 import { shareImage } from '@/lib/share-image';
 
@@ -70,6 +71,17 @@ export default async function ServicePage({ params }: Props) {
         <EngagementComparison highlight={service.slug} />
       )}
       <Clientele alumni={false} className="border-t border-line" />
+      <div className="border-t border-line">
+        <Faq
+          scene="pinboard"
+          items={service.faqs}
+          title={
+            <>
+              Questions About <em>{service.shortName}</em>
+            </>
+          }
+        />
+      </div>
       <ClosingCta defaultInterest={service.slug} title={service.closing.title} intro={service.closing.text} />
       <section className="py-20 sm:py-24">
         <Container>

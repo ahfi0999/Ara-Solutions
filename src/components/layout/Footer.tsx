@@ -5,7 +5,11 @@ import { navigation, isGroup } from '@/content/navigation';
 import { site } from '@/content/site';
 import { Container } from '@/components/ui/Section';
 
-const extraCompanyLinks = [
+/** The About Us column: the page, its two parts, then the other company pages. */
+const aboutLinks = [
+  { label: 'About ARA Solutions', href: '/company/about/' },
+  { label: 'Our Approach', href: '/company/about/#our-approach' },
+  { label: 'Case Studies', href: '/company/about/#case-studies' },
   { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Privacy Notice', href: '/privacy/' },
@@ -14,14 +18,16 @@ const extraCompanyLinks = [
 export function Footer() {
   const year = new Date().getFullYear();
   // A menu with categories (Training) lists its categories here, not every course in them.
-  const columns = navigation.filter(isGroup).map((group) => ({
-    title: group.label,
-    links: [
-      ...(group.categories?.map(({ label, href }) => ({ label, href })) ?? group.items),
-      ...(group.footer ? [group.footer] : []),
-      ...(group.label === 'Company' ? extraCompanyLinks : []),
-    ],
-  }));
+  const columns = [
+    ...navigation.filter(isGroup).map((group) => ({
+      title: group.label,
+      links: [
+        ...(group.categories?.map(({ label, href }) => ({ label, href })) ?? group.items),
+        ...(group.footer ? [group.footer] : []),
+      ],
+    })),
+    { title: 'About Us', links: aboutLinks },
+  ];
 
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
@@ -93,8 +99,8 @@ export function Footer() {
           <div className="space-y-1">
             <p>© {year} ARA Solutions. All Rights Reserved.</p>
             <p className="text-[12px] text-white/35">
-              Salesforce, ServiceNow and Workday Are Trademarks of Their Respective Owners. ARA Solutions Is an Independent
-              Training Provider.
+              Salesforce, ServiceNow and Workday Are Trademarks of Their Respective Owners. ARA Solutions Is
+              an Independent Training Provider.
             </p>
           </div>
           <p className="font-mono text-[12px] uppercase tracking-[0.18em]">{site.tagline}</p>

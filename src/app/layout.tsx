@@ -104,7 +104,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       className={`${geist.variable} ${geistMono.variable} ${instrument.variable} ${kalam.variable}`}
     >
-      <body className="font-sans">
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before React
+          loads; this ignores those on <body> itself only, everything inside is still checked. */}
+      <body className="font-sans" suppressHydrationWarning>
         <script
           type="application/ld+json"
           // Static, trusted content defined above.

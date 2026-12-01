@@ -16,7 +16,8 @@ import { Button } from '@/components/ui/Button';
 import { snoozeNudge } from '@/lib/visit-memory';
 import { EnquiryForm } from './EnquiryForm';
 
-export type OpenOptions = { interest?: string; title?: string; intro?: string };
+/** `title` names the pop-up for screen readers (what the visitor came about); it is not shown. */
+export type OpenOptions = { interest?: string; title?: string };
 type EnquiryContextValue = { open: (options?: OpenOptions) => void };
 
 const EnquiryContext = createContext<EnquiryContextValue | null>(null);
@@ -62,32 +63,21 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
       {children}
       <dialog
         ref={dialogRef}
-        aria-labelledby={options.title ? 'enquiry-title' : 'enquiry-label'}
+        aria-label={options.title ?? 'Request a Callback'}
         onClick={(event) => event.target === dialogRef.current && close()}
-        className="m-auto w-[min(560px,calc(100%-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl bg-paper p-0 text-text shadow-lift backdrop:bg-ink/70 backdrop:backdrop-blur-sm open:animate-[dialog-in_0.25s_ease-out]"
+        className="m-auto w-[min(420px,calc(100%-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl bg-paper p-0 text-text shadow-lift backdrop:bg-ink/70 backdrop:backdrop-blur-sm open:animate-[dialog-in_0.25s_ease-out]"
       >
-        <div className="relative p-6 sm:p-8">
+        {/* Just the short form: no heading or intro, so it stays small. */}
+        <div className="relative p-5 sm:p-6">
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-canvas hover:text-text"
+            className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-canvas hover:text-text"
           >
             <X className="size-5" aria-hidden />
           </button>
-          <p id="enquiry-label" className="font-mono text-[12px] uppercase tracking-[0.18em] text-brand">
-            Talk to Us
-          </p>
-          {/* A button may name what the visitor came about (e.g. a course); there is no generic heading. */}
-          {options.title && (
-            <h2 id="enquiry-title" className="mt-2 pr-10 text-2xl font-semibold tracking-tight">
-              {options.title}
-            </h2>
-          )}
-          {options.intro && <p className="mt-2 pr-10 text-muted">{options.intro}</p>}
-          <div className="mt-6">
-            <EnquiryForm key={formKey} defaultInterest={options.interest} compact onDone={close} />
-          </div>
+          <EnquiryForm key={formKey} defaultInterest={options.interest} compact onDone={close} />
         </div>
       </dialog>
     </EnquiryContext.Provider>

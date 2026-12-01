@@ -24,16 +24,22 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
   );
 }
 
-/** FAQ section. `classroom`: the questions beside a chalkboard where a teacher shows each answer (FaqClassroom). */
+/**
+ * FAQ section. `classroom`: the questions beside a chalkboard where a teacher shows each answer;
+ * `scene="pinboard"`: beside a recruiter's pinboard instead (FaqClassroom).
+ */
 export function Faq({
   items,
   title,
   classroom = false,
+  scene,
 }: {
   items: readonly { q: string; a: string }[];
   title?: React.ReactNode;
   classroom?: boolean;
+  scene?: 'chalkboard' | 'pinboard';
 }) {
+  const board = scene ?? (classroom ? 'chalkboard' : undefined);
   const heading = (
     <SectionHeading
       eyebrow="FAQ"
@@ -47,13 +53,13 @@ export function Faq({
       intro="Can't Find What You're Looking for? Call or WhatsApp Us and We'll Help."
     />
   );
-  if (classroom) {
+  if (board) {
     return (
       <section id="faq" className="py-20 sm:py-28">
         <Container>
           {heading}
           <div className="mt-12">
-            <FaqClassroom items={items} />
+            <FaqClassroom items={items} scene={board} />
           </div>
         </Container>
       </section>

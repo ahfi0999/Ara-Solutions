@@ -14,29 +14,29 @@ const pages: Record<string, PageSeo> = {
       'ARA Solutions Connects Growing Businesses with the Right Talent While Helping Aspiring Professionals Build in-Demand Technology Skills Through Practical Training, Hands-on Learning, and Placement Assistance.',
   },
   '/services/': {
-    title: 'IT & Non-IT Recruitment & Staffing Services',
+    title: 'IT & Non-IT Staffing Services in Hyderabad',
     description:
-      'ARA Solutions provides IT & Non-IT recruitment, fulltime staffing, Corp-to-Corp staffing and international hiring solutions for growing businesses.',
+      'IT and non-IT staffing from Hyderabad: fulltime, contract (C2C), RPO and international hiring. Profiles in 2 to 4 hours. Talk to ARA Solutions.',
   },
   '/services/corp-to-corp/': {
-    title: 'Corp-to-Corp (C2C) Staffing in Hyderabad',
+    title: 'Contract IT Staffing (C2C) in Hyderabad',
     description:
-      "Access skilled IT consultants through ARA Solutions' Corp-to-Corp (C2C) staffing in Hyderabad. Flexible vendor-to-vendor hiring for specialized project skills.",
+      'Contract IT staffing through C2C: vetted consultants for projects and niche skills, often deployed within 3 to 5 business days. ARA Solutions, Hyderabad.',
   },
   '/services/fulltime-staffing/': {
-    title: 'Fulltime Staffing (IT & Non-IT) in Hyderabad',
+    title: 'Fulltime IT & Non-IT Staffing in Hyderabad',
     description:
-      'ARA Solutions provides IT and Non-IT fulltime staffing in Hyderabad. Hire qualified professionals across technology, sales, HR, finance and operations.',
+      'Permanent IT and non-IT hiring from Hyderabad. ARA Solutions assesses skills, behaviour and fit, and stays with each hire through joining.',
   },
   '/services/rpo/': {
-    title: 'Recruitment Process Outsourcing (RPO) in Hyderabad',
+    title: 'RPO Recruitment Outsourcing in Hyderabad',
     description:
-      "ARA Solutions' RPO services give growing businesses a dedicated recruitment team in Hyderabad, with custom SLAs, candidate screening and verification.",
+      'Recruitment process outsourcing from Hyderabad: a dedicated recruiting team, custom SLAs and transparent reporting. Talk to ARA Solutions.',
   },
   '/services/international-consulting/': {
-    title: 'International Recruitment Services in Hyderabad',
+    title: 'International Recruitment in Hyderabad',
     description:
-      'ARA Solutions supports international hiring with IT & Non-IT talent sourcing, candidate screening, background verification and cross-border recruitment coordination.',
+      'Hire across the US, UK, Europe and India. ARA Solutions sources, screens and verifies candidates before the offer. Talk to our Hyderabad team.',
   },
   '/training-placement/': {
     title: 'IT Training & Placement in Hyderabad',

@@ -1,6 +1,11 @@
+import { site } from './site';
+
 /**
- * ARA Solutions IT staffing and workforce services.
- * Content follows ARA's original website pages for each service.
+ * ARA Solutions IT staffing and workforce services (the Staffing menu).
+ * Wording follows the client's "Services Pages v2" content pack (December 2026), adapted to the site's
+ * sections and Title Case. Left out on purpose until ARA confirms them: tax-form names (W-9 / GST),
+ * "statutory compliance", cost-per-hire savings, "junior to leadership" and markets beyond the US, UK,
+ * Europe and India.
  */
 
 export type ServiceSlug = 'corp-to-corp' | 'fulltime-staffing' | 'rpo' | 'international-consulting';
@@ -33,172 +38,290 @@ export type Service = {
     tags?: string[];
   };
   closing: { title: string; text: string };
+  /** Questions people ask about this service (shown on the recruiter pinboard). */
+  faqs: { q: string; a: string }[];
 };
 
 export const services: Service[] = [
   {
     slug: 'fulltime-staffing',
     image: '/images/services/fulltime-staffing.jpg',
-    imageAlt: 'Recruiter shaking hands with a new hire, full-time staffing by ARA Solutions',
+    imageAlt: 'Recruiter shaking hands with a new hire, fulltime staffing by ARA Solutions',
     name: 'Fulltime Staffing (IT & Non-IT)',
     shortName: 'Fulltime Staffing',
     menuText: 'Permanent IT and Non-IT Hires',
-    badge: 'Permanent Talent Acquisition',
-    headline: 'Fulltime Staffing',
+    badge: 'Permanent Hiring',
+    headline: 'Fulltime IT and Non-IT Staffing in Hyderabad',
     summary:
-      'Permanent Engineering and Leadership Hires, Measured by Long-Term Team Retention, Technical Capability and Cultural Performance, Not Just Offer Signing.',
-    cta: 'Initiate a Search',
+      'Permanent Hires Who Stay, Grow and Perform. We Find, Assess and Place Permanent Talent for Companies in India, the USA and the UK.',
+    cta: 'Start Your Search',
     promises: [
       {
-        title: 'Retention-Focused',
-        text: 'Candidates Chosen for Adaptability, Values and Context, Beyond Keyword Matches.',
+        title: 'Hires Chosen for the Long Term',
+        text: 'We Look at Adaptability, Values and Context, Not Just Keyword Matches.',
       },
-      { title: 'Quality Shortlists', text: 'Save Valuable Panel Hours with Meticulously Vetted Shortlists.' },
       {
-        title: 'Placement Support',
-        text: 'A True Recruitment Partnership with Follow-Through and Joining Support.',
+        title: 'Shortlists Worth Your Panel’s Time',
+        text: 'Profiles Are Screened Before You See Them, so Your Interviewers Spend Their Time Deciding, Not Filtering.',
+      },
+      {
+        title: 'Follow-Through After Joining',
+        text: 'We Support the Offer and Joining, and Stay in Touch Through the Early Months.',
       },
     ],
     story: {
       eyebrow: 'Long-term impact',
-      title: 'A Permanent Hire Is an Investment',
+      title: 'What a Wrong Hire Costs',
       paragraphs: [
-        'A Permanent Hire Is an Investment in Your Company’s Culture, Institutional Knowledge and Long-Term Capability. The Cost of Getting It Wrong, in Lost Productivity, Team Disruption and the Expense of Re-Recruiting, Is Higher Than Ever.',
-        'ARA Solutions Manages the Permanent Search Process from Discovery Through Placement with the Rigour a Long-Term Commitment Deserves. We Qualify Candidates Thoroughly on Capability, Culture and Readiness, and Stay Involved Through the Crucial Early Months.',
+        'A Permanent Hire Shapes Your Culture, Your Knowledge and Your Capability for Years. When It Goes Wrong, You Pay Three Times.',
+        'That Is Why We Qualify Candidates on Capability, Culture and Readiness Before We Submit Them, and Stay Involved Through the Early Months.',
       ],
       points: [
-        { title: 'Team Disruption', text: 'A Bad Hire Impacts Performance and Morale' },
-        { title: 'Higher Costs', text: 'Re-Hiring, Training and Lost Productivity' },
-        { title: 'Time Lost', text: 'Sets Back Critical Goals' },
+        { title: 'Your Team Is Disrupted', text: 'Work Is Redistributed and Morale Dips' },
+        { title: 'You Pay Again', text: 'Rehiring Costs Money, and Lost Output Adds up' },
+        { title: 'You Lose Time', text: 'Critical Goals Slip While the Seat Is Empty' },
       ],
     },
     pillars: {
       eyebrow: 'Our methodology',
-      title: 'Our Permanent Search Methodology',
+      title: 'How We Find a Good Permanent Hire',
       items: [
         {
-          title: 'Targeted Permanent Search',
-          text: 'We Build the Candidate Profile Around Your Actual Role Context, Team Culture, Leadership Style and Strategic Business Goals.',
+          title: 'Built Around Your Role',
+          text: 'We Build the Candidate Profile Around the Skills, the Team, Your Leadership Style and the Goals of the Hire.',
         },
         {
-          title: 'Qualification & Interviews',
-          text: 'Rigorous Screening Before Any Candidate Reaches Your Desk, Filtering for Technical Depth, Communication and Mutual Commitment.',
+          title: 'Screened Before You See Them',
+          text: 'Technical Depth, Communication, Experience and Fit Are Checked Before a Profile Reaches You.',
         },
         {
-          title: 'Sustainable Fit',
-          text: 'We Measure Success by Retention and Long-Term Performance, Not Just Offer Acceptance.',
+          title: 'Measured by Retention',
+          text: 'We Measure Success by Retention and Long-Term Performance, Not by Offers Accepted, and Follow up on Ramp-up After Joining.',
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'How we hire',
+      title: 'How We Run a Permanent Search',
+      steps: [
+        {
+          title: 'Understand the Role',
+          text: 'The Skills, the Team, Your Leadership Style and the Goals of the Hire.',
+        },
+        {
+          title: 'Source',
+          text: 'From Our Own Database and the Open Market, in Parallel. Database Profiles Can Reach You in 2 to 4 Hours; Open-Market Candidates Are Fully Assessed Within 48 Hours.',
+        },
+        { title: 'Screen', text: 'Technical Depth, Communication, Experience and Fit.' },
+        { title: 'First Interview', text: 'A Recruiter-Led L1 Interview, Recorded and Shared with You.' },
+        {
+          title: 'Verify',
+          text: 'Employment, Education and Identity, Plus Background, Reference and Compliance Checks.',
+        },
+        { title: 'Submit', text: 'A Shortlist with Our Notes on Each Person.' },
+        {
+          title: 'Interview, Offer and Join',
+          text: 'We Coordinate Your Interviews, Support the Offer and Stay in Touch After Joining.',
         },
       ],
     },
     closing: {
-      title: 'Start Your Search',
-      text: 'Tell Us About the Role You Need to Fill. We’ll Outline Our Candidate Pipeline and Timeline.',
+      title: 'Hiring a Permanent Team Member?',
+      text: 'Tell Us the Role, the Skills and When You Need the Person. We’ll Call You Back with a Shortlist Plan and Timeline.',
     },
+    faqs: [
+      {
+        q: 'How Long Does It Take to Fill a Permanent Role?',
+        a: 'Profiles from Our Own Database Can Reach You in 2 to 4 Hours, and Open-Market Candidates Are Fully Assessed Within 48 Hours. The Full Time to Hire Also Depends on the Role, Candidates’ Notice Periods and How Quickly Your Panel Can Interview.',
+      },
+      {
+        q: 'What Do You Need from Me to Start?',
+        a: 'The Role, the Skills That Matter Most, the Team and Location, the Level and Salary Range, and When You Need the Person. You Can Share These on a Call or Through the Form.',
+      },
+      {
+        q: 'What Do Your Checks Cover?',
+        a: 'Technical Depth, Communication and Cultural Fit, a Recorded First Interview That We Share with You, and Verification of Employment, Education and Identity. We Also Run Reference and Compliance Checks.',
+      },
+      {
+        q: 'Do You Hire for Leadership and Non-IT Roles?',
+        a: 'Yes. We Hire for Leadership Roles, and for Non-IT Functions Such as Sales, HR, Finance, Operations and Customer Success as Well as IT.',
+      },
+      {
+        q: 'Will I See the Candidate Before My Own Interview?',
+        a: 'Yes. You Receive a Shortlist with Our Notes on Each Person, and the Recording of Their First Interview.',
+      },
+      {
+        q: 'What Happens After the Person Joins?',
+        a: 'We Support Joining and Ramp-up, and Follow up in the Early Months on How the Hire Is Settling in.',
+      },
+      {
+        q: 'Can You Also Provide Contract Talent or Run All Our Recruiting?',
+        a: 'Yes. Contract Staffing Brings in Specialists for a Project, and Recruitment Process Outsourcing Gives You a Dedicated Recruiting Team.',
+      },
+    ],
   },
   {
     slug: 'corp-to-corp',
     image: '/images/services/corp-to-corp.jpg',
-    imageAlt: 'IT consultants with tablets in a data centre, corp-to-corp staffing by ARA Solutions',
-    name: 'Contract Staffing',
-    shortName: 'Contract Staffing',
+    imageAlt: 'IT consultants with tablets in a data centre, contract staffing (C2C) by ARA Solutions',
+    name: 'Contract Staffing (C2C)',
+    shortName: 'Contract Staffing (C2C)',
     menuText: 'Contract Experts for Project Needs',
-    badge: 'Agile Project Staffing Model',
-    headline: 'Contract Staffing',
+    badge: 'Contract Talent for Projects',
+    headline: 'Contract IT Staffing (C2C) in Hyderabad',
     summary:
-      'Flexible Consultant Engagement. Niche Technical Skills Deployed on Demand. Built for Enterprise Project Velocity Without Overhead.',
+      'Contract Specialists, Deployed in Days. Vetted Consultants for Projects and Niche Skills, Often Deployed Within 3 to 5 Business Days.',
     cta: 'Request Contract Talent',
     promises: [
       {
         title: 'Deployment Speed',
-        text: 'Rapid Contractor Matching from Pre-Cleared, Active Contract Engineers Across Niche Tech Stacks.',
+        text: 'Matched from Consultants Already Active in the Market Across Niche Stacks, so You Are Not Waiting on a Long Search.',
       },
       {
-        title: 'Statutory Compliance',
-        text: 'Clean Vendor-to-Vendor Master Service Agreements (MSAs) and Verified W9 / GST Paperwork.',
+        title: 'Clear Paperwork',
+        text: 'A Vendor-to-Vendor Agreement and Checked Documents for Every Engagement.',
       },
       {
-        title: 'Flexible Engagements',
-        text: 'Scale Engineering Pods up or Down Smoothly as Project Milestones Conclude.',
+        title: 'Flexible Capacity',
+        text: 'Add Consultants as a Project Starts and Release Them as Milestones Close, Without Adding Permanent Headcount.',
       },
     ],
     story: {
       eyebrow: 'On-demand expertise',
-      title: 'Specialists Who Contribute from Day One',
+      title: 'When Contract Staffing Is the Right Call',
       paragraphs: [
-        'When a Critical Project Demands Specialised Expertise, Such as an Enterprise Migration, a Security Audit or a Sudden Surge in Engineering Workload, You Need Professionals Who Can Contribute from Day One, Under an Engagement Structure That Matches the Project’s Scope.',
-        'Our Corp-to-Corp Model Connects You with Vetted Consultants Through Compliant, Structured Vendor-to-Vendor Arrangements, Keeping Overhead Low, Deployment Fast and Accountability Clear.',
+        'Choose Contract Staffing When an Enterprise Migration, a Security Audit or a Product Launch Needs Specialists Now, When Your Workload Spikes, or When You Need a Niche Skill for a Defined Project Rather Than a Permanent Role.',
+        'In a C2C Engagement the Consultant Is Engaged Through a Vendor-to-Vendor Agreement, Not as Your Employee. You Get the Skill Without Adding to Your Permanent Headcount.',
       ],
       points: [
-        { title: 'Skilled Experts', text: 'Ready to Contribute from Day One' },
-        { title: 'Compliant & Structured', text: 'Vendor-to-Vendor Made Simple' },
-        { title: 'Faster Project Delivery', text: 'Keep Your Momentum' },
+        { title: 'A Project Needs Specialists Now', text: 'Migrations, Security Audits, Product Launches' },
+        { title: 'Your Workload Spikes', text: 'More Work Than Your Team Can Absorb' },
+        { title: 'A Niche Skill for a Defined Period', text: 'Not a Permanent Role' },
+        { title: 'Your Headcount Is Capped', text: 'But the Work Is Not' },
       ],
     },
     pillars: {
-      eyebrow: 'Workforce architecture',
+      eyebrow: 'How C2C works',
       title: 'The C2C Model at a Glance',
       items: [
         {
-          title: 'Search Approach',
-          text: 'Fast, Targeted Sourcing for Specific Skill Requirements, Niche Tech Stacks and Aggressive Project Timelines.',
+          title: 'Targeted Sourcing',
+          text: 'Search and Screening for the Exact Skill, Stack and Timeline You Need.',
         },
         {
-          title: 'Core Support',
-          text: 'Vendor Coordination, Thorough Rate Negotiations, Onboarding Logistics and Strict Statutory Compliance.',
+          title: 'One Point of Contact',
+          text: 'We Handle Vendor Coordination and Rate Negotiation for You.',
         },
         {
-          title: 'Best Suited For',
-          text: 'Projects with Fixed Scopes, Specialised Skill Gaps, Sudden Workload Surges or Variable Workforce Needs.',
+          title: 'Ready to Start',
+          text: 'We Handle the Onboarding Logistics, so the Consultant Can Begin on the Agreed Date.',
         },
         {
-          title: 'Business Value',
-          text: 'Access High-Calibre Expertise Immediately Without the Long-Term Overhead or Commitments of a Permanent Hire.',
+          title: 'Checked Paperwork',
+          text: 'We Check the Documents the Agreement Needs Before the Consultant Starts.',
+        },
+      ],
+    },
+    process: {
+      eyebrow: 'How we place a contractor',
+      title: 'From Requirement to Start Date',
+      intro:
+        'Skills We Place Include Salesforce, ServiceNow, Workday, AI and Data, Cloud and DevOps, Cybersecurity, Full Stack and QA. If Your Stack Isn’t Listed, Ask Us.',
+      steps: [
+        { title: 'Share Your Need', text: 'The Skills, Stack, Project Length, Location and Start Date.' },
+        {
+          title: 'We Match',
+          text: 'From Contract Consultants Active in the Market, and from the Open Market Where Needed.',
+        },
+        {
+          title: 'Screen and First Interview',
+          text: 'Skills and Experience Are Checked, and a Recruiter-Led L1 Interview Is Recorded and Shared with You.',
+        },
+        {
+          title: 'Verify',
+          text: 'Identity, Employment and Education, Plus the Documents for the Agreement.',
+        },
+        { title: 'You Interview', text: 'We Schedule Your Panel and Collect Feedback.' },
+        {
+          title: 'Onboard',
+          text: 'We Coordinate the Agreement, Rate and Start Date, Often Within 3 to 5 Business Days.',
         },
       ],
     },
     closing: {
       title: 'Need Specialists for Your Next Project?',
-      text: 'Tell Us the Skills and Timeline. If Your Requirement Is Permanent, Our Fulltime Staffing Service Offers End-to-End Recruitment with Retention Support.',
+      text: 'Share the Skills and Timeline, and We’ll Come Back with a Shortlist Plan. If Your Requirement Is Permanent, Our Fulltime Staffing Service Can Help.',
     },
+    faqs: [
+      {
+        q: 'What Does C2C Mean?',
+        a: 'C2C Stands for Corp-to-Corp, Also Called Vendor-to-Vendor. The Consultant Is Engaged Through a Business-to-Business Agreement, Not as an Employee of Your Company.',
+      },
+      {
+        q: 'How Quickly Can a Consultant Start?',
+        a: 'Often Within 3 to 5 Business Days, Depending on the Skill, Availability and How Fast Your Panel Interviews.',
+      },
+      {
+        q: 'What Does “Vetted” Mean Here?',
+        a: 'We Screen Skills and Experience, Run a Recorded First Interview That We Share with You, and Verify Identity, Employment and Education Before You See a Profile.',
+      },
+      {
+        q: 'Who Handles the Paperwork?',
+        a: 'We Coordinate the Vendor-to-Vendor Agreement, Check the Documents It Needs, and Handle Vendor Coordination and Onboarding Logistics.',
+      },
+      {
+        q: 'Can I Scale the Team up and Down?',
+        a: 'Yes. Engagements Are Scoped by Project Milestone, so You Can Add Consultants as Work Starts and Release Them as It Ends.',
+      },
+      {
+        q: 'Can You Place Consultants for Roles in the USA and the UK?',
+        a: 'We Recruit for Clients in India, the USA and the UK. Tell Us the Location and We’ll Confirm What We Can Support.',
+      },
+      {
+        q: 'Do You Also Hire Permanent Staff?',
+        a: 'Yes. Our Fulltime Staffing Service Finds, Assesses and Places Permanent Hires, and Stays in Touch After Joining.',
+      },
+    ],
   },
   {
     slug: 'rpo',
     image: '/images/services/rpo.jpg',
-    imageAlt: 'Recruitment team working together on laptops, recruitment process outsourcing by ARA Solutions',
+    imageAlt:
+      'Recruitment team working together on laptops, recruitment process outsourcing by ARA Solutions',
     name: 'Recruitment Process Outsourcing (RPO)',
     shortName: 'Recruitment Process Outsourcing',
     menuText: 'A Dedicated Recruiting Team for You',
-    badge: 'Scalable Embedded Talent Engine',
-    headline: 'Recruitment Process Outsourcing (RPO)',
+    badge: 'A Dedicated Recruiting Team',
+    headline: 'Recruitment Process Outsourcing (RPO) in Hyderabad',
     summary:
-      'A Dedicated Recruitment Engine Embedded into Your Workflow. Custom SLAs, Rigorous Candidate Verification and Elastic Sourcing for High-Growth Enterprises.',
+      'A Recruiting Team That Works as Part of Yours. We Run Your Hiring End to End with a Dedicated Team, Service Levels You Set and Reporting You Can Read.',
     cta: 'Request an RPO Consultation',
     promises: [
       {
-        title: 'Lower Cost per Hire',
-        text: 'Reduce Agency Fees Through Unified, Dedicated Recruitment Pods.',
+        title: 'One Team Instead of Many Agencies',
+        text: 'Bring Your Agency Spend into a Single Dedicated Team.',
       },
       {
-        title: 'Hiring Throughput',
-        text: 'Scalable Sourcing That Flexes with Product Launch Cycles and Hiring Surges.',
+        title: 'Capacity That Scales',
+        text: 'Add Recruiting Capacity for Product Launches and Hiring Surges, and Reduce It When They End.',
       },
       {
-        title: 'SLA Tracking',
-        text: 'Clear Metrics Across Time-to-Fill, Interview Feedback Turnaround and Offer Closures.',
+        title: 'Service Levels You Can Check',
+        text: 'We Track Time-to-Fill, Interview Feedback Turnaround and Offer Closure.',
       },
     ],
     story: {
-      eyebrow: 'Recruitment trends',
-      title: 'Why Teams Outsource Recruitment',
+      eyebrow: 'Why outsource recruiting',
+      title: 'Why Companies Outsource Recruiting',
       paragraphs: [
-        'Managing Recruitment Internally During Periods of Growth or High-Volume Hiring Pulls Hiring Managers Away from Their Core Work, Stretches Internal HR Thin, and Often Leads to Compromised Hiring Decisions Under Timeline Pressure.',
-        'ARA Solutions RPO Gives You a Dedicated Recruitment Engine, Embedded Within Your Workflow, Aligned with Your Culture and Operating Under Clear SLAs. We Manage the Process End to End so Your Team Can Focus on Making the Final Decision.',
+        'When a Company Grows Quickly, Hiring Managers Spend Their Days Screening Instead of Building. HR Is Stretched, Candidates Wait, and Decisions Get Rushed.',
+        'RPO Takes the Process off Your Plate, from Planning to Joining Day, and Your Managers Make Only the Final Decision. Your Team Stays in Control of Who Gets Hired.',
       ],
       points: [
-        { title: 'Dedicated Talent Partner', text: 'Senior Talent Partner and Technical Sourcers' },
-        { title: 'Weekly Calibration', text: 'Custom SLAs with Velocity Reporting' },
-        { title: 'Your Tools', text: 'Works Inside Your Slack, Teams and ATS' },
-        { title: 'No Long-Term Lock-in', text: 'Scale Recruitment Pods up or Down on Demand' },
+        { title: 'A Dedicated Team', text: 'A Senior Talent Partner and Technical Sourcers' },
+        { title: 'Weekly Calibration', text: 'Custom Service Levels with Velocity Reporting' },
+        { title: 'Your Tools, Your Process', text: 'Works Inside Your Slack, Teams and ATS' },
+        { title: 'No Long-Term Lock-in', text: 'Recruiting Capacity Goes up or Down on Demand' },
       ],
     },
     pillars: {
@@ -206,43 +329,42 @@ export const services: Service[] = [
       title: 'An Extension of Your Team',
       items: [
         {
+          title: 'We Work Alongside Your People',
+          text: 'We Partner with Your Talent Leaders, Hiring Managers and HR, and Do Not Replace Them.',
+        },
+        {
           title: 'Scalable Capacity',
-          text: 'Ramp Recruitment Capacity up or Down to Match Seasonality and Hiring Surges Without Adding Permanent Internal Payroll.',
+          text: 'Cover Seasonal or Surge Hiring Without Adding Permanent Payroll.',
         },
         {
-          title: 'Consistent Candidate Experience',
-          text: 'A Structured, Responsive Hiring Process That Protects and Elevates Your Employer Brand with Every Applicant.',
-        },
-        {
-          title: 'An Extension, Not a Replacement',
-          text: 'We Work Alongside Your Internal Talent Leaders, Hiring Managers and HR Business Partners, Not in Competition with Them.',
+          title: 'A Consistent Candidate Experience',
+          text: 'Candidates Hear from Us Quickly and Often, and the Experience Supports Your Employer Brand.',
         },
       ],
     },
     process: {
-      eyebrow: 'Execution rigour',
-      title: 'The 5-Stage RPO Delivery Framework',
-      intro: 'A Structured, Outcome-Driven Approach to Help You Hire Faster, Smarter and at Scale.',
+      eyebrow: 'How RPO runs',
+      title: 'Five Stages, from Plan to Joining Day',
       steps: [
         {
           title: 'Plan',
-          text: 'Define Hiring Volume, Role Competencies, SLAs, Calibration Metrics and Target Timelines.',
+          text: 'We Agree Hiring Volume, Role Requirements, Service Levels, Metrics and Timelines.',
         },
         {
           title: 'Source',
-          text: 'Deploy Dedicated Sourcing Channels Across Active and Passive Talent Pools in Target Markets.',
+          text: 'Dedicated Sourcing Across Active and Passive Candidate Pools in Your Target Markets.',
         },
         {
           title: 'Screen',
-          text: 'Structured Behavioural Screens, Technical Pre-Evaluations and Preliminary Compensation Checks.',
+          text: 'Behavioural and Technical Pre-Evaluations, Plus Preliminary Compensation Checks.',
         },
         {
           title: 'Coordinate',
-          text: 'Panel Schedules, Candidate Status Communication and Tight Post-Interview Feedback Loops.',
+          text: 'We Schedule Panels, Keep Candidates Informed and Run Tight Feedback Loops.',
         },
         {
           title: 'Support',
-          text: 'Offer Facilitation, Pre-Joining Touchpoints, Credential Verification and Joining-Day Assurance.',
+          text: 'We Facilitate Offers, Stay in Touch Before Joining, Verify Credentials and Support Joining Day.',
         },
       ],
       tags: [
@@ -253,68 +375,106 @@ export const services: Service[] = [
       ],
     },
     closing: {
-      title: 'Explore RPO for Your Team',
-      text: 'Whether You Need Recruitment Support for a Business Unit, a Hiring Surge or Your Entire Organisation, Let’s Talk About the Right Model.',
+      title: 'Ready to Scale Your Hiring?',
+      text: 'Tell Us What You Hire for and How Many Roles. We’ll Call You Back to Plan the Service Levels and the Team.',
     },
+    faqs: [
+      {
+        q: 'What Is RPO?',
+        a: 'Recruitment Process Outsourcing Means a Dedicated External Team Runs Some or All of Your Recruiting, from Planning to Joining, Working Inside Your Tools and to Your Service Levels.',
+      },
+      {
+        q: 'How Is RPO Different from Using a Staffing Agency?',
+        a: 'An Agency Fills One Role at a Time. An RPO Team Is Dedicated to Your Hiring, Learns Your Teams and Standards, Reports Against Agreed Service Levels and Works as an Extension of Your Own Recruiting.',
+      },
+      {
+        q: 'When Is RPO the Right Choice?',
+        a: 'When You Hire Continuously or in Volume, When Your Recruiters or Hiring Managers Are Stretched, When You Want Predictable Reporting, or When You Want Fewer Agencies to Manage. For One or Two Roles, Fulltime Staffing Usually Fits Better.',
+      },
+      {
+        q: 'Will You Replace Our HR Team?',
+        a: 'No. We Work Alongside Your Talent Leaders and HR Partners. Your Team Stays in Control of Who Is Hired.',
+      },
+      {
+        q: 'Which Tools Do You Work in?',
+        a: 'The Tools You Already Use, Including Slack, Teams and Your Applicant Tracking System (ATS).',
+      },
+      {
+        q: 'How Do You Report Progress?',
+        a: 'Through Weekly Calibration and Pipeline Reporting, Measured Against Service Levels Such as Time-to-Fill, Interview Feedback Turnaround and Offer Closure.',
+      },
+      {
+        q: 'Can We Scale the Team up or Down?',
+        a: 'Yes. There Is No Long-Term Lock-in, and Recruiting Capacity Goes up or Down on Demand.',
+      },
+      {
+        q: 'Do You Recruit for IT and Non-IT Roles?',
+        a: 'Yes. See the Staffing Services Page for the Roles We Hire for.',
+      },
+      {
+        q: 'What Do You Need to Get Started?',
+        a: 'The Roles You Hire for, Your Expected Volume, the Service Levels and Metrics You Want, and Your Timelines. We’ll Propose a Plan.',
+      },
+    ],
   },
   {
     slug: 'international-consulting',
     image: '/images/services/international-consulting.jpg',
-    imageAlt: 'Globe showing countries, international consulting by ARA Solutions',
-    name: 'International Consulting',
-    shortName: 'International Consulting',
+    imageAlt: 'Globe showing countries, international recruitment by ARA Solutions',
+    name: 'International Recruitment',
+    shortName: 'International Recruitment',
     menuText: 'Verified Global Talent',
-    badge: 'Cross-Border Global Mobility & Verification',
-    headline: 'International Consulting',
+    badge: 'Cross-Border Hiring',
+    headline: 'International Recruitment: US, UK, Europe and India',
     summary:
-      'Connecting Enterprise Teams with Global Engineering Talent Across the US, UK, Europe and India. Compliant Cross-Border Hiring, Rigorous Credential Verification and Zero Offer-Stage Ambiguity.',
-    cta: 'Request International Consultation',
+      'Cross-Border Hiring, Verified Before the Offer. We Connect Your Team with IT and Non-IT Talent Across the US, UK, Europe and India, and Check Every Candidate Before an Offer Is Made.',
+    cta: 'Request an International Consultation',
     promises: [
       {
-        title: 'Global Delivery Reach',
-        text: 'Cross-Market Sourcing Networks Across the US, UK, Middle East and Indian GCC Tech Corridors.',
+        title: 'Sourcing Where the Skill Is',
+        text: 'Searches Built Around Where the Talent Is, Across the US, UK, Europe and India.',
       },
       {
-        title: 'Pre-Offer Credential Checks',
-        text: 'Employment Verification, Identity Screening, Academic Credential Audits and Statutory Clearances.',
+        title: 'Verification Before the Offer',
+        text: 'Employment, Education, Identity, References and, Where the Law Allows, a Background Check.',
       },
       {
-        title: 'Compliance & Mobility Advisory',
-        text: 'Onboarding Logistics, Time-Zone Alignment and Tax Compliance Coordination.',
+        title: 'Coordination Across Time Zones',
+        text: 'Scheduling, Follow-ups and Candidate Communication Across Countries.',
       },
     ],
     story: {
-      eyebrow: 'Global talent advantage',
-      title: 'Capability Beyond Your Immediate Geography',
+      eyebrow: 'Global talent',
+      title: 'Hiring Beyond Your Own Country',
       paragraphs: [
-        'We Identify, Engage and Assess Talent Across International Markets for Clients Who Need Capability Beyond Their Immediate Geography, and Advise on Engagement Structures, Local Compensation Benchmarks and Cross-Border Compliance.',
-        'Before an Offer Is Made, We Verify What Matters: Employment History, Education, Identity, Background, References and Professional Certifications.',
+        'We Identify, Engage and Assess Talent in the Markets Where the Skill Is, for Clients Who Need Capability Beyond Their Own Country.',
+        'Hiring Across Borders Raises a Practical Question: How Will the Person Be Engaged? The Usual Routes Are an Employer of Record (EOR), a Direct Contract or a Local Subsidiary. We Do Not Give Legal, Tax or Immigration Advice, so We Work Alongside Your Own Advisers and EOR Partner, and Share Local Compensation Benchmarks to Help You Plan the Offer.',
       ],
       points: [
-        { title: 'Cross-Market Sourcing', text: 'Talent Mapping Across the US, UK, EU and India' },
-        { title: 'Consulting Support', text: 'EOR, Direct Contract or Local Subsidiary Advice' },
-        { title: 'Candidate Coordination', text: 'Across Time Zones and Cultural Contexts' },
+        { title: 'Cross-Market Sourcing', text: 'Across the US, UK, Europe and India' },
+        { title: 'Candidate Coordination', text: 'Across Time Zones and Working Cultures' },
+        { title: 'Alongside Your Advisers', text: 'Legal, Tax and Visa Advice Stays with Them' },
       ],
     },
     pillars: {
       eyebrow: 'Verification',
-      title: 'Protect Your Next Hire Before They Start',
+      title: 'What We Verify Before an Offer',
       items: [
         {
           title: 'Employment History & Tenure',
-          text: 'Verify Previous Employment Records, Job Titles, Tenure and Key Responsibilities.',
+          text: 'Previous Employment Records, Job Titles, Tenure and Key Responsibilities.',
         },
         {
           title: 'Educational Credentials',
-          text: 'Validate Qualifications, Degrees, Institutions and Year of Completion Directly from Source.',
+          text: 'Qualifications, Degrees, Institutions and Year of Completion.',
         },
         {
           title: 'Identity & Address',
-          text: 'Confirm Candidate Identity and Current and Permanent Address with Reliable Checks.',
+          text: 'The Candidate’s Identity, and Their Current and Permanent Address.',
         },
         {
-          title: 'Criminal Background Check',
-          text: 'Screen for Criminal Records as per Local and International Compliance Standards.',
+          title: 'Background Check',
+          text: 'A Criminal Background Check, with the Candidate’s Written Consent and Under Local Law.',
         },
         {
           title: 'Supervisory References',
@@ -322,43 +482,125 @@ export const services: Service[] = [
         },
         {
           title: 'Professional Certifications',
-          text: 'Verify Industry Certifications, Licences and Memberships for Authenticity.',
+          text: 'Industry Certifications, Licences and Memberships. Which Checks Apply Depends on the Role and the Country.',
         },
       ],
     },
     process: {
       eyebrow: 'How it works',
-      title: 'The Cross-Border Sourcing Lifecycle',
+      title: 'How an International Search Works',
       steps: [
         {
           title: 'Source',
-          text: 'Map and Engage Talent Across Target International Markets and Specialised Professional Networks.',
+          text: 'We Map and Engage Talent Across the Target Markets and Specialist Networks.',
         },
         {
           title: 'Assess',
-          text: 'Screen for Technical Competence, Communication Fluency and Readiness for Cross-Border Collaboration.',
+          text: 'Screening for Technical Skill, Communication and Readiness to Work Across Borders.',
+        },
+        {
+          title: 'Verify',
+          text: 'Pre-Offer Checks on Employment, Education, Identity, References and More.',
         },
         {
           title: 'Coordinate',
-          text: 'Manage Interview Schedules Across Multiple Time Zones with Responsive Communication at Every Step.',
+          text: 'Interviews Scheduled Across Time Zones, with Feedback Collected After Each Round.',
         },
         {
           title: 'Engage',
-          text: 'Support the Offer, Contract Structure and Onboarding Transition for Lasting Success.',
+          text: 'We Support the Offer and the Move into the New Role, Alongside Your Advisers.',
         },
       ],
       tags: [
-        'Time-Zone Alignment',
-        'Cross-Border Compliance',
-        'Market Compensation Intelligence',
-        'Transition Management',
+        'Time-Zone Coordination',
+        'Pre-Offer Verification',
+        'Local Compensation Benchmarks',
+        'Transition Support',
       ],
     },
     closing: {
       title: 'Hiring Across Borders?',
-      text: 'Whether You Need Background Check Support on an Active Candidate or Guidance on International Sourcing, We’re Ready to Help.',
+      text: 'Tell Us the Role, the Market and the Timeline. We’ll Call You Back with a Plan.',
     },
+    faqs: [
+      {
+        q: 'Which Countries Do You Recruit in?',
+        a: 'The US, UK, Europe and India, Depending on the Role. Tell Us the Role and the Country, and We’ll Confirm What We Can Support.',
+      },
+      {
+        q: 'What Do You Check Before an Offer Is Made?',
+        a: 'Employment History, Education, Identity and Address, Supervisory References and Professional Certifications, Plus a Criminal Background Check with the Candidate’s Written Consent and Under Local Law. Which Checks Apply Depends on the Role and the Country.',
+      },
+      {
+        q: 'Do You Help with Visas or Work Permits?',
+        a: 'No. We Do Not Give Immigration, Visa, Legal or Tax Advice. We Can Work Alongside Your Own Advisers.',
+      },
+      {
+        q: 'Can You Help Us Decide How to Engage Someone Abroad?',
+        a: 'We Work Alongside Your Legal, Tax and EOR Partners and Share Local Compensation Benchmarks. The Choice of Structure, and Any Legal or Tax Advice, Stays with You and Your Advisers.',
+      },
+      {
+        q: 'How Do You Handle Different Time Zones?',
+        a: 'We Schedule Interviews and Follow-ups Across Time Zones, so Candidates and Your Panel Are Not Left Waiting.',
+      },
+      {
+        q: 'Is This for Permanent or Contract Roles?',
+        a: 'Both. Fulltime Staffing Covers Permanent Hires, and Contract Staffing Covers Project Specialists.',
+      },
+      {
+        q: 'What Do You Need from Me to Start?',
+        a: 'The Role, the Skills, the Target Country, the Working Model (Onsite, Hybrid or Remote), the Number of Positions and Your Timeline.',
+      },
+    ],
   },
+];
+
+/** Questions about staffing in general (the Staffing page, on the recruiter pinboard). */
+export const staffingFaqs = [
+  {
+    q: 'What Staffing Services Does ARA Solutions Offer?',
+    a: 'Fulltime Staffing, Contract Staffing (C2C), Recruitment Process Outsourcing (RPO) and International Recruitment, for IT and Non-IT Roles.',
+  },
+  {
+    q: 'Do You Hire for Non-IT Roles Too?',
+    a: 'Yes. As Well as IT, We Recruit for Corporate Functions Such as HR, Finance and Administration, for Healthcare and Engineering, and for Commerce and Operations.',
+  },
+  {
+    q: 'How Fast Can You Send Profiles?',
+    a: 'Profiles from Our Own Database Can Reach You in 2 to 4 Hours, and Open-Market Candidates Are Fully Assessed Within 48 Hours. Contract Consultants Are Often Deployed Within 3 to 5 Business Days, Depending on the Skill and Your Interview Process.',
+  },
+  {
+    q: 'What Checks Do You Run Before a Profile Reaches Me?',
+    a: 'We Screen Skills and Experience, Run a Recruiter-Led First Interview That We Record and Share with You, and Verify Employment, Education and Identity.',
+  },
+  {
+    q: 'Can You Handle Specialised or Bulk Hiring?',
+    a: 'Yes. Send Us the Skills, Experience, Location, Number of Positions and Timeline, and We’ll Propose a Plan. For Continuous or High-Volume Hiring, Recruitment Process Outsourcing Usually Fits Best.',
+  },
+  {
+    q: 'What Is the Difference Between Fulltime and Contract Staffing?',
+    a: 'Fulltime Staffing Places a Permanent Employee on Your Payroll. Contract Staffing Brings in a Vetted Consultant for a Defined Project or Period, Through a Vendor-to-Vendor Agreement, Without Adding to Your Permanent Headcount.',
+  },
+  {
+    q: 'Do You Hire Internationally?',
+    a: 'Yes. International Recruitment Covers the US, UK, Europe and India, Depending on the Role. We Do Not Give Immigration, Visa, Legal or Tax Advice.',
+  },
+  {
+    q: 'Where Are You Based, and Who Do You Serve?',
+    a: 'We Are Based in Hyderabad and Recruit for Clients in India, the USA and the UK.',
+  },
+  {
+    q: 'How Do We Get Started?',
+    a: `Call or WhatsApp ${site.phone}, or Fill in the Form Below. Tell Us the Role, Skills, Number of Positions and When You Need Them, and We’ll Call You Back with a Plan and Timeline.`,
+  },
+];
+
+/** "Which one fits you?": the situation, and the service to start with. */
+export const serviceFit: { situation: string; slug: ServiceSlug }[] = [
+  { situation: 'You Need a Permanent Team Member for a Core Role', slug: 'fulltime-staffing' },
+  { situation: 'A Project Needs a Specialist Soon, for a Defined Period', slug: 'corp-to-corp' },
+  { situation: 'You Are Hiring in Volume, or Your Recruiters Are Stretched', slug: 'rpo' },
+  { situation: 'The Talent You Need Is in Another Country', slug: 'international-consulting' },
 ];
 
 export const getService = (slug: string) => services.find((service) => service.slug === slug);
