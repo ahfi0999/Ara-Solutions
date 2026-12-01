@@ -424,7 +424,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           {program.careers && (
             <>
               <h3 className="mt-12 text-xl font-semibold tracking-tight">Salary Snapshot</h3>
-              <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-paper">
+              <div className="mt-5 overflow-x-auto overflow-y-hidden rounded-2xl border border-line bg-paper [scrollbar-width:none]">
                 <table className="w-full min-w-[480px] text-left">
                   <caption className="sr-only">
                     {program.careers?.field ?? program.shortName} Salaries in India

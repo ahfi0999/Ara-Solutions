@@ -199,6 +199,7 @@ export default async function ProgramPage({ params }: Props) {
       <AlumniMarquee className="border-y border-line bg-paper" />
       <Journey />
       <Faq
+        classroom
         items={faqs}
         title={
           program.about ? (

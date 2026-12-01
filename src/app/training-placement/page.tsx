@@ -375,6 +375,7 @@ export default function TrainingPlacementPage() {
       <AlumniMarquee className="border-b border-line bg-paper" />
       <Journey eyebrow="How training and placement work" />
       <Faq
+        classroom
         items={page.faqs}
         title={
           <>
