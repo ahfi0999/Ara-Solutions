@@ -5,7 +5,7 @@ import { Container, SectionHeading } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 
 const GROUP_LABEL: Record<Testimonial['group'], string> = {
-  client: 'Hiring client',
+  client: 'Hiring Client',
   learner: 'Learner',
 };
 
@@ -36,7 +36,7 @@ export function Testimonials() {
           eyebrow="Testimonials"
           title={
             <>
-              What clients and learners <em>say</em>
+              What Clients and Learners <em>Say</em>
             </>
           }
         />
