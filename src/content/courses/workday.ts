@@ -28,7 +28,7 @@ export const workdayCourses: Program<WorkdayCourseSlug>[] = [
       'A Workday HCM Consultant Sets up the System Large Companies Use to Hire, Pay and Manage Their People. This Workday HCM Training in Hyderabad Goes Beyond Walking Through Screens: You Build an Organisation, Configure a Hire Business Process, Secure It, Load Workers with EIB and Deliver the Headcount Reports HR Leaders Use.',
     prerequisites: 'No Prior Workday Experience Needed. HR, Payroll or IT Experience Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -277,7 +277,7 @@ export const workdayCourses: Program<WorkdayCourseSlug>[] = [
       },
       {
         q: 'Are the Workday HCM Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Do I Need HR Experience?',
@@ -340,7 +340,7 @@ export const workdayCourses: Program<WorkdayCourseSlug>[] = [
     prerequisites:
       'No Prior Workday Experience Needed. Accounting or Finance Knowledge (Commerce, CA, CMA or Finance Roles) Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -614,7 +614,7 @@ export const workdayCourses: Program<WorkdayCourseSlug>[] = [
       },
       {
         q: 'Are the Workday Finance Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Will I Practise Workday Finance on a Tenant?',
@@ -661,7 +661,7 @@ export const workdayCourses: Program<WorkdayCourseSlug>[] = [
     prerequisites:
       'Some Technical Background Helps, Such as XML, SQL or Programming Basics. No Prior Workday Experience Needed.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Taught in the Course (XML, XSLT, APIs)',
       location: 'Hyderabad',
     },
@@ -939,7 +939,7 @@ export const workdayCourses: Program<WorkdayCourseSlug>[] = [
       },
       {
         q: 'Are the Workday Integration Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Will I Practise Workday Studio on a Tenant?',

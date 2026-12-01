@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { CheckCircle2, Loader2, MessageCircle, Phone } from 'lucide-react';
-import { BACKGROUNDS, INTERESTS, enquirySummary, validateEnquiry, type FieldErrors } from '@/lib/enquiry';
+import { INTERESTS, enquirySummary, validateEnquiry, type FieldErrors } from '@/lib/enquiry';
 import { lineFor, staffingLine, trainingLine, whatsappLink, type ContactLine } from '@/content/site';
 import { cn } from '@/lib/cn';
 import { markEnquirySent } from '@/lib/visit-memory';
@@ -47,7 +47,8 @@ function Field({
 /**
  * Enquiry / callback form. Posts to /api/enquiry. When online delivery isn't configured
  * (or fails), it says so and offers to send the same details on WhatsApp.
- * `compact`: the pop-up's short form, one column with name, phone and email only, and the consent box ticked.
+ * Every form is the short one: name, phone and an optional email, with the consent box ticked.
+ * `compact`: one column (the pop-up); otherwise name and phone sit side by side on wider screens.
  */
 export function EnquiryForm({
   defaultInterest = '',
@@ -229,24 +230,6 @@ export function EnquiryForm({
           className={invalid('email')}
         />
       </Field>
-      {/* Who is asking, when no button or page has already said what the visitor came about (not in the pop-up). */}
-      {!defaultInterest && !compact && (
-        <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-text">
-            I Am a… <span className="ml-1 text-xs font-normal text-faint">(Optional)</span>
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {BACKGROUNDS.map((item) => (
-              <label key={item.value} className="cursor-pointer">
-                <input type="radio" name="background" value={item.value} className="peer sr-only" />
-                <span className="inline-flex rounded-full border border-line bg-paper px-3 py-1.5 text-[13px] text-muted transition-colors hover:border-text/30 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy">
-                  {item.label}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
       {/* What the visitor came about (the course or service of the button or page), sent without asking. */}
       {defaultInterest && defaultInterest !== 'not-sure' && (
         <input type="hidden" name="interest" value={defaultInterest} />
@@ -264,7 +247,7 @@ export function EnquiryForm({
             id={id('consent')}
             name="consent"
             type="checkbox"
-            defaultChecked={compact}
+            defaultChecked
             aria-invalid={!!errors.consent}
             aria-describedby={describedBy('consent')}
             className="mt-0.5 size-4 shrink-0 rounded border-line accent-brand"

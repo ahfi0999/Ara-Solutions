@@ -7,7 +7,7 @@ import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: `Talk to an ARA Solutions advisor about Salesforce, ServiceNow, AI, cybersecurity and full stack training. Call ${site.phone}, or visit us in Hyderabad.`,
+  description: `Talk to an ARA Solutions advisor about Salesforce, ServiceNow, AI, cybersecurity and full stack training. Call ${site.phone}, or visit us in Hyderabad for in-class batches.`,
   alternates: { canonical: '/contact/' },
 };
 
@@ -28,7 +28,7 @@ const CHANNELS = [
   { icon: Mail, label: 'Email', value: site.email, href: site.emailHref },
   {
     icon: MapPin,
-    label: 'Visit',
+    label: 'Visit Us: In-Class Batches Are Held Here',
     value: `${site.address.city}, ${site.address.region}`,
     href: site.mapsUrl,
   },
@@ -71,8 +71,7 @@ export default function ContactPage() {
           </ul>
           <div className="rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-9">
             <h2 className="text-2xl font-semibold tracking-tight">Request a Callback</h2>
-            <p className="mt-1 text-muted">We&apos;ll Use These Details Only to Respond to Your Enquiry.</p>
-            <div className="mt-7">
+            <div className="mt-6">
               <EnquiryForm submitLabel="Send Enquiry" />
             </div>
           </div>

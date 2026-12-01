@@ -88,7 +88,9 @@ export function LmsPlatform() {
                       </span>
                       <span className="relative">
                         <span className="block font-semibold tracking-tight">{feature.title}</span>
-                        <span className="mt-0.5 block text-[15px] leading-relaxed text-muted">{feature.text}</span>
+                        <span className="mt-0.5 block text-[15px] leading-relaxed text-muted">
+                          {feature.text}
+                        </span>
                       </span>
                     </button>
                   </li>
@@ -182,7 +184,7 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                     Live Now
                   </span>
                   <p className="mt-3 font-semibold tracking-tight">Batch Class with Your Trainer</p>
-                  <p className="mt-0.5 text-[13px] text-white/50">On Zoom</p>
+                  <p className="mt-0.5 text-[13px] text-white/50">Online</p>
                 </div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-ink">
                   <Video className="size-4" />
@@ -209,7 +211,10 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                   </span>
                 </motion.li>
                 {['Class 11', 'Class 10'].map((label) => (
-                  <li key={label} className="flex items-center gap-2.5 rounded-xl bg-white/[0.03] px-3 py-2 text-white/60">
+                  <li
+                    key={label}
+                    className="flex items-center gap-2.5 rounded-xl bg-white/[0.03] px-3 py-2 text-white/60"
+                  >
                     <CirclePlay className="size-4 shrink-0 text-white/40" />
                     {label}
                   </li>
@@ -248,7 +253,9 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                       <Check className="size-3" strokeWidth={3} />
                     </motion.span>
                     {lesson.label}
-                    <span className="ml-auto text-[12px] text-white/40">{lesson.done ? 'Watched' : 'In Progress'}</span>
+                    <span className="ml-auto text-[12px] text-white/40">
+                      {lesson.done ? 'Watched' : 'In Progress'}
+                    </span>
                   </li>
                 ))}
               </ul>

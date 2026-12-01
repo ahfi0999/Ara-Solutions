@@ -485,7 +485,7 @@ export function Header() {
       </a>
       <nav
         aria-label="Main"
-        className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+        className="mx-auto flex h-18 max-w-page items-center justify-between gap-4 px-5 sm:px-8"
       >
         <Link href="/" aria-label="ARA Solutions home" className="shrink-0">
           <Image

@@ -28,6 +28,9 @@ const COMPANY_NOTES = `
 - Roles ARA recruits for: ${roleGroups.map((side) => `${side.title}: ${side.groups.map((group) => `${group.name} (${group.roles})`).join(', ')}`).join('. ')}.
 - Fulltime staffing covers IT roles (${roleCoverage.it.join('; ')}) and non-IT roles (${roleCoverage.nonIt.join('; ')}).
 - Training: ${trainingApproach.points.join(', ')}.
+- Class format: every course runs both online (live, instructor-led; never name a video platform, just say online) and in-class at the office in
+  ${site.address.city}; learners choose. Every class is recorded, online or in-class. Batch timings for each option
+  are NOT listed here: ask the visitor to contact the team.
 - Learning platform (ARA's own, included with every program): ${lmsFeatures.map((item) => `${item.title} (${item.text.replace(/\.$/, '')})`).join('; ')}.
   How long course access lasts and whether certificates are issued are NOT listed here: ask the visitor to contact the team.
 - Course fees, batch start dates, durations and timings: NOT listed here. Ask the visitor to contact

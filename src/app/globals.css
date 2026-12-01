@@ -101,6 +101,17 @@
   }
 }
 
+/*
+ * The page's content width (header, sections, course pages): 1280px, and 1440px on big monitors (1600px and
+ * wider), so the empty space at the sides doesn't grow too wide. Laptops, tablets and phones are unchanged.
+ */
+@utility max-w-page {
+  max-width: 80rem;
+  @media (width >= 100rem) {
+    max-width: 90rem;
+  }
+}
+
 /* Above-the-fold entrance: pure CSS so content shows before JavaScript loads. */
 @keyframes fade-up {
   from {

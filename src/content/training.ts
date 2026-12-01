@@ -32,7 +32,11 @@ export const trainingPage = {
         background: 'You Have an HR or Finance Background',
         courses: ['workday-hcm', 'workday-finance', 'servicenow-hrsd'],
       },
-      { background: 'You Want to Work in AI', courses: ['ai-ml', 'agentic-ai'], note: 'AI & ML First, Then Agentic AI' },
+      {
+        background: 'You Want to Work in AI',
+        courses: ['ai-ml', 'agentic-ai'],
+        note: 'AI & ML First, Then Agentic AI',
+      },
       {
         background: 'You Are Good with Business and People',
         courses: ['business-analyst-genai', 'salesforce-ba', 'ai-product-owner'],
@@ -56,7 +60,10 @@ export const trainingPage = {
       'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
     pathTitle: 'Your IT Career Path',
     path: [
-      { stage: 'Start (0 to 2 Years)', roles: 'Administrator, Analyst, Junior Developer or Support Roles in Your Track' },
+      {
+        stage: 'Start (0 to 2 Years)',
+        roles: 'Administrator, Analyst, Junior Developer or Support Roles in Your Track',
+      },
       { stage: 'Grow (2 to 5 Years)', roles: 'Developer, Consultant, Engineer or Specialist Roles' },
       { stage: 'Lead (5+ Years)', roles: 'Senior Consultant, Lead, Architect or Manager Roles' },
     ],
@@ -74,7 +81,10 @@ export const trainingPage = {
         title: 'Training Shaped by Real Hiring',
         text: 'ARA Also Runs an IT Staffing Business, so Our Courses Follow What Client Companies Hire For.',
       },
-      { title: 'Live Classes, All Recorded', text: 'Live, Instructor-Led Classes on Zoom, with Every Class Recorded.' },
+      {
+        title: 'Live Classes, Online or In-Class',
+        text: 'Live, Instructor-Led Classes Online or In-Class in Hyderabad, with Every Class Recorded.',
+      },
       {
         title: 'Projects and Certification Prep',
         text: 'Hands-on Projects You Can Show Employers, Plus Preparation for Official Certifications.',
@@ -92,11 +102,11 @@ export const trainingPage = {
     },
     {
       q: 'Where Is ARA Solutions Located?',
-      a: 'Our Office Is in Hyderabad. Classes Run Live on Zoom, and Every Class Is Recorded.',
+      a: 'Our Office Is in Hyderabad, and In-Class Batches Are Held There. Classes Also Run Live Online, and Every Class Is Recorded.',
     },
     {
       q: 'Are the IT Training Classes Online or in a Classroom?',
-      a: 'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. Ask an Advisor About Classroom Options.',
+      a: 'Both. Join Live, Instructor-Led Classes Online or Attend In-Class at Our Hyderabad Office, and Every Class Is Recorded so You Can Revise or Catch up. Ask an Advisor About Batch Timings for Each.',
     },
     {
       q: 'Do You Provide Placement Support After the Course?',

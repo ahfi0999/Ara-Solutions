@@ -35,7 +35,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
     prerequisites:
       'No Prior ServiceNow Experience Needed. A Basic Understanding of IT Concepts, Such as Databases and Help Desk Work, Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -381,7 +381,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow Admin Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Can I Learn After the ServiceNow Admin Course?',
@@ -414,7 +414,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
     prerequisites:
       'ServiceNow Admin Knowledge (CSA Level) Is Recommended. Basic Programming Helps; JavaScript Is Taught from the Essentials.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Coding Required, Taught from the Essentials',
       location: 'Hyderabad',
     },
@@ -720,7 +720,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow Developer Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the ServiceNow Developer Course Fee in Hyderabad?',
@@ -750,7 +750,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
     prerequisites:
       'ServiceNow Administration Knowledge (CSA Level) Is Recommended, Because HRSD Is Built on the Core Platform. A Basic Understanding of IT Concepts Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -1010,7 +1010,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow HRSD Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'How Is ServiceNow HRSD Different from ITSM?',
@@ -1069,7 +1069,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
     prerequisites:
       'ServiceNow Admin Knowledge (CSA Level) Is Recommended. Customer Service or CRM Experience Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -1345,7 +1345,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow CSM Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'How Is ServiceNow CSM Different from ITSM?',
@@ -1406,7 +1406,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
     prerequisites:
       'ServiceNow Admin Knowledge (CSA Level) Is Recommended. Audit, Risk or Compliance Experience Helps but Is Not Required.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -1709,7 +1709,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow GRC Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the ServiceNow GRC Course Fee in Hyderabad?',
@@ -1740,7 +1740,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
     prerequisites:
       'Programming Experience (JavaScript or Another Language) and ServiceNow Basics Are Recommended. The Course Suits Developers and Experienced ServiceNow Professionals.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Coding Required (JavaScript)',
       location: 'Hyderabad',
     },
@@ -2029,7 +2029,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow FDSE Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the ServiceNow FDSE Course Fee in Hyderabad?',
@@ -2057,7 +2057,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       'A ServiceNow Business Analyst Decides What the ServiceNow Team Builds, by Turning How a Business Works into Clear Requirements. In This Course You Run Discovery for a Real ITSM Process, Map It to ServiceNow Features, Write User Stories Developers Can Build from and Take the Release Through Testing.',
     prerequisites: 'No Coding Needed. Business, IT Support or Process Experience Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -2347,7 +2347,7 @@ export const servicenowCourses: Program<ServiceNowCourseSlug>[] = [
       },
       {
         q: 'Are the ServiceNow BA Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the ServiceNow Business Analyst Course Fee in Hyderabad?',
