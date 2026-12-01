@@ -38,11 +38,11 @@ export function Faq({
           title={
             title ?? (
               <>
-                Questions, <em>answered.</em>
+                Questions, <em>Answered.</em>
               </>
             )
           }
-          intro="Can't find what you're looking for? Call or WhatsApp us and we'll help."
+          intro="Can't Find What You're Looking for? Call or WhatsApp Us and We'll Help."
         />
         <FaqList items={items} />
       </Container>

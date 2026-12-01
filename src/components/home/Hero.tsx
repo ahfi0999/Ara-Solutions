@@ -62,15 +62,15 @@ export function Hero() {
       <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 [&>*]:min-w-0">
         <motion.div style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}>
           <h1 className="text-balance text-[length:clamp(1.95rem,9.4vw,2.4rem)] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[length:clamp(2.6rem,min(4.2vw,7.4vh),4.1rem)] [@media(max-width:639px)_and_(max-height:600px)]:text-[length:clamp(1.7rem,8.4vw,2.05rem)]">
-            <RiseWords>Empowering businesses through talent.</RiseWords>{' '}
+            <RiseWords>Empowering Businesses Through Talent.</RiseWords>{' '}
             <RiseWords
               delay={0.2}
               className="font-serif font-normal italic tracking-[-0.02em]"
               wordClassName="text-gradient pr-[0.06em]"
             >
-              Transforming careers
+              Transforming Careers
             </RiseWords>{' '}
-            <RiseWords delay={0.3}>through technology.</RiseWords>
+            <RiseWords delay={0.3}>Through Technology.</RiseWords>
           </h1>
 
           <p
@@ -82,13 +82,13 @@ export function Hero() {
 
           <div className="rise-in mt-9 flex flex-wrap gap-3 [@media(max-height:760px)]:mt-6" style={rise(0.5)}>
             <Magnetic>
-              <EnquiryButton size="lg" arrow interest="hiring" title="Tell us about the talent you need">
-                Hire talent
+              <EnquiryButton size="lg" arrow interest="hiring" title="Tell Us About the Talent You Need">
+                Hire Talent
               </EnquiryButton>
             </Magnetic>
             <Magnetic>
               <ButtonLink href="/training-placement/" variant="ghost-light" size="lg">
-                Explore training
+                Explore Training
               </ButtonLink>
             </Magnetic>
           </div>

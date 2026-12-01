@@ -32,7 +32,7 @@ function Field({
         htmlFor={id}
         className="mb-1.5 flex items-baseline justify-between text-sm font-medium text-text"
       >
-        {label} {optional && <span className="text-xs font-normal text-faint">(optional)</span>}
+        {label} {optional && <span className="text-xs font-normal text-faint">(Optional)</span>}
       </label>
       {children}
       {error && (
@@ -50,7 +50,7 @@ function Field({
  */
 export function EnquiryForm({
   defaultInterest = '',
-  submitLabel = 'Request a callback',
+  submitLabel = 'Request a Callback',
   compact = false,
   onDone,
 }: {
@@ -86,7 +86,7 @@ export function EnquiryForm({
     setLine(
       group === 'Training & Placement'
         ? trainingLine
-        : group === 'Hire talent'
+        : group === 'Hire Talent'
           ? staffingLine
           : lineFor(pathname),
     );
@@ -112,12 +112,12 @@ export function EnquiryForm({
       }
       setNotice(
         result.code === 'NOT_CONFIGURED'
-          ? 'Our online enquiry form is not connected yet.'
-          : result.message || 'We could not send your enquiry right now.',
+          ? 'Our Online Enquiry Form Is Not Connected Yet.'
+          : result.message || 'We Could Not Send Your Enquiry Right Now.',
       );
       setStatus('fallback');
     } catch {
-      setNotice('We could not reach our server. Please check your connection.');
+      setNotice('We Could Not Reach Our Server. Please Check Your Connection.');
       setStatus('fallback');
     }
   }
@@ -128,9 +128,9 @@ export function EnquiryForm({
         <span className="flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <CheckCircle2 className="size-7" aria-hidden />
         </span>
-        <h3 className="mt-5 text-xl font-semibold tracking-tight">Thank you, we&apos;ve got your enquiry</h3>
+        <h3 className="mt-5 text-xl font-semibold tracking-tight">Thank You, We&apos;ve Got Your Enquiry</h3>
         <p className="mt-2 max-w-sm text-muted">
-          Our team will contact you on the number you shared. For anything urgent, call{' '}
+          Our Team Will Contact You on the Number You Shared. For Anything Urgent, Call{' '}
           <a href={line.phoneHref} className="font-medium text-text underline underline-offset-2">
             {line.phone}
           </a>
@@ -154,8 +154,8 @@ export function EnquiryForm({
       <div role="status" className="px-1 py-4">
         <h3 className="text-lg font-semibold tracking-tight">{notice}</h3>
         <p className="mt-2 text-muted">
-          Your details have <strong className="font-semibold text-text">not</strong> been sent. Please reach
-          us directly. We&apos;ve prepared your message so you can send it on WhatsApp in one tap.
+          Your Details Have <strong className="font-semibold text-text">Not</strong> Been Sent. Please Reach
+          Us Directly. We&apos;ve Prepared Your Message so You Can Send It on WhatsApp in One Tap.
         </p>
         <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
           <a
@@ -178,7 +178,7 @@ export function EnquiryForm({
           onClick={() => setStatus('idle')}
           className="mt-4 text-sm text-muted underline underline-offset-4"
         >
-          Back to the form
+          Back to the Form
         </button>
       </div>
     );
@@ -191,12 +191,12 @@ export function EnquiryForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div className={cn('grid gap-4', !compact && 'sm:grid-cols-2')}>
-        <Field id={id('name')} label="Full name" error={errors.name}>
+        <Field id={id('name')} label="Full Name" error={errors.name}>
           <input
             id={id('name')}
             name="name"
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Your Name"
             aria-invalid={!!errors.name}
             aria-describedby={describedBy('name')}
             className={invalid('name')}
@@ -232,7 +232,7 @@ export function EnquiryForm({
       {!defaultInterest && (
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium text-text">
-            I am a… <span className="ml-1 text-xs font-normal text-faint">(optional)</span>
+            I Am a… <span className="ml-1 text-xs font-normal text-faint">(Optional)</span>
           </legend>
           <div className="flex flex-wrap gap-2">
             {BACKGROUNDS.map((item) => (
@@ -268,7 +268,7 @@ export function EnquiryForm({
             className="mt-0.5 size-4 shrink-0 rounded border-line accent-brand"
           />
           <span>
-            I agree to ARA Solutions using my details to respond to my enquiry, as described in the{' '}
+            I Agree to ARA Solutions Using My Details to Respond to My Enquiry, as Described in the{' '}
             <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
               Privacy Notice
             </a>

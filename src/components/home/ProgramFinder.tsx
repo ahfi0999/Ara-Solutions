@@ -15,33 +15,33 @@ type Answers = { who?: string; goal?: string; code?: string };
 const QUESTIONS = [
   {
     key: 'who',
-    question: 'Which best describes you?',
+    question: 'Which Best Describes You?',
     options: [
-      { value: 'fresher', label: 'Student or fresher' },
-      { value: 'it', label: 'Working in IT or software' },
-      { value: 'nontech', label: 'Professional from a non-tech role' },
-      { value: 'platform', label: 'Already working with Salesforce or ServiceNow' },
+      { value: 'fresher', label: 'Student or Fresher' },
+      { value: 'it', label: 'Working in IT or Software' },
+      { value: 'nontech', label: 'Professional from a Non-Tech Role' },
+      { value: 'platform', label: 'Already Working with Salesforce or ServiceNow' },
     ],
   },
   {
     key: 'goal',
-    question: 'What sounds most exciting to you?',
+    question: 'What Sounds Most Exciting to You?',
     options: [
-      { value: 'crm', label: 'Building business apps and automating sales or service on a CRM' },
-      { value: 'itsm', label: 'Running IT services and workflows for large companies' },
-      { value: 'ai', label: 'Building applications powered by AI and machine learning' },
-      { value: 'agents', label: 'Creating AI agents that complete tasks on their own' },
-      { value: 'security', label: 'Protecting systems and data from cyber threats' },
-      { value: 'web', label: 'Building complete web applications' },
+      { value: 'crm', label: 'Building Business Apps and Automating Sales or Service on a CRM' },
+      { value: 'itsm', label: 'Running IT Services and Workflows for Large Companies' },
+      { value: 'ai', label: 'Building Applications Powered by AI and Machine Learning' },
+      { value: 'agents', label: 'Creating AI Agents That Complete Tasks on Their Own' },
+      { value: 'security', label: 'Protecting Systems and Data from Cyber Threats' },
+      { value: 'web', label: 'Building Complete Web Applications' },
     ],
   },
   {
     key: 'code',
-    question: 'How comfortable are you with coding?',
+    question: 'How Comfortable Are You with Coding?',
     options: [
-      { value: 'new', label: 'New to coding' },
-      { value: 'some', label: 'I know the basics' },
-      { value: 'yes', label: 'I code regularly' },
+      { value: 'new', label: 'New to Coding' },
+      { value: 'some', label: 'I Know the Basics' },
+      { value: 'yes', label: 'I Code Regularly' },
     ],
   },
 ] as const;
@@ -53,44 +53,44 @@ function recommend({ who, goal, code }: Answers): { slug: ProgramSlug; reason: s
         slug: 'salesforce',
         reason:
           who === 'platform'
-            ? 'You already know enterprise platforms. This program adds Salesforce development and Agentforce AI, the skills teams are hiring for now.'
-            : 'Salesforce starts with no-code administration and builds up to development and Agentforce AI.',
+            ? 'You Already Know Enterprise Platforms. This Program Adds Salesforce Development and Agentforce AI, the Skills Teams Are Hiring for Now.'
+            : 'Salesforce Starts with No-Code Administration and Builds up to Development and Agentforce AI.',
       };
     case 'itsm':
       return {
         slug: 'servicenow',
         reason:
-          'ServiceNow runs IT and service workflows at large enterprises. You start with administration and ITSM and prepare for the CSA certification.',
+          'ServiceNow Runs IT and Service Workflows at Large Enterprises. You Start with Administration and ITSM and Prepare for the CSA Certification.',
       };
     case 'security':
       return {
         slug: 'cybersecurity',
         reason:
-          'Security roles are among the hardest to fill. This program covers SOC monitoring, cloud and identity security, and incident response.',
+          'Security Roles Are Among the Hardest to Fill. This Program Covers SOC Monitoring, Cloud and Identity Security, and Incident Response.',
       };
     case 'web':
       return {
         slug: 'full-stack-ai',
         reason:
-          'You will build complete web apps with React, Node.js and databases, and learn to add AI features and code faster with AI tools.',
+          'You Will Build Complete Web Apps with React, Node.js and Databases, and Learn to Add AI Features and Code Faster with AI Tools.',
       };
     case 'agents':
       return code !== 'new'
         ? {
             slug: 'agentic-ai',
             reason:
-              'You can already code, so you can go straight to engineering AI agents that plan, use tools and work together.',
+              'You Can Already Code, so You Can Go Straight to Engineering AI Agents That Plan, Use Tools and Work Together.',
           }
         : {
             slug: 'ai-ml',
             reason:
-              'Agents need a solid AI foundation first. Start with Python, machine learning and LLMs, then move on to Agentic AI.',
+              'Agents Need a Solid AI Foundation First. Start with Python, Machine Learning and LLMs, Then Move on to Agentic AI.',
           };
     default:
       return {
         slug: 'ai-ml',
         reason:
-          'This program takes you from Python and machine learning to building and deploying real Generative AI applications.',
+          'This Program Takes You from Python and Machine Learning to Building and Deploying Real Generative AI Applications.',
       };
   }
 }
@@ -121,10 +121,10 @@ export function ProgramFinder() {
             eyebrow="Program finder"
             title={
               <>
-                Not sure where to start? <em>Answer three questions.</em>
+                Not Sure Where to Start? <em>Answer Three Questions.</em>
               </>
             }
-            intro="Get a quick recommendation in under a minute. Then talk it through with an advisor, who knows the batches, schedules and fees."
+            intro="Get a Quick Recommendation in Under a Minute. Then Talk It Through with an Advisor, Who Knows the Batches, Schedules and Fees."
           />
 
           <div className="relative min-h-[420px] overflow-hidden rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-10">
@@ -200,7 +200,7 @@ export function ProgramFinder() {
                     aria-live="polite"
                   >
                     <p className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-brand">
-                      <Sparkles aria-hidden className="size-4" /> Our suggestion for you
+                      <Sparkles aria-hidden className="size-4" /> Our Suggestion for You
                     </p>
                     <div
                       className={cn(
@@ -218,18 +218,18 @@ export function ProgramFinder() {
                         onClick={() =>
                           open({
                             interest: program.slug,
-                            title: `Talk to an advisor about ${program.shortName}`,
+                            title: `Talk to an Advisor About ${program.shortName}`,
                           })
                         }
                         className="inline-flex h-12 items-center rounded-full bg-brand px-6 font-medium text-white hover:bg-brand-600"
                       >
-                        Talk to an advisor
+                        Talk to an Advisor
                       </button>
                       <Link
                         href={`/training-placement/${program.slug}/`}
                         className="inline-flex h-12 items-center rounded-full border border-line px-6 font-medium hover:border-text/30"
                       >
-                        View the program
+                        View the Program
                       </Link>
                     </div>
                     <button
@@ -237,7 +237,7 @@ export function ProgramFinder() {
                       onClick={reset}
                       className="mt-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-text"
                     >
-                      <RotateCcw aria-hidden className="size-4" /> Start again
+                      <RotateCcw aria-hidden className="size-4" /> Start Again
                     </button>
                   </motion.div>
                 )

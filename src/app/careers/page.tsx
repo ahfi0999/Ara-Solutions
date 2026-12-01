@@ -28,19 +28,19 @@ export default function CareersPage() {
         eyebrow="Careers"
         title={
           <>
-            Build ambition <em>with us.</em>
+            Build Ambition <em>with Us.</em>
           </>
         }
         intro={careersCulture.intro}
       >
         <ButtonLink href="#openings" size="lg" arrow>
-          See open positions
+          See Open Positions
         </ButtonLink>
       </PageHero>
 
       <section className="py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Why ARA" title="Why build your career with us" />
+          <SectionHeading eyebrow="Why ARA" title="Why Build Your Career with Us" />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {careersCulture.values.map((value, index) => (
               <Reveal key={value.title} delay={index * 0.06} className="h-full">
@@ -64,13 +64,13 @@ export default function CareersPage() {
               eyebrow="Open positions"
               title={
                 <>
-                  Current <em>openings</em>
+                  Current <em>Openings</em>
                 </>
               }
               intro={careersCulture.closing}
             />
             <p className="mt-6 text-[15px] text-muted">
-              Don&apos;t see the right role? Email your resume to{' '}
+              Don&apos;t See the Right Role? Email Your Resume to{' '}
               <a href={site.emailHref} className="font-medium text-text underline underline-offset-2">
                 {site.email}
               </a>
@@ -78,7 +78,7 @@ export default function CareersPage() {
               <a href="/privacy/" className="font-medium text-text underline underline-offset-2">
                 Privacy Notice
               </a>{' '}
-              explains how we handle your CV.
+              Explains How We Handle Your CV.
             </p>
           </div>
           <div className="divide-y divide-line border-y border-line">
@@ -123,7 +123,7 @@ export default function CareersPage() {
                     ))}
                   </div>
                   <ButtonLink href={applyLink(job.title)} variant="dark" className="mt-7" arrow>
-                    Apply by email
+                    Apply by Email
                   </ButtonLink>
                 </div>
               </details>

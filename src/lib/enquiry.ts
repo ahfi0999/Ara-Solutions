@@ -6,7 +6,7 @@ import { tracks, trackPrograms } from '@/content/tracks';
 export type Interest = {
   value: string;
   label: string;
-  group: 'Hire talent' | 'Training & Placement' | 'Other';
+  group: 'Hire Talent' | 'Training & Placement' | 'Other';
   /** Sub-heading in the form's list, e.g. "ServiceNow courses" (defaults to the group). */
   section?: string;
 };
@@ -18,7 +18,7 @@ const trainingInterests: Interest[] = [
       value: program.slug,
       label: entry.label ?? program.name,
       group: 'Training & Placement' as const,
-      section: `${track.name} courses`,
+      section: `${track.name} Courses`,
     })),
   ),
 ];
@@ -29,17 +29,17 @@ for (const program of allPrograms)
 
 /** Options come straight from the service and program lists, so they never get out of sync. */
 export const INTERESTS: readonly Interest[] = [
-  ...services.map((service) => ({ value: service.slug, label: service.name, group: 'Hire talent' as const })),
-  { value: 'hiring', label: 'Other hiring requirement', group: 'Hire talent' },
+  ...services.map((service) => ({ value: service.slug, label: service.name, group: 'Hire Talent' as const })),
+  { value: 'hiring', label: 'Other hiring requirement', group: 'Hire Talent' },
   ...trainingInterests,
   { value: 'not-sure', label: 'Not sure yet, help me choose', group: 'Other' },
 ];
 
 export const BACKGROUNDS = [
-  { value: 'student', label: 'Student / fresher' },
-  { value: 'professional', label: 'Working professional' },
-  { value: 'switcher', label: 'Career switcher / restarting career' },
-  { value: 'company', label: 'Company / recruiter' },
+  { value: 'student', label: 'Student / Fresher' },
+  { value: 'professional', label: 'Working Professional' },
+  { value: 'switcher', label: 'Career Switcher / Restarting Career' },
+  { value: 'company', label: 'Company / Recruiter' },
 ] as const;
 
 export type EnquiryInput = {
@@ -76,15 +76,15 @@ export function validateEnquiry(raw: Record<string, unknown>): { data?: EnquiryI
   };
 
   const errors: FieldErrors = {};
-  if (data.name.length < 2) errors.name = 'Please enter your name.';
+  if (data.name.length < 2) errors.name = 'Please Enter Your Name.';
   const digits = data.phone.replace(/\D/g, '');
-  if (digits.length < 10 || digits.length > 13) errors.phone = 'Please enter a valid phone number.';
+  if (digits.length < 10 || digits.length > 13) errors.phone = 'Please Enter a Valid Phone Number.';
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))
-    errors.email = 'Please enter a valid email address.';
+    errors.email = 'Please Enter a Valid Email Address.';
   // The form no longer asks; a button or page may send the course or service the visitor came about.
   if (data.interest && !INTERESTS.some((item) => item.value === data.interest)) data.interest = '';
   if (data.background && !BACKGROUNDS.some((item) => item.value === data.background)) data.background = '';
-  if (!data.consent) errors.consent = 'Please agree so our team can contact you.';
+  if (!data.consent) errors.consent = 'Please Agree so Our Team Can Contact You.';
 
   return Object.keys(errors).length ? { errors } : { data };
 }

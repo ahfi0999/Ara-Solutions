@@ -38,19 +38,19 @@ export const metadata: Metadata = {
   },
 };
 
-const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const trackWord = NUMBER_WORDS[tracks.length] ?? String(tracks.length);
-const courseCount = `${allPrograms.length} courses in ${trackWord} tracks`;
+const courseCount = `${allPrograms.length} Courses in ${trackWord} Tracks`;
 
 /** The page's figures: the founders' experience as the document words it, then ARA's other headline numbers. */
 const FIGURES = [
   about.experience,
-  ...['Professionals placed', 'Screened talent profiles', 'To a targeted shortlist'].flatMap((label) =>
+  ...['Professionals Placed', 'Screened Talent Profiles', 'To a Targeted Shortlist'].flatMap((label) =>
     stats
       .filter((stat) => stat.label === label)
       .map((stat) => ({ value: `${stat.value.toLocaleString('en-IN')}${stat.suffix}`, label: stat.label })),
   ),
-  { value: String(allPrograms.length), label: `Courses in ${trackWord} tracks` },
+  { value: String(allPrograms.length), label: `Courses in ${trackWord} Tracks` },
 ];
 
 const ONE_ROOF_ICONS: LucideIcon[] = [Target, GraduationCap, Users];
@@ -95,21 +95,21 @@ export default function AboutPage() {
                 Hyderabad, Telangana
               </span>{' '}
               <span className="rounded-full bg-white/15 px-3 py-1.5 text-white backdrop-blur">
-                Staffing, training and placement
+                Staffing, Training and Placement
               </span>
             </figcaption>
           </figure>
         }
       >
         <div className="flex flex-wrap gap-3">
-          <EnquiryButton size="lg" arrow interest="hiring" title="Tell us about the talent you need">
-            Hire talent
+          <EnquiryButton size="lg" arrow interest="hiring" title="Tell Us About the Talent You Need">
+            Hire Talent
           </EnquiryButton>
           <ButtonLink href="/training-placement/" variant="ghost-light" size="lg">
-            Explore our courses
+            Explore Our Courses
           </ButtonLink>
           <ButtonLink href="/contact/" variant="ghost-light" size="lg">
-            Talk to us
+            Talk to Us
           </ButtonLink>
         </div>
       </PageHero>
@@ -144,7 +144,7 @@ export default function AboutPage() {
             eyebrow="Staffing and training"
             title={
               <>
-                What <em>we do</em>
+                What <em>We Do</em>
               </>
             }
           />
@@ -196,7 +196,7 @@ export default function AboutPage() {
                       >
                         {track.name}{' '}
                         <span className="text-white/50">
-                          {courses.length} {courses.length === 1 ? 'course' : 'courses'}
+                          {courses.length} {courses.length === 1 ? 'Course' : 'Courses'}
                         </span>
                       </Link>
                     </li>
@@ -205,7 +205,7 @@ export default function AboutPage() {
               </ul>
               <div className="mt-auto pt-8">
                 <ButtonLink href="/training-placement/" variant="light" arrow>
-                  See all {courseCount}
+                  See All {courseCount}
                 </ButtonLink>
               </div>
             </WhatWeDoCard>
@@ -220,7 +220,7 @@ export default function AboutPage() {
             eyebrow="Why ARA Solutions"
             title={
               <>
-                Why staffing and training <em>under one roof</em>
+                Why Staffing and Training <em>Under One Roof</em>
               </>
             }
           />
@@ -250,7 +250,7 @@ export default function AboutPage() {
             eyebrow="Our process"
             title={
               <>
-                How <em>we work</em>
+                How <em>We Work</em>
               </>
             }
           />
@@ -286,7 +286,7 @@ export default function AboutPage() {
             eyebrow="At a glance"
             title={
               <>
-                ARA Solutions <em>in numbers</em>
+                ARA Solutions <em>in Numbers</em>
               </>
             }
           />
@@ -315,17 +315,17 @@ export default function AboutPage() {
         className="border-t border-line"
         title={
           <>
-            Companies we have <em>recruited for</em>
+            Companies We Have <em>Recruited For</em>
           </>
         }
-        alumniLabel="Where our learners now work"
+        alumniLabel="Where Our Learners Now Work"
         hireHref="/services/"
         more={
           <Link
             href="/company/case-studies/"
             className="group inline-flex items-center gap-2 font-semibold text-text transition-colors hover:text-brand"
           >
-            Read our case studies
+            Read Our Case Studies
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         }
@@ -337,7 +337,7 @@ export default function AboutPage() {
           items={about.faqs}
           title={
             <>
-              Questions people ask about <em>ARA Solutions</em>
+              Questions People Ask About <em>ARA Solutions</em>
             </>
           }
         />
@@ -346,15 +346,15 @@ export default function AboutPage() {
       {/* 10. Closing call to action */}
       <ClosingCta
         title={about.closing}
-        intro="Tell us what you need: the right people for your team, or the right course for your career."
+        intro="Tell Us What You Need: The Right People for Your Team, or the Right Course for Your Career."
         email
         actions={
           <div className="mt-8 flex flex-wrap gap-3">
-            <EnquiryButton size="lg" arrow interest="hiring" title="Tell us about the talent you need">
-              Hire talent
+            <EnquiryButton size="lg" arrow interest="hiring" title="Tell Us About the Talent You Need">
+              Hire Talent
             </EnquiryButton>
             <ButtonLink href="/training-placement/" variant="ghost-light" size="lg">
-              Find the right course
+              Find the Right Course
             </ButtonLink>
           </div>
         }

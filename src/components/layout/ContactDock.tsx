@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, Mail, Minus, Phone, Send, Sparkles, X } from 'lucide-react';
+import { ArrowUp, Mail, Minus, Phone, Send, X } from 'lucide-react';
 import { STARTER_QUESTIONS } from '@/content/assistant';
 import { getProgram } from '@/content/programs';
 import { getService } from '@/content/services';
@@ -146,13 +146,10 @@ function ChatPanel({
       className="fixed inset-0 z-[60] flex flex-col bg-paper sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(600px,calc(100vh-3rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-line sm:shadow-lift"
     >
       <header className="flex items-center gap-3 bg-ink px-4 py-3.5 text-white">
-        <span className="flex size-9 items-center justify-center rounded-full bg-white">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-mark.png" alt="ARA Solutions" title="ARA Solutions" className="size-6" />
-        </span>
+        <AraMark className="size-9" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">Ask ARA</p>
-          <p className="text-xs text-white/60">AI assistant · replies instantly</p>
+          <p className="text-xs text-white/60">AI Assistant · Replies Instantly</p>
         </div>
         <button
           type="button"
@@ -166,8 +163,8 @@ function ChatPanel({
 
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-canvas px-4 py-4">
         <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-paper px-3.5 py-2.5 text-sm leading-relaxed text-text shadow-soft">
-          Hi! I&apos;m ARA&apos;s assistant. Ask me about our staffing services or our training and placement
-          programs.
+          Hi! I&apos;m ARA&apos;s Assistant. Ask Me About Our Staffing Services or Our Training and Placement
+          Programs.
         </div>
         {messages.length === 0 && (
           <div className="flex flex-wrap gap-2 pt-1">
@@ -218,7 +215,7 @@ function ChatPanel({
           className="mb-2.5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366]/10 py-2 text-[13px] font-semibold text-[#128C4B] transition-colors hover:bg-[#25D366]/20"
         >
           <WhatsAppIcon className="size-4" />
-          Talk to our team on WhatsApp
+          Talk to Our Team on WhatsApp
         </a>
         <form onSubmit={submit} className="flex items-center gap-2">
           <label htmlFor="ask-ara-input" className="sr-only">
@@ -230,7 +227,7 @@ function ChatPanel({
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             maxLength={1000}
-            placeholder="Type your question…"
+            placeholder="Type Your Question…"
             autoComplete="off"
             className="h-11 min-w-0 flex-1 rounded-full border border-line bg-canvas px-4 text-sm text-text outline-none placeholder:text-faint focus:border-navy"
           />
@@ -244,7 +241,7 @@ function ChatPanel({
           </button>
         </form>
         <p className="mt-2 text-center text-[11px] text-faint">
-          AI can make mistakes. Please do not type personal details.{' '}
+          AI Can Make Mistakes. Please Do Not Type Personal Details.{' '}
           <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
             Privacy Notice
           </a>
@@ -255,6 +252,16 @@ function ChatPanel({
 }
 
 /** Contact panel (call, WhatsApp, email) plus the "Ask ARA" assistant, as on the original site. */
+/** The Ask ARA icon: the ARA logo mark on a white circle (the chat header, the corner button, the phone bar). */
+function AraMark({ className }: { className?: string }) {
+  return (
+    <span className={cn('flex shrink-0 items-center justify-center rounded-full bg-white', className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo-mark.png" alt="Ask ARA" title="Ask ARA" className="size-[68%]" />
+    </span>
+  );
+}
+
 export function ContactDock() {
   const pathname = usePathname();
   // Training & Placement pages use the training line; everything else the main (staffing) line.
@@ -306,7 +313,7 @@ export function ContactDock() {
       });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || 'Something went wrong.');
+        throw new Error(data.error || 'Something Went Wrong.');
       }
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -318,10 +325,10 @@ export function ContactDock() {
         reply += decoder.decode(value, { stream: true });
         setMessages([...history, { role: 'assistant', content: reply }]);
       }
-      if (!reply.trim()) throw new Error('No reply received.');
+      if (!reply.trim()) throw new Error('No Reply Received.');
     } catch (err) {
       setMessages(history);
-      setError(`${(err as Error).message} You can also reach us on WhatsApp or call ${line.phone}.`);
+      setError(`${(err as Error).message} You Can Also Reach Us on WhatsApp or Call ${line.phone}.`);
     } finally {
       setPending(false);
     }
@@ -375,9 +382,22 @@ export function ContactDock() {
                 type="button"
                 onClick={() => minimise(false)}
                 aria-label="Contact us"
-                className="flex size-14 items-center justify-center rounded-full bg-ink text-white shadow-lift transition-transform hover:scale-105"
+                className="group rounded-full"
               >
-                {chatEnabled ? <Sparkles className="size-6" /> : <Phone className="size-6" />}
+                {/* The circle floats gently up and down (still for people who turn off animations). */}
+                <span
+                  className={cn(
+                    'flex size-16 animate-[float_3.5s_ease-in-out_infinite] items-center justify-center rounded-full shadow-[0_18px_36px_-10px_rgb(13_17_80/0.55)] transition-[scale] duration-300 group-hover:scale-110',
+                    chatEnabled ? 'bg-white ring-1 ring-line' : 'bg-ink text-white',
+                  )}
+                >
+                  {chatEnabled ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src="/logo-mark.png" alt="Ask ARA" title="Ask ARA" className="size-11" />
+                  ) : (
+                    <Phone className="size-6" />
+                  )}
+                </span>
               </motion.button>
             ) : (
               <motion.div
@@ -424,9 +444,12 @@ export function ContactDock() {
                       Ask ARA a question
                     </label>
                     <div className="relative min-w-0 flex-1">
-                      <Sparkles
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-brand"
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/logo-mark.png"
+                        alt="Ask ARA"
+                        title="Ask ARA"
+                        className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2"
                       />
                       <input
                         id="ask-ara-dock"
@@ -434,7 +457,7 @@ export function ContactDock() {
                         onChange={(event) => setDraft(event.target.value)}
                         onFocus={() => messages.length > 0 && setOpen(true)}
                         maxLength={1000}
-                        placeholder="Ask ARA anything…"
+                        placeholder="Ask ARA Anything…"
                         autoComplete="off"
                         className="h-11 w-full rounded-full border border-line bg-canvas pl-10 pr-4 text-sm text-text outline-none placeholder:text-faint focus:border-navy"
                       />
@@ -483,7 +506,7 @@ export function ContactDock() {
               onClick={() => setOpen(true)}
               className="flex h-16 flex-col items-center justify-center gap-1 bg-ink text-[12px] font-semibold text-white"
             >
-              <Sparkles className="size-5" />
+              <AraMark className="size-7" />
               Ask ARA
             </button>
           ) : (

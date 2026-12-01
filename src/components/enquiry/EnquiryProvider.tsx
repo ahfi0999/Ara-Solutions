@@ -76,7 +76,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
             <X className="size-5" aria-hidden />
           </button>
           <p id="enquiry-label" className="font-mono text-[12px] uppercase tracking-[0.18em] text-brand">
-            Talk to us
+            Talk to Us
           </p>
           {/* A button may name what the visitor came about (e.g. a course); there is no generic heading. */}
           {options.title && (

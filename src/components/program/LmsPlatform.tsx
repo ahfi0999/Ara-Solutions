@@ -50,7 +50,7 @@ export function LmsPlatform() {
               eyebrow="Learning platform"
               title={
                 <>
-                  Learn on <em>our own platform</em>
+                  Learn on <em>Our Own Platform</em>
                 </>
               }
               intro={lmsIntro}
@@ -164,9 +164,9 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
               <span className="flex size-6 items-center justify-center rounded-md bg-brand text-[11px] font-bold">
                 A
               </span>
-              ARA learning platform
+              ARA Learning Platform
             </span>
-            <span className="text-[12px] text-white/40">My course</span>
+            <span className="text-[12px] text-white/40">My Course</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -179,21 +179,21 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                       <span className="absolute inset-0 rounded-full bg-brand motion-safe:animate-ping" />
                       <span className="relative size-2 rounded-full bg-brand" />
                     </span>
-                    Live now
+                    Live Now
                   </span>
-                  <p className="mt-3 font-semibold tracking-tight">Batch class with your trainer</p>
+                  <p className="mt-3 font-semibold tracking-tight">Batch Class with Your Trainer</p>
                   <p className="mt-0.5 text-[13px] text-white/50">On Zoom</p>
                 </div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-ink">
                   <Video className="size-4" />
-                  Join class
+                  Join Class
                 </span>
               </div>
             </Panel>
 
             {/* Recordings: the newest one slides in */}
             <Panel on={active === 'recorded'}>
-              <p className="text-[13px] font-medium text-white/60">Class recordings</p>
+              <p className="text-[13px] font-medium text-white/60">Class Recordings</p>
               <ul className="mt-3 space-y-2 text-[13px]">
                 <motion.li
                   key={runs.recorded}
@@ -220,7 +220,7 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
             {/* Progress: the bar fills, lessons tick off */}
             <Panel on={active === 'progress'}>
               <div className="flex items-baseline justify-between">
-                <p className="text-[13px] font-medium text-white/60">Course progress</p>
+                <p className="text-[13px] font-medium text-white/60">Course Progress</p>
                 <span className="text-lg font-semibold tracking-tight">68%</span>
               </div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
@@ -248,7 +248,7 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                       <Check className="size-3" strokeWidth={3} />
                     </motion.span>
                     {lesson.label}
-                    <span className="ml-auto text-[12px] text-white/40">{lesson.done ? 'Watched' : 'In progress'}</span>
+                    <span className="ml-auto text-[12px] text-white/40">{lesson.done ? 'Watched' : 'In Progress'}</span>
                   </li>
                 ))}
               </ul>
@@ -258,11 +258,11 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
             <Panel on={active === 'ai'}>
               <p className="flex items-center gap-2 text-[13px] font-medium text-white/60">
                 <Sparkles className="size-4 text-brand-300" />
-                AI study helper
+                AI Study Helper
               </p>
               <div className="mt-3 space-y-2 text-[13px]">
                 <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-white/10 px-3 py-2">
-                  Can you explain this topic simply?
+                  Can You Explain This Topic Simply?
                 </p>
                 <div className="flex h-9 w-fit max-w-[90%] items-center rounded-2xl rounded-bl-md bg-brand/20 px-3">
                   {typing ? (
@@ -283,7 +283,7 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.4 }}
                     >
-                      Sure. Here is a short summary…
+                      Sure. Here Is a Short Summary…
                     </motion.span>
                   )}
                 </div>
@@ -302,16 +302,16 @@ function PlatformScreen({ active, play, reduce }: { active: LmsFeatureKey; play:
                 >
                   <Megaphone className="size-4 text-brand-300" />
                 </motion.span>
-                From your trainer
+                From Your Trainer
               </p>
-              <p className="mt-3 text-[14px] leading-snug">Tomorrow&apos;s class starts 30 minutes early.</p>
-              <p className="mt-2 text-[12px] text-white/40">Batch announcement</p>
+              <p className="mt-3 text-[14px] leading-snug">Tomorrow&apos;s Class Starts 30 Minutes Early.</p>
+              <p className="mt-2 text-[12px] text-white/40">Batch Announcement</p>
             </Panel>
           </div>
         </div>
       </div>
       <figcaption className="mt-3 text-center text-[12px] text-faint">
-        An illustration of the learning platform.
+        An Illustration of the Learning Platform.
       </figcaption>
     </figure>
   );

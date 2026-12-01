@@ -17,8 +17,8 @@ const DIVISIONS = [
     icon: Building2,
     eyebrow: 'For businesses',
     title: 'Staffing',
-    text: 'Recruitment and staffing solutions that help organisations identify, evaluate and engage professionals for technical and business-critical roles.',
-    cta: { label: 'Explore staffing services', href: '#services' },
+    text: 'Recruitment and Staffing Solutions That Help Organisations Identify, Evaluate and Engage Professionals for Technical and Business-Critical Roles.',
+    cta: { label: 'Explore Staffing Services', href: '#services' },
     photo: '/images/services/fulltime-staffing.jpg',
     photoAlt: 'Recruiter shaking hands with a new hire',
   },
@@ -27,8 +27,8 @@ const DIVISIONS = [
     icon: GraduationCap,
     eyebrow: 'For individuals',
     title: 'Training & Placement',
-    text: 'Career-focused IT training with practical learning, real-world projects, interview preparation and placement assistance.',
-    cta: { label: 'Explore training programs', href: '#programs' },
+    text: 'Career-Focused IT Training with Practical Learning, Real-World Projects, Interview Preparation and Placement Assistance.',
+    cta: { label: 'Explore Training Programs', href: '#programs' },
     photo: '/videos/learn-classroom.jpg',
     photoAlt: 'Learners in a classroom training session with a trainer',
   },
@@ -44,10 +44,10 @@ export function Divisions() {
           eyebrow="What we do"
           title={
             <>
-              Two divisions. <em>One goal:</em> the right person in the right role.
+              Two Divisions. <em>One Goal:</em> The Right Person in the Right Role.
             </>
           }
-          intro="ARA Solutions brings recruitment expertise and technology-focused learning together. We work with organisations seeking qualified professionals and individuals looking to develop the skills required in today's evolving technology landscape."
+          intro="ARA Solutions Brings Recruitment Expertise and Technology-Focused Learning Together. We Work with Organisations Seeking Qualified Professionals and Individuals Looking to Develop the Skills Required in Today's Evolving Technology Landscape."
         />
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
           {DIVISIONS.map((division, index) => {

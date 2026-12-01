@@ -50,28 +50,28 @@ function Block({
 
 /** "Program at a glance": facts plus the main calls to action. Sticky on desktop. */
 function GlanceCard({ program }: { program: Program }) {
-  const ask = 'Ask an advisor';
+  const ask = 'Ask an Advisor';
   const labs = program.modules.every((module) => module.lab);
   const facts = [
-    { icon: Layers, label: 'Format', value: program.details?.mode ?? 'Instructor-led with hands-on labs' },
+    { icon: Layers, label: 'Format', value: program.details?.mode ?? 'Instructor-Led with Hands-on Labs' },
     ...(labs
       ? [
           {
             icon: BookOpen,
             label: 'Syllabus',
-            value: `${program.modules.length} modules with hands-on labs, ${program.projects.length} projects${program.capstone ? ' + capstone' : ''}`,
+            value: `${program.modules.length} Modules with Hands-on Labs, ${program.projects.length} Projects${program.capstone ? ' + Capstone' : ''}`,
           },
         ]
       : []),
     ...(program.details?.coding ? [{ icon: Code2, label: 'Coding', value: program.details.coding }] : []),
-    { icon: Clock3, label: 'Duration & batches', value: program.details?.duration ?? ask },
+    { icon: Clock3, label: 'Duration & Batches', value: program.details?.duration ?? ask },
     { icon: Wallet, label: 'Fees', value: program.details?.fees ?? ask },
-    { icon: BriefcaseBusiness, label: 'Career support', value: 'Interview prep + placement assistance' },
+    { icon: BriefcaseBusiness, label: 'Career Support', value: 'Interview Prep + Placement Assistance' },
     ...(program.details?.location ? [{ icon: MapPin, label: 'Where', value: program.details.location }] : []),
   ];
   return (
     <div className="rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-7">
-      <p className="text-lg font-semibold tracking-tight">Program at a glance</p>
+      <p className="text-lg font-semibold tracking-tight">Program at a Glance</p>
       <dl className="mt-5 space-y-4">
         {facts.map((fact) => (
           <div key={fact.label} className="flex gap-3">
@@ -92,10 +92,10 @@ function GlanceCard({ program }: { program: Program }) {
       <div className="mt-6 grid gap-2.5">
         <EnquiryButton
           interest={program.slug}
-          title={`Talk to an advisor about ${program.shortName}`}
+          title={`Talk to an Advisor About ${program.shortName}`}
           className="w-full"
         >
-          Talk to an advisor
+          Talk to an Advisor
         </EnquiryButton>
         <a
           href={whatsappLink(
@@ -129,7 +129,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
         <Block
           id="overview"
           eyebrow="Overview"
-          title={about ? `About the ${program.shortName} course` : 'Who this program is for'}
+          title={about ? `About the ${program.shortName} Course` : 'Who This Program Is For'}
         >
           {about && (
             <>
@@ -158,7 +158,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                   </ul>
                 </>
               )}
-              <h3 className="mb-5 mt-12 text-xl font-semibold tracking-tight">Who this course is for</h3>
+              <h3 className="mb-5 mt-12 text-xl font-semibold tracking-tight">Who This Course Is For</h3>
             </>
           )}
           <div className="grid gap-4 sm:grid-cols-3">
@@ -173,7 +173,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
             ))}
           </div>
 
-          <h3 className="mt-12 text-xl font-semibold tracking-tight">What you&apos;ll be able to do</h3>
+          <h3 className="mt-12 text-xl font-semibold tracking-tight">What You&apos;ll Be Able to Do</h3>
           <ul className="mt-5 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
             {program.outcomes.map((outcome) => (
               <li key={outcome} className="flex gap-3 text-[15px] leading-relaxed">
@@ -196,7 +196,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           eyebrow="Curriculum"
           title={
             about
-              ? `${program.shortName} syllabus: ${program.modules.length} modules`
+              ? `${program.shortName} Syllabus: ${program.modules.length} Modules`
               : `${program.modules.length} modules, from fundamentals to career-ready`
           }
         >
@@ -228,7 +228,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                     <p className="-mt-2 flex gap-2.5 px-5 pb-6 text-[14.5px] leading-relaxed sm:pl-[4.25rem] sm:pr-6">
                       <FlaskConical aria-hidden className={cn('mt-0.5 size-4 shrink-0', a.text)} />
                       <span>
-                        <span className="font-semibold">Hands-on lab: </span>
+                        <span className="font-semibold">Hands-on Lab: </span>
                         <span className="text-muted">{module.lab}</span>
                       </span>
                     </p>
@@ -238,18 +238,18 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
             ))}
           </ol>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ink p-5 text-white sm:p-6">
-            <p className="text-[15px] text-white/80">Want the full module-by-module syllabus?</p>
+            <p className="text-[15px] text-white/80">Want the Full Module-by-Module Syllabus?</p>
             <EnquiryButton
               variant="light"
               interest={program.slug}
-              title={`Get the detailed ${program.shortName} syllabus`}
+              title={`Get the Detailed ${program.shortName} Syllabus`}
             >
-              Request the syllabus
+              Request the Syllabus
             </EnquiryButton>
           </div>
         </Block>
 
-        <Block id="tools" eyebrow="Tools & technologies" title="What you'll work with">
+        <Block id="tools" eyebrow="Tools & technologies" title="What You'll Work With">
           <ul className="flex flex-wrap gap-2.5">
             {program.tools.map((tool) => (
               <li
@@ -262,7 +262,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           </ul>
           {program.skills && (
             <>
-              <h3 className="mt-10 text-xl font-semibold tracking-tight">Skills you will gain</h3>
+              <h3 className="mt-10 text-xl font-semibold tracking-tight">Skills You Will Gain</h3>
               <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {program.skills.map((skill) => (
                   <li key={skill} className="flex gap-3 text-[15px] leading-relaxed">
@@ -275,7 +275,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           )}
         </Block>
 
-        <Block id="projects" eyebrow="Projects" title="Build things you can show employers">
+        <Block id="projects" eyebrow="Projects" title="Build Things You Can Show Employers">
           <div className="grid gap-4 md:grid-cols-3">
             {program.projects.map((project, index) => (
               <Reveal key={project.title} delay={index * 0.06} className="h-full">
@@ -287,8 +287,8 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                   {project.problem ? (
                     <dl className="mt-3 space-y-3 text-[14.5px] leading-relaxed">
                       {[
-                        ['The problem', project.problem],
-                        ['What you build', project.text],
+                        ['The Problem', project.problem],
+                        ['What You Build', project.text],
                         ['Result', project.result],
                       ].map(([label, value]) =>
                         value ? (
@@ -321,7 +321,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           </div>
           {program.capstone && (
             <div className="mt-4 rounded-2xl border border-line bg-paper p-6">
-              <p className={cn('font-mono text-[12px] uppercase tracking-[0.18em]', a.text)}>Capstone project</p>
+              <p className={cn('font-mono text-[12px] uppercase tracking-[0.18em]', a.text)}>Capstone Project</p>
               <p className="mt-2 text-[15px] leading-relaxed">{program.capstone}</p>
             </div>
           )}
@@ -333,8 +333,8 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
             eyebrow="Certifications"
             title={
               program.certificationIntro
-                ? 'Certifications this course prepares you for'
-                : 'Prepare for official certifications'
+                ? 'Certifications This Course Prepares You For'
+                : 'Prepare for Official Certifications'
             }
           >
             {program.certificationIntro && (
@@ -365,7 +365,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
         <Block
           id="careers"
           eyebrow="Career outcomes"
-          title={program.careers ? `${program.careers.field ?? program.shortName} careers and salaries` : 'Roles this program prepares you for'}
+          title={program.careers ? `${program.careers.field ?? program.shortName} Careers and Salaries` : 'Roles This Program Prepares You For'}
         >
           <ul className="grid gap-3 sm:grid-cols-2">
             {program.roles.map((role) => (
@@ -385,15 +385,15 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
 
           {program.careers && (
             <>
-              <h3 className="mt-12 text-xl font-semibold tracking-tight">Salary snapshot</h3>
+              <h3 className="mt-12 text-xl font-semibold tracking-tight">Salary Snapshot</h3>
               <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-paper">
                 <table className="w-full min-w-[480px] text-left">
-                  <caption className="sr-only">{program.careers?.field ?? program.shortName} salaries in India</caption>
+                  <caption className="sr-only">{program.careers?.field ?? program.shortName} Salaries in India</caption>
                   <thead>
                     <tr className="border-b border-line text-[13px] text-muted">
                       <th scope="col" className="p-4 font-medium">Role</th>
                       <th scope="col" className="p-4 font-medium">Experience</th>
-                      <th scope="col" className="p-4 font-medium">Annual salary in India</th>
+                      <th scope="col" className="p-4 font-medium">Annual Salary in India</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -409,7 +409,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
               </div>
               <p className="mt-3 text-sm text-faint">{program.careers.salaryNote}</p>
 
-              <h3 className="mt-12 text-xl font-semibold tracking-tight">Career path</h3>
+              <h3 className="mt-12 text-xl font-semibold tracking-tight">Career Path</h3>
               <ol className="mt-5 grid gap-3 sm:grid-cols-3">
                 {program.careers.path.map((step, index) => (
                   <li key={step.stage} className="rounded-2xl border border-line bg-paper p-5">
@@ -426,7 +426,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
         </Block>
 
         {chooser && (
-          <Block id="fit" eyebrow="Is this course right for you?" title={`Compare our ${chooser.trackName} courses`}>
+          <Block id="fit" eyebrow="Is this course right for you?" title={`Compare Our ${chooser.trackName} Courses`}>
             <ul className="grid gap-3">
               {chooser.rows.map((row) => {
                 const current = row.slug === program.slug;
@@ -444,7 +444,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                         <span className="block text-[15px] text-muted">{row.background}</span>
                         <span className="mt-1 block text-[17px] font-semibold tracking-tight">
                           Choose {row.name}
-                          {current && <span className="ml-2 text-[13px] font-normal text-muted">(this course)</span>}
+                          {current && <span className="ml-2 text-[13px] font-normal text-muted">(This Course)</span>}
                         </span>
                       </span>
                       <ArrowRight
@@ -458,7 +458,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
             </ul>
             <p className="mt-4">
               <Link href={chooser.trackHref} className="text-[15px] font-medium underline-offset-4 hover:underline">
-                Compare all {chooser.trackName} courses →
+                Compare All {chooser.trackName} Courses →
               </Link>
             </p>
           </Block>

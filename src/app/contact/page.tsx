@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const CHANNELS = [
-  { icon: Phone, label: 'Staffing & services', value: site.phone, href: site.phoneHref },
+  { icon: Phone, label: 'Staffing & Services', value: site.phone, href: site.phoneHref },
   {
     icon: GraduationCap,
     label: 'Training & Placement',
@@ -22,7 +22,7 @@ const CHANNELS = [
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: 'Chat with our team',
+    value: 'Chat with Our Team',
     href: whatsappLink("Hi ARA Solutions, I'd like to talk to your team."),
   },
   { icon: Mail, label: 'Email', value: site.email, href: site.emailHref },
@@ -41,10 +41,10 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let&apos;s find the <em>right program</em> for you.
+            Let&apos;s Find the <em>Right Program</em> for You.
           </>
         }
-        intro="Send us a few details and an advisor will call you, or reach us directly by phone, WhatsApp or email."
+        intro="Send Us a Few Details and an Advisor Will Call You, or Reach Us Directly by Phone, WhatsApp or Email."
       />
       <section className="py-16 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -70,10 +70,10 @@ export default function ContactPage() {
             ))}
           </ul>
           <div className="rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-9">
-            <h2 className="text-2xl font-semibold tracking-tight">Request a callback</h2>
-            <p className="mt-1 text-muted">We&apos;ll use these details only to respond to your enquiry.</p>
+            <h2 className="text-2xl font-semibold tracking-tight">Request a Callback</h2>
+            <p className="mt-1 text-muted">We&apos;ll Use These Details Only to Respond to Your Enquiry.</p>
             <div className="mt-7">
-              <EnquiryForm submitLabel="Send enquiry" />
+              <EnquiryForm submitLabel="Send Enquiry" />
             </div>
           </div>
         </Container>

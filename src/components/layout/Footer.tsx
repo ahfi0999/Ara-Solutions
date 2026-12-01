@@ -41,8 +41,8 @@ export function Footer() {
               className="h-8 w-auto"
             />
             <p className="mt-6 max-w-sm leading-relaxed text-white/60">
-              IT staffing, recruitment and workforce solutions, and career-focused training and placement,
-              from Hyderabad for clients in India and abroad.
+              IT Staffing, Recruitment and Workforce Solutions, and Career-Focused Training and Placement,
+              from Hyderabad for Clients in India and Abroad.
             </p>
             <ul className="mt-8 space-y-3 text-[15px] text-white/75">
               <li>
@@ -91,10 +91,10 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p>© {year} ARA Solutions. All rights reserved.</p>
+            <p>© {year} ARA Solutions. All Rights Reserved.</p>
             <p className="text-[12px] text-white/35">
-              Salesforce, ServiceNow and Workday are trademarks of their respective owners. ARA Solutions is an independent
-              training provider.
+              Salesforce, ServiceNow and Workday Are Trademarks of Their Respective Owners. ARA Solutions Is an Independent
+              Training Provider.
             </p>
           </div>
           <p className="font-mono text-[12px] uppercase tracking-[0.18em]">{site.tagline}</p>

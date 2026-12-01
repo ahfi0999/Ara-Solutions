@@ -18,16 +18,16 @@ export function ServicesOverview() {
             eyebrow="Staffing services"
             title={
               <>
-                Hiring models that fit <em>how you work</em>
+                Hiring Models That Fit <em>How You Work</em>
               </>
             }
-            intro="From a single contract specialist to a full recruiting team, choose the engagement that matches your roadmap."
+            intro="From a Single Contract Specialist to a Full Recruiting Team, Choose the Engagement That Matches Your Roadmap."
           />
           <Link
             href="#how-we-hire"
             className="shrink-0 text-[15px] font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
           >
-            How we hire →
+            How We Hire →
           </Link>
         </div>
         <div className="mt-12">
@@ -47,9 +47,9 @@ export function RoleGroups({ dark = false, className }: { dark?: boolean; classN
   return (
     <div className={className}>
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">From core roles to niche skills</h3>
+        <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">From Core Roles to Niche Skills</h3>
         <p className={dark ? 'text-white/60' : 'text-muted'}>
-          Specialised IT, non-IT and industry recruitment.
+          Specialised IT, Non-IT and Industry Recruitment.
         </p>
       </div>
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
@@ -97,7 +97,7 @@ export function RoleGroups({ dark = false, className }: { dark?: boolean; classN
         ))}
       </div>
       <p className={cn('mt-10', dark ? 'text-white/70' : 'text-text/80')}>
-        From specialist hires to large-scale teams.
+        From Specialist Hires to Large-Scale Teams.
       </p>
     </div>
   );
@@ -107,7 +107,7 @@ const ROLE_ICONS: Record<string, typeof Briefcase> = {
   'AI & Data': Database,
   'Cloud & Security': CloudCog,
   'Enterprise & Software': Code2,
-  'Corporate functions': Users,
-  'Healthcare & engineering': HeartPulse,
-  'Commerce & operations': Truck,
+  'Corporate Functions': Users,
+  'Healthcare & Engineering': HeartPulse,
+  'Commerce & Operations': Truck,
 };

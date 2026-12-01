@@ -16,21 +16,21 @@ const CANDIDATES = [
   {
     initials: 'SK',
     name: 'Senior ServiceNow Developer',
-    meta: '6 yrs · ITSM, Flow Designer',
+    meta: '6 Yrs · ITSM, Flow Designer',
     status: 'Interview',
     trained: false,
   },
   {
     initials: 'PR',
     name: 'ServiceNow Developer',
-    meta: '2 yrs · CSA certified',
+    meta: '2 Yrs · CSA Certified',
     status: 'Offer',
     trained: true,
   },
   {
     initials: 'AM',
     name: 'Platform Engineer',
-    meta: '4 yrs · Scripting, IntegrationHub',
+    meta: '4 Yrs · Scripting, IntegrationHub',
     status: 'Screened',
     trained: false,
   },
@@ -65,7 +65,7 @@ export function TalentConsole() {
             <span className="size-2.5 rounded-full bg-white/15" />
             <span className="size-2.5 rounded-full bg-white/15" />
           </div>
-          <p className="font-mono text-[11px] text-white/50">requisition · REQ-2041</p>
+          <p className="font-mono text-[11px] text-white/50">Requisition · REQ-2041</p>
           <span className="ml-auto rounded-full bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/60">
             Contract · C2C
           </span>
@@ -73,8 +73,8 @@ export function TalentConsole() {
 
         <div className="space-y-5 p-5">
           <div>
-            <p className="text-[15px] font-medium text-white">ServiceNow Developer · 3 positions</p>
-            <p className="mt-0.5 text-[12.5px] text-white/45">Hyderabad · Hybrid · Start within 2 weeks</p>
+            <p className="text-[15px] font-medium text-white">ServiceNow Developer · 3 Positions</p>
+            <p className="mt-0.5 text-[12.5px] text-white/45">Hyderabad · Hybrid · Start Within 2 Weeks</p>
           </div>
 
           <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -143,10 +143,10 @@ export function TalentConsole() {
 
           <div className="flex flex-wrap gap-2 text-[11.5px] text-white/60">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1">
-              <ShieldCheck aria-hidden className="size-3.5 text-emerald-300" /> Background verified
+              <ShieldCheck aria-hidden className="size-3.5 text-emerald-300" /> Background Verified
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1">
-              <BadgeCheck aria-hidden className="size-3.5 text-sky-300" /> Technically screened
+              <BadgeCheck aria-hidden className="size-3.5 text-sky-300" /> Technically Screened
             </span>
           </div>
         </div>

@@ -61,7 +61,7 @@ function Confetti() {
  * (shown under the heading) let other pages reuse it.
  */
 export function Journey({
-  eyebrow = 'How it works',
+  eyebrow = 'How It Works',
   id = 'journey',
   children,
 }: {
@@ -120,14 +120,14 @@ export function Journey({
             eyebrow={eyebrow}
             title={
               <>
-                From your first call to <em>your first offer.</em>
+                From Your First Call to <em>Your First Offer.</em>
               </>
             }
-            intro="A clear, supported path. You always know what comes next and who to ask."
+            intro="A Clear, Supported Path. You Always Know What Comes Next and Who to Ask."
           />
           {children}
           <EnquiryButton className="mt-8" arrow>
-            Start with step one
+            Start with Step One
           </EnquiryButton>
         </div>
 

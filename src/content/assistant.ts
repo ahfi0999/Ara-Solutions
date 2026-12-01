@@ -85,8 +85,8 @@ Location: ${site.address.city}, ${site.address.region}`;
 
 /** Suggested first questions shown when the chat opens. */
 export const STARTER_QUESTIONS = [
-  'Which training course is right for me?',
-  'Do you help with placement?',
-  'I want to hire IT talent',
-  'What does ServiceNow training cover?',
+  'Which Training Course Is Right for Me?',
+  'Do You Help with Placement?',
+  'I Want to Hire IT Talent',
+  'What Does ServiceNow Training Cover?',
 ];

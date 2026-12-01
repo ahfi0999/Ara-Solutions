@@ -163,10 +163,10 @@ function Tick({ className }: { className?: string }) {
  * so rounds alternate between IT and non-IT hiring. The people are illustrations, not real candidates.
  */
 const REQUIREMENTS = [
-  'Salesforce Admin · 5 yrs',
-  'HR Executive · 3 yrs',
-  'Data Engineer · 4 yrs',
-  'Finance Analyst · 2 yrs',
+  'Salesforce Admin · 5 Yrs',
+  'HR Executive · 3 Yrs',
+  'Data Engineer · 4 Yrs',
+  'Finance Analyst · 2 Yrs',
 ];
 const AVATARS = [
   { bg: '#fde2e4', skin: '#c68863', hair: '#2b1d16', shirt: '#1f2680', hairStyle: 'short' },
@@ -179,7 +179,7 @@ const AVATARS = [
 /** The open-market checks the navy candidate collects, in order (steps 3 to 5). */
 const SLOW_BADGES = [
   { step: 2, label: 'Screened' },
-  { step: 3, label: 'L1 + video' },
+  { step: 3, label: 'L1 + Video' },
   { step: 4, label: 'Verified' },
 ];
 /** Where each candidate's clock starts ("Candidate sourcing") and stops ("Profile submission"), as journey stops. */
@@ -251,11 +251,11 @@ function SourcingDesk({
         </motion.span>
         <span aria-hidden className="h-3.5 w-px shrink-0 animate-pulse bg-ink/60" />
         <span className="ml-auto hidden shrink-0 rounded-full bg-ink px-2 py-0.5 text-[10px] font-medium text-white xl:inline">
-          New requirement
+          New Requirement
         </span>
       </div>
       <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted xl:mt-2.5">
-        Both channels, in parallel
+        Both Channels, in Parallel
       </p>
       <div className="mt-2 grid grid-cols-2 gap-2 xl:mt-2.5 xl:gap-2.5">
         {/* Our database */}
@@ -270,12 +270,12 @@ function SourcingDesk({
             </span>
           </p>
           <p className="mt-0.5 hidden text-[11px] leading-snug text-muted xl:block">
-            10,000+ screened talent profiles
+            10,000+ Screened Talent Profiles
           </p>
           <div className="mt-1.5 flex h-5 items-center gap-1.5 text-[11px] xl:mt-2">
             {fastStatus === 'done' ? (
               <span className="flex items-center gap-1 font-medium text-emerald-700">
-                <Check aria-hidden className="size-3.5" strokeWidth={3} /> Match submitted
+                <Check aria-hidden className="size-3.5" strokeWidth={3} /> Match Submitted
               </span>
             ) : fastStatus === 'matching' ? (
               <>
@@ -291,7 +291,7 @@ function SourcingDesk({
                     </motion.span>
                   ))}
                 </span>
-                <span className="text-muted">Matching profiles…</span>
+                <span className="text-muted">Matching Profiles…</span>
               </>
             ) : (
               <span className="flex items-center gap-1.5 text-muted">
@@ -316,7 +316,7 @@ function SourcingDesk({
             </span>
           </p>
           <p className="mt-0.5 hidden text-[11px] leading-snug text-muted xl:block">
-            Full assessment, step by step
+            Full Assessment, Step by Step
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1 xl:mt-2">
             {SLOW_BADGES.map((badge) => {
@@ -636,7 +636,7 @@ function FlowDiagram() {
                             {/* Full labels where there is room; small tick chips on smaller laptops. */}
                             <span className="hidden xl:inline">
                               {passed ? '✓ ' : ''}
-                              {badge.label === 'L1 + video' ? 'L1' : badge.label}
+                              {badge.label === 'L1 + Video' ? 'L1' : badge.label}
                             </span>
                             <span className="xl:hidden">
                               {passed ? (
@@ -1084,7 +1084,7 @@ function FlowStory() {
         {/* The two channels, side by side: the line splits here. */}
         <li ref={forkRef} className="relative z-20 pt-1">
           <p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            Both channels, in parallel
+            Both Channels, in Parallel
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col rounded-2xl border border-navy/20 bg-paper p-3.5 shadow-soft">
@@ -1092,7 +1092,7 @@ function FlowStory() {
                 <Search aria-hidden className="size-4 shrink-0 text-navy" /> {openMarket.name}
               </p>
               <p className="mt-1 text-2xl font-semibold tracking-tight text-navy">{openMarket.time}</p>
-              <p className="text-[13px] leading-snug text-muted">Full assessment, step by step</p>
+              <p className="text-[13px] leading-snug text-muted">Full Assessment, Step by Step</p>
               <div className="mt-auto flex flex-wrap gap-1 pt-2.5">
                 {SLOW_BADGES.map((badge) => {
                   const passed = story.passed > badge.step;
@@ -1119,7 +1119,7 @@ function FlowStory() {
                           <span className="size-1.5 rounded-full bg-current" />
                         )}
                       </span>
-                      {badge.label === 'L1 + video' ? (
+                      {badge.label === 'L1 + Video' ? (
                         <>
                           {/* Short label on phones, so the three badges fit on two lines. */}
                           <span className="sm:hidden">L1</span>
@@ -1138,11 +1138,11 @@ function FlowStory() {
                 <Database aria-hidden className="size-4 shrink-0 text-brand" /> {database.name}
               </p>
               <p className="mt-1 text-2xl font-semibold tracking-tight text-brand">{database.time}</p>
-              <p className="text-[13px] leading-snug text-muted">10,000+ screened talent profiles</p>
+              <p className="text-[13px] leading-snug text-muted">10,000+ Screened Talent Profiles</p>
               <div className="mt-auto flex min-h-7 items-center pt-2.5 text-[12px]">
                 {dbStatus === 'done' ? (
                   <span className="flex items-center gap-1 font-medium text-emerald-700">
-                    <Check aria-hidden className="size-3.5" strokeWidth={3} /> Match submitted
+                    <Check aria-hidden className="size-3.5" strokeWidth={3} /> Match Submitted
                   </span>
                 ) : dbStatus === 'matching' ? (
                   <span className="flex items-center gap-1.5 text-muted">
@@ -1248,7 +1248,7 @@ function FlowStory() {
  * `eyebrow` and `approachLink` let the Approach page reuse it (without linking to itself).
  */
 export function HiringFlow({
-  eyebrow = 'How we hire',
+  eyebrow = 'How We Hire',
   approachLink = true,
 }: {
   eyebrow?: string;
@@ -1262,10 +1262,10 @@ export function HiringFlow({
             eyebrow={eyebrow}
             title={
               <>
-                From requirement <em>to recruitment</em>
+                From Requirement <em>to Recruitment</em>
               </>
             }
-            intro="Two sourcing channels. One complete hiring journey. Profiles from our own database reach you in hours; open-market candidates are fully assessed first."
+            intro="Two Sourcing Channels. One Complete Hiring Journey. Profiles from Our Own Database Reach You in Hours; Open-Market Candidates Are Fully Assessed First."
           />
           {approachLink && (
             <ButtonLink
@@ -1274,7 +1274,7 @@ export function HiringFlow({
               arrow
               className="shrink-0 self-start lg:self-auto"
             >
-              See our approach
+              See Our Approach
             </ButtonLink>
           )}
         </div>

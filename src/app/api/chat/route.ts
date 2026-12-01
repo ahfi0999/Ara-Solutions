@@ -39,13 +39,13 @@ export function GET() {
 export async function POST(request: Request) {
   const settings = config();
   if (!isConfigured(settings)) {
-    return Response.json({ error: 'The assistant is not configured yet.' }, { status: 503 });
+    return Response.json({ error: 'The Assistant Is Not Configured Yet.' }, { status: 503 });
   }
 
   const ip = (request.headers.get('x-forwarded-for') || 'local').split(',')[0].trim();
   if (rateLimited(ip)) {
     return Response.json(
-      { error: "You've sent a lot of messages. Please wait a few minutes, or WhatsApp our team." },
+      { error: "You've Sent a Lot of Messages. Please Wait a Few Minutes, or WhatsApp Our Team." },
       { status: 429 },
     );
   }
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: 'Invalid request.' }, { status: 400 });
+    return Response.json({ error: 'Invalid Request.' }, { status: 400 });
   }
   const messages = (Array.isArray(body?.messages) ? body.messages : [])
     .filter(
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
     .slice(-MAX_MESSAGES)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
   if (messages.length === 0 || messages.at(-1)?.role !== 'user') {
-    return Response.json({ error: 'Please type a question.' }, { status: 400 });
+    return Response.json({ error: 'Please Type a Question.' }, { status: 400 });
   }
 
   let upstream: Response;
@@ -86,12 +86,12 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('[ask-ara] provider unreachable:', (error as Error).message);
-    return Response.json({ error: 'The assistant is unavailable right now.' }, { status: 502 });
+    return Response.json({ error: 'The Assistant Is Unavailable Right Now.' }, { status: 502 });
   }
 
   if (!upstream.ok || !upstream.body) {
     console.error('[ask-ara] provider error', upstream.status, (await upstream.text()).slice(0, 500));
-    return Response.json({ error: 'The assistant is unavailable right now.' }, { status: 502 });
+    return Response.json({ error: 'The Assistant Is Unavailable Right Now.' }, { status: 502 });
   }
 
   // Convert the provider's server-sent events into a plain text stream for the browser.

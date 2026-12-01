@@ -156,14 +156,14 @@ function Connector({ step }: { step: number }) {
 
 function SalesforceVisual() {
   return (
-    <Frame title="Flow Builder · Case escalation" steps={4}>
+    <Frame title="Flow Builder · Case Escalation" steps={4}>
       {(s) => (
         <>
           <Node
             step={0}
             icon={Zap}
-            label="Trigger: Case created"
-            sub="Record-triggered flow"
+            label="Trigger: Case Created"
+            sub="Record-Triggered Flow"
             tone="bg-sky-400/15 text-sky-300"
           />
           <Connector step={1} />
@@ -180,14 +180,14 @@ function SalesforceVisual() {
               step={2}
               icon={UserCheck}
               label="Assign to Tier 2"
-              sub="Queue update"
+              sub="Queue Update"
               tone="bg-sky-400/15 text-sky-300"
             />
             <Node
               step={3}
               icon={Bot}
               label="Agentforce"
-              sub="Draft first reply"
+              sub="Draft First Reply"
               tone="bg-violet-400/15 text-violet-300"
             />
           </div>
@@ -198,7 +198,7 @@ function SalesforceVisual() {
               s(4),
             )}
           >
-            <Check aria-hidden className="size-4" /> SLA met · customer notified
+            <Check aria-hidden className="size-4" /> SLA Met · Customer Notified
           </div>
         </>
       )}
@@ -213,26 +213,26 @@ function GenAiVisual() {
     { doc: 'faq.md', score: '0.81' },
   ];
   return (
-    <Frame title="RAG assistant · Company documents" steps={6}>
+    <Frame title="RAG Assistant · Company Documents" steps={6}>
       {(s) => (
         <>
           <div className={cn('rounded-xl bg-white/[0.06] px-4 py-2.5 text-[13px] text-white/85', s(0))}>
-            How many leave days do new joiners get?
+            How Many Leave Days Do New Joiners Get?
           </div>
           <Connector step={1} />
           <div className="grid grid-cols-2 gap-2">
             <Node
               step={1}
               icon={Sparkles}
-              label="Embed question"
-              sub="Vector · 1,536 dims"
+              label="Embed Question"
+              sub="Vector · 1,536 Dims"
               tone="bg-violet-400/15 text-violet-300"
             />
             <Node
               step={2}
               icon={Search}
-              label="Vector search"
-              sub="Top 3 chunks"
+              label="Vector Search"
+              sub="Top 3 Chunks"
               tone="bg-violet-400/15 text-violet-300"
             />
           </div>
@@ -259,7 +259,7 @@ function GenAiVisual() {
               s(6),
             )}
           >
-            New joiners receive the annual leave set out in the HR policy, pro-rated from their joining date.
+            New Joiners Receive the Annual Leave Set Out in the HR Policy, Pro-Rated from Their Joining Date.
             <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-violet-200">
               [1]
             </span>
@@ -275,14 +275,14 @@ function GenAiVisual() {
 
 function AgenticVisual() {
   return (
-    <Frame title="Multi-agent workflow · Support desk" steps={5}>
+    <Frame title="Multi-Agent Workflow · Support Desk" steps={5}>
       {(s) => (
         <>
           <Node
             step={0}
             icon={Workflow}
-            label="Supervisor agent"
-            sub="Plans and delegates the task"
+            label="Supervisor Agent"
+            sub="Plans and Delegates the Task"
             tone="bg-rose-400/15 text-rose-300"
             className="mx-auto max-w-[260px]"
           />
@@ -311,7 +311,7 @@ function AgenticVisual() {
             />
           </div>
           <div className={cn('mt-3 flex flex-wrap gap-1.5', s(4))}>
-            {['MCP · CRM', 'MCP · Tickets', 'Knowledge base', 'Email API'].map((tool) => (
+            {['MCP · CRM', 'MCP · Tickets', 'Knowledge Base', 'Email API'].map((tool) => (
               <span
                 key={tool}
                 className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[10.5px] text-white/60"
@@ -327,7 +327,7 @@ function AgenticVisual() {
               s(5),
             )}
           >
-            <ShieldCheck aria-hidden className="size-4" /> Refund over limit · waiting for human approval
+            <ShieldCheck aria-hidden className="size-4" /> Refund Over Limit · Waiting for Human Approval
           </div>
         </>
       )}
@@ -339,26 +339,26 @@ function ServiceNowVisual() {
   const tickets = [
     {
       id: 'INC0012',
-      text: 'VPN not connecting for sales team',
+      text: 'VPN Not Connecting for Sales Team',
       tag: 'P1 · Open',
       tone: 'bg-red-400/15 text-red-300',
     },
     {
       id: 'REQ0045',
-      text: 'New joiner laptop & access',
+      text: 'New Joiner Laptop & Access',
       tag: 'Approved',
       tone: 'bg-sky-400/15 text-sky-300',
     },
     {
       id: 'CHG0031',
-      text: 'Email server security patch',
+      text: 'Email Server Security Patch',
       tag: 'Scheduled',
       tone: 'bg-amber-400/15 text-amber-300',
     },
   ];
   const flow = ['Request', 'Approval', 'Fulfilment', 'Closed'];
   return (
-    <Frame title="IT service desk · Incident & request" steps={4}>
+    <Frame title="IT Service Desk · Incident & Request" steps={4}>
       {(s) => (
         <>
           <ul className="space-y-1.5">
@@ -379,9 +379,9 @@ function ServiceNowVisual() {
           </ul>
           <div className={cn('mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3.5', s(3))}>
             <p className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-wider text-white/45">
-              REQ0045 workflow
+              REQ0045 Workflow
               <span className="flex items-center gap-1 normal-case tracking-normal">
-                <Clock3 aria-hidden className="size-3" /> 4h left on SLA
+                <Clock3 aria-hidden className="size-3" /> 4h Left on SLA
               </span>
             </p>
             <ol className="mt-3 flex items-center">
@@ -420,7 +420,7 @@ function ServiceNowVisual() {
               s(4),
             )}
           >
-            <Sparkles aria-hidden className="size-4" /> ServiceNow Otto summarised INC0012 for the resolver group
+            <Sparkles aria-hidden className="size-4" /> ServiceNow Otto Summarised INC0012 for the Resolver Group
           </div>
         </>
       )}
@@ -432,21 +432,21 @@ const EVENTS = [14, 18, 11, 22, 30, 26, 19, 34, 41, 28, 24, 37, 45, 33, 27, 21];
 
 function CyberVisual() {
   const alerts = [
-    { text: 'Unusual login from a new location', level: 'High', tone: 'bg-red-400/15 text-red-300' },
-    { text: 'Phishing email quarantined', level: 'Medium', tone: 'bg-amber-400/15 text-amber-300' },
-    { text: 'Malware blocked on endpoint WS-14', level: 'Medium', tone: 'bg-amber-400/15 text-amber-300' },
-    { text: 'Firewall rule updated by admin', level: 'Info', tone: 'bg-sky-400/15 text-sky-300' },
+    { text: 'Unusual Login from a New Location', level: 'High', tone: 'bg-red-400/15 text-red-300' },
+    { text: 'Phishing Email Quarantined', level: 'Medium', tone: 'bg-amber-400/15 text-amber-300' },
+    { text: 'Malware Blocked on Endpoint WS-14', level: 'Medium', tone: 'bg-amber-400/15 text-amber-300' },
+    { text: 'Firewall Rule Updated by Admin', level: 'Info', tone: 'bg-sky-400/15 text-sky-300' },
   ];
   const max = Math.max(...EVENTS);
   return (
-    <Frame title="Security operations centre · Live alerts" steps={4}>
+    <Frame title="Security Operations Centre · Live Alerts" steps={4}>
       {(s) => (
         <>
           <div className={cn('grid grid-cols-[auto_1fr] gap-3', s(0))}>
             <div className="flex flex-col items-center justify-center rounded-xl bg-white/[0.04] px-4 py-3">
               <ShieldCheck aria-hidden className="size-6 text-emerald-300" />
               <span className="mt-1 text-lg font-semibold text-white">98.7%</span>
-              <span className="text-[10.5px] text-white/45">threats blocked</span>
+              <span className="text-[10.5px] text-white/45">Threats Blocked</span>
             </div>
             <div className="flex flex-col rounded-xl bg-white/[0.04] px-3 py-2.5">
               <span className="font-mono text-[10.5px] uppercase tracking-wider text-white/45">
@@ -499,7 +499,7 @@ function CodeLine({ n, children }: { n: number; children: React.ReactNode }) {
 
 function FullStackVisual() {
   return (
-    <Frame title="JobSearch.tsx · Full stack app" steps={6}>
+    <Frame title="JobSearch.tsx · Full Stack App" steps={6}>
       {(s) => (
         <>
           <div className={cn('flex flex-wrap gap-1.5', s(0))}>
@@ -543,10 +543,10 @@ function FullStackVisual() {
             )}
           >
             <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-indigo-200">
-              <Sparkles aria-hidden className="size-3.5" /> AI assistant
+              <Sparkles aria-hidden className="size-3.5" /> AI Assistant
             </p>
             <p className="mt-1 text-[12.5px] text-white/85">
-              Add a loading state and cache the jobs API for 60 seconds?
+              Add a Loading State and Cache the Jobs API for 60 Seconds?
             </p>
           </div>
           <div
@@ -556,7 +556,7 @@ function FullStackVisual() {
             )}
           >
             <span className="flex items-center gap-2">
-              <Code2 aria-hidden className="size-4 text-emerald-300" /> Tests passed · deployed
+              <Code2 aria-hidden className="size-4 text-emerald-300" /> Tests Passed · Deployed
             </span>
             <span className="font-mono text-[10.5px] text-white/40">42s</span>
           </div>
@@ -570,7 +570,7 @@ function FullStackVisual() {
 function LearningPathVisual({ program }: { program: Program }) {
   const steps = program.modules.slice(0, 5);
   return (
-    <Frame title={`Learning path · ${program.shortName}`} steps={steps.length}>
+    <Frame title={`Learning Path · ${program.shortName}`} steps={steps.length}>
       {(s) => (
         <>
           <ol className="space-y-2">

@@ -74,7 +74,7 @@ export function TrainingPillars() {
           eyebrow="Why learn with ARA"
           title={
             <>
-              Training shaped by <em>real hiring</em>
+              Training Shaped by <em>Real Hiring</em>
             </>
           }
           intro={trainingApproach.paragraphs[0]}
@@ -82,10 +82,10 @@ export function TrainingPillars() {
         <TrainingPillarCards />
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
           <ButtonLink href="/training-placement/" variant="light" arrow>
-            Explore all programs
+            Explore All Programs
           </ButtonLink>
           <p className="text-white/60">
-            Built on 2 decades in the IT industry and 1,000+ professionals placed.
+            Built on 2 Decades in the IT Industry and 1,000+ Professionals Placed.
           </p>
         </div>
       </Container>
@@ -96,7 +96,7 @@ export function TrainingPillars() {
 /** Training figures: real numbers only (from ARA's original website and the program list). */
 const CAREER_FIGURES: Stat[] = [
   ...stats.filter((stat) => /placed|experience/i.test(stat.label)),
-  { value: allPrograms.length, suffix: '', label: 'Career-focused courses' },
+  { value: allPrograms.length, suffix: '', label: 'Career-Focused Courses' },
 ];
 
 /** Results for both audiences, side by side: hiring case studies and careers built. */
@@ -108,10 +108,10 @@ export function ResultsSplit() {
           eyebrow="Results"
           title={
             <>
-              Outcomes on <em>both sides</em>
+              Outcomes on <em>Both Sides</em>
             </>
           }
-          intro="The teams we have helped hire, and the careers our training has helped build."
+          intro="The Teams We Have Helped Hire, and the Careers Our Training Has Helped Build."
         />
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
           <Reveal className="h-full">
@@ -122,9 +122,9 @@ export function ResultsSplit() {
                 className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-[radial-gradient(circle,rgb(46_58_190/0.5),transparent_65%)] blur-2xl"
               />
               <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-brand-300">
-                For businesses
+                For Businesses
               </p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight">Hiring results</h3>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight">Hiring Results</h3>
               <ul className="mt-8 space-y-6">
                 {caseStudies.slice(0, 3).map((study) => (
                   <li
@@ -145,7 +145,7 @@ export function ResultsSplit() {
                 href="/company/case-studies/"
                 className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-brand-300 hover:text-white"
               >
-                View case studies <ArrowRight aria-hidden className="size-4" />
+                View Case Studies <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
           </Reveal>
@@ -157,9 +157,9 @@ export function ResultsSplit() {
                 className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-[radial-gradient(circle,rgb(255_110_118/0.35),transparent_65%)] blur-2xl"
               />
               <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/75">
-                For individuals
+                For Individuals
               </p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight">Careers built</h3>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight">Careers Built</h3>
               <ul className="mt-8 space-y-6">
                 {CAREER_FIGURES.map((figure) => (
                   <li
@@ -177,7 +177,7 @@ export function ResultsSplit() {
                 href="/company/case-studies/#training-outcomes"
                 className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-white/85 hover:text-white"
               >
-                See training outcomes <ArrowRight aria-hidden className="size-4" />
+                See Training Outcomes <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
           </Reveal>

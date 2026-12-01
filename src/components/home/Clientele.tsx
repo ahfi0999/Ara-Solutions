@@ -35,7 +35,7 @@ export function Clientele({
   alumni = true,
   className,
   title,
-  alumniLabel = 'And where the professionals we trained now work',
+  alumniLabel = 'And Where the Professionals We Trained Now Work',
   hireHref,
   more,
 }: {
@@ -57,11 +57,11 @@ export function Clientele({
             title={
               title ?? (
                 <>
-                  Organisations we have <em>recruited for</em>
+                  Organisations We Have <em>Recruited For</em>
                 </>
               )
             }
-            intro="Clients in India, the USA and the UK trust ARA Solutions with their IT and non‑IT hiring."
+            intro="Clients in India, the USA and the UK Trust ARA Solutions with Their IT and Non‑IT Hiring."
           />
           {hireHref ? (
             <ButtonLink href={hireHref} size="lg" arrow className="shrink-0 self-start lg:self-auto">
@@ -75,7 +75,7 @@ export function Clientele({
         </div>
 
         <div className="mt-12">
-          <LogoMarquee items={CLIENTS} duration={70} label="Organisations we have recruited for" />
+          <LogoMarquee items={CLIENTS} duration={70} label="Organisations We Have Recruited For" />
         </div>
 
         {alumni && (
@@ -90,7 +90,7 @@ export function Clientele({
                 items={ALUMNI}
                 duration={55}
                 reverse
-                label="Companies where professionals trained by ARA work"
+                label="Companies Where Professionals Trained by ARA Work"
               />
             </div>
           </>

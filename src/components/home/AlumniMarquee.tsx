@@ -16,7 +16,7 @@ const ALUMNI = alumniCompanies.map((company) => ({
  * home page's client section. Used on the Training & Placement pages.
  */
 export function AlumniMarquee({
-  title = 'Where our alumni work',
+  title = 'Where Our Alumni Work',
   className,
 }: {
   title?: string;

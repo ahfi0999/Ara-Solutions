@@ -26,17 +26,17 @@ export default function ServicesPage() {
         eyebrow="Staffing services"
         title={
           <>
-            The right people, <em>hired the right way.</em>
+            The Right People, <em>Hired the Right Way.</em>
           </>
         }
-        intro="IT and non-IT hiring for growing companies: contract, permanent, outsourced and international. Profiles from our own database in 2 to 4 hours, open-market candidates fully assessed within 48 hours."
+        intro="IT and Non-IT Hiring for Growing Companies: Contract, Permanent, Outsourced and International. Profiles from Our Own Database in 2 to 4 Hours, Open-Market Candidates Fully Assessed Within 48 Hours."
       >
         <div className="flex flex-wrap gap-3">
-          <EnquiryButton size="lg" arrow interest="hiring" title="Tell us about the talent you need">
-            Hire talent
+          <EnquiryButton size="lg" arrow interest="hiring" title="Tell Us About the Talent You Need">
+            Hire Talent
           </EnquiryButton>
           <ButtonLink href="#how-we-hire" variant="ghost-light" size="lg">
-            How we hire
+            How We Hire
           </ButtonLink>
         </div>
       </PageHero>
@@ -47,10 +47,10 @@ export default function ServicesPage() {
             eyebrow="What we provide"
             title={
               <>
-                Hiring models that fit <em>how you work</em>
+                Hiring Models That Fit <em>How You Work</em>
               </>
             }
-            intro="From a single contract specialist to a full recruiting team, choose the engagement that matches your roadmap."
+            intro="From a Single Contract Specialist to a Full Recruiting Team, Choose the Engagement That Matches Your Roadmap."
           />
           <div className="mt-12">
             <ServiceCards />
@@ -67,14 +67,14 @@ export default function ServicesPage() {
         items={hiringFaqs}
         title={
           <>
-            Hiring questions, <em>answered.</em>
+            Hiring Questions, <em>Answered.</em>
           </>
         }
       />
       <ClosingCta
         defaultInterest="hiring"
-        title="Tell us about the role you need to fill."
-        intro="Share a few details and our team will call you back with a shortlist plan and timeline."
+        title="Tell Us About the Role You Need to Fill."
+        intro="Share a Few Details and Our Team Will Call You Back with a Shortlist Plan and Timeline."
       />
     </>
   );
