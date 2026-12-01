@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight,
   ArrowUpRight,
+  Check,
   Ear,
   GraduationCap,
   Hammer,
@@ -12,7 +12,15 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
-import { about } from '@/content/company';
+import {
+  about,
+  afterJoining,
+  deliveryStructures,
+  processBenefits,
+  trainingApproach,
+} from '@/content/company';
+import { caseStudies } from '@/content/records';
+import { alumniCompanies } from '@/content/home';
 import { allPrograms } from '@/content/programs';
 import { trackHref, trackPrograms, tracks } from '@/content/tracks';
 import { stats } from '@/content/site';
@@ -22,7 +30,12 @@ import { Container, SectionHeading } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/Button';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
-import { Clientele } from '@/components/home/Clientele';
+import { ALUMNI_HEIGHT, Clientele } from '@/components/home/Clientele';
+import { HiringFlow } from '@/components/home/HiringFlow';
+import { Journey } from '@/components/home/Journey';
+import { LogoMarquee } from '@/components/home/LogoMarquee';
+import { Testimonials } from '@/components/home/Testimonials';
+import { Figure } from '@/components/motion/primitives';
 import { Faq } from '@/components/home/Faq';
 import { ClosingCta } from '@/components/home/ClosingCta';
 
@@ -56,6 +69,11 @@ const FIGURES = [
 const ONE_ROOF_ICONS: LucideIcon[] = [Target, GraduationCap, Users];
 const HOW_ICONS: LucideIcon[] = [Ear, ScanSearch, Hammer, Handshake];
 
+/**
+ * About Us: who ARA Solutions is, then its approach (how it hires and how it trains) and its case studies,
+ * all on one page. Our Approach and Case Studies used to be pages of their own; their old addresses
+ * redirect to their parts here (next.config.ts).
+ */
 export default function AboutPage() {
   return (
     <>
@@ -310,7 +328,217 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 8. Companies we have recruited for, and where our learners work */}
+      {/* 7. Our Approach: how we hire, then how we train */}
+      <PartIntro
+        id="our-approach"
+        eyebrow="Our Approach"
+        title={
+          <>
+            One Standard for Every Hire <em>and Every Learner.</em>
+          </>
+        }
+        intro="A Disciplined, Transparent Process for Companies Hiring with Us, and a Hands-on Path from First Class to Placement for Individuals Training with Us."
+      >
+        <ButtonLink href="#how-we-hire" size="lg" arrow>
+          How We Hire
+        </ButtonLink>
+        <ButtonLink href="#how-we-train" variant="ghost-light" size="lg">
+          How We Train
+        </ButtonLink>
+      </PartIntro>
+
+      {/* For businesses */}
+      <HiringFlow eyebrow="For businesses: how we hire" approachLink={false} />
+
+      <section className="border-y border-line bg-paper/70 py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Beyond placement"
+            title={
+              <>
+                Our Commitment Doesn’t End <em>at Joining</em>
+              </>
+            }
+            intro="Beyond Recruitment, Beyond Placement: Building Partnerships That Last."
+          />
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {afterJoining.map((step, index) => (
+              <Reveal as="li" key={step.title} delay={index * 0.07} className="h-full">
+                <div className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6 shadow-soft">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-ink font-mono text-[12px] font-semibold text-white">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold leading-tight tracking-tight">{step.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{step.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {processBenefits.standards.map((standard) => (
+              <li
+                key={standard}
+                className="flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm"
+              >
+                <Check aria-hidden className="size-4 text-brand" /> {standard}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+        <div aria-hidden className="grid-lines absolute inset-0" />
+        <Container className="relative">
+          <SectionHeading
+            tone="dark"
+            eyebrow="Delivery structures"
+            title="Built Around How Your Team Works"
+          />
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {deliveryStructures.map((item, index) => (
+              <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-7">
+                <span className="font-mono text-sm text-brand-300">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-white/60">{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-28">
+        <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <SectionHeading
+            eyebrow="Why it matters"
+            title={
+              <>
+                A Bad Process Costs More <em>Than You Think</em>
+              </>
+            }
+            intro={processBenefits.intro}
+          />
+          <ul className="grid content-center gap-3">
+            {processBenefits.items.map((item) => (
+              <li key={item.title} className="rounded-2xl border border-line bg-paper p-6 shadow-soft">
+                <p className="text-lg font-semibold tracking-tight">{item.title}</p>
+                <p className="mt-1 text-muted">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* For individuals */}
+      <div className="border-t border-line">
+        <Journey id="how-we-train" eyebrow="For individuals: how we train">
+          <p className="mt-6 text-lg leading-relaxed text-muted">{trainingApproach.paragraphs[0]}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {trainingApproach.points.map((point) => (
+              <li
+                key={point}
+                className="flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[14px]"
+              >
+                <Check aria-hidden className="size-4 text-brand" /> {point}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/training-placement/"
+            className="mt-6 inline-block text-[15px] font-medium text-brand underline-offset-4 hover:underline"
+          >
+            Explore All Training Programs →
+          </Link>
+        </Journey>
+      </div>
+
+      {/* 8. Case Studies: hiring engagements, companies we have recruited for, training outcomes */}
+      <PartIntro
+        id="case-studies"
+        eyebrow="Case Studies"
+        title={
+          <>
+            Proven Delivery Outcomes. <em>Careers Launched.</em>
+          </>
+        }
+        intro="How We Have Staffed Engineering Teams, Run End-to-End Recruitment, Supported Market Entry and Built Leadership Pipelines, and Where the Professionals We Train Now Work."
+      >
+        <EnquiryButton size="lg" arrow interest="hiring">
+          Discuss Your Project
+        </EnquiryButton>
+        <ButtonLink href="#training-outcomes" variant="ghost-light" size="lg">
+          Training Outcomes
+        </ButtonLink>
+      </PartIntro>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="For businesses: hiring case studies"
+            title={
+              <>
+                Engagements We Have <em>Delivered</em>
+              </>
+            }
+          />
+        </Container>
+        <Container className="mt-12 space-y-6">
+          {caseStudies.map((study, index) => (
+            <Reveal key={study.id}>
+              <article className="overflow-hidden rounded-3xl border border-line bg-paper shadow-soft">
+                <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+                  <div>
+                    <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.18em] text-brand">
+                      <span className="text-faint">{String(index + 1).padStart(2, '0')}</span>
+                      {study.tag}
+                    </p>
+                    <h3 className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                      {study.title}
+                    </h3>
+                    <p className="mt-3 text-lg leading-relaxed text-muted">{study.description}</p>
+                    <dl className="mt-8 grid grid-cols-3 gap-3">
+                      {study.metrics.map((metric) => (
+                        <div key={metric.label} className="rounded-2xl bg-canvas p-4">
+                          <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                            <Figure value={metric.value} />
+                          </dd>
+                          <dt className="mt-1 text-[13px] leading-snug text-muted">{metric.label}</dt>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div className="space-y-5 text-[15px] leading-relaxed">
+                    {[
+                      ['Client', study.clientOverview],
+                      ['Challenge', study.challenge],
+                      ['Solution', study.solution],
+                    ].map(([label, text]) => (
+                      <div key={label}>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+                          {label}
+                        </p>
+                        <p className="mt-1.5 text-text/85">{text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="border-t border-line bg-canvas/60 px-7 py-6 sm:px-10">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">Key Outcomes</p>
+                  <ul className="mt-3 grid gap-2.5 md:grid-cols-3">
+                    {study.keyOutcomes.map((outcome) => (
+                      <li key={outcome} className="flex gap-2.5 text-[15px]">
+                        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+                        {outcome}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </Container>
+      </section>
+
       <Clientele
         className="border-t border-line"
         title={
@@ -318,18 +546,53 @@ export default function AboutPage() {
             Companies We Have <em>Recruited For</em>
           </>
         }
-        alumniLabel="Where Our Learners Now Work"
+        alumni={false}
         hireHref="/services/"
-        more={
-          <Link
-            href="/company/case-studies/"
-            className="group inline-flex items-center gap-2 font-semibold text-text transition-colors hover:text-brand"
-          >
-            Read Our Case Studies
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        }
       />
+
+      {/* Training outcomes (their figures are in "ARA Solutions in Numbers" above) */}
+      <section
+        id="training-outcomes"
+        className="overflow-hidden border-t border-line bg-paper/70 py-20 sm:py-28"
+      >
+        <Container>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow="For individuals: training outcomes"
+              title={
+                <>
+                  Careers Built <em>with ARA</em>
+                </>
+              }
+              intro="Our Training & Placement Programs Prepare Professionals for the Roles Companies Hire for, with Real Projects, Interview Preparation and Placement Assistance."
+            />
+            <ButtonLink href="/training-placement/" arrow className="shrink-0 self-start lg:self-auto">
+              Explore Training Programs
+            </ButtonLink>
+          </div>
+        </Container>
+        <Container className="mt-14">
+          <p className="flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden className="h-px flex-1 bg-text/15" />
+            Where the Professionals We Trained Now Work
+            <span aria-hidden className="h-px flex-1 bg-text/15" />
+          </p>
+          <div className="mt-8">
+            <LogoMarquee
+              label="Companies Where Professionals Trained by ARA Work"
+              duration={60}
+              items={alumniCompanies.map((company) => ({
+                id: company.logo,
+                name: company.name,
+                src: `/logos/alumni/${company.logo}.svg`,
+                height: ALUMNI_HEIGHT[company.size],
+              }))}
+            />
+          </div>
+        </Container>
+      </section>
+
+      <Testimonials />
 
       {/* 9. Questions people ask */}
       <div className="border-t border-line">
@@ -360,6 +623,31 @@ export default function AboutPage() {
         }
       />
     </>
+  );
+}
+
+/** Where a part of the page begins (Our Approach, Case Studies): a dark band with its title and jump links. */
+function PartIntro({
+  id,
+  eyebrow,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  title: React.ReactNode;
+  intro: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="relative overflow-hidden bg-ink py-16 text-white sm:py-24">
+      <div aria-hidden className="grid-lines absolute inset-0" />
+      <Container className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <SectionHeading tone="dark" eyebrow={eyebrow} title={title} intro={intro} />
+        <div className="flex shrink-0 flex-wrap gap-3">{children}</div>
+      </Container>
+    </section>
   );
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import { Check, Database, Search, Timer } from 'lucide-react';
 import { hiringProcess, sourcingChannels } from '@/content/home';
@@ -109,6 +109,29 @@ const EMPTY: Story = { ticks: {}, glow: {}, checking: null, arrived: [], hires: 
 
 function pad(n: number) {
   return String(n).padStart(2, '0');
+}
+
+/** True once the page runs in the browser; false in the server HTML, so live states (like "Searching…") stay out of it. */
+function useMounted() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted;
+}
+
+/** Tailwind's `lg` breakpoint, where the desktop diagram replaces the phone story. */
+const WIDE = '(min-width: 64rem)';
+const subscribeWide = (onChange: () => void) => {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+/** True on screens where the desktop diagram shows. Always false in the server HTML. */
+function useWide() {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
 }
 
 /** Centre of a step card, in diagram units. */
@@ -832,18 +855,30 @@ function Pop({ children, className, still }: { children: ReactNode; className?: 
   );
 }
 
+type RailPiece = {
+  part: 'first' | 'middle' | 'last';
+  ref: (el: HTMLDivElement | null) => void;
+  fillRef: (el: HTMLDivElement | null) => void;
+};
+
 function PhoneStep({
   index,
   story,
   still,
   cardRef,
   children,
+  after,
+  rail,
 }: {
   index: number;
   story: PhoneStory;
   still: boolean;
   cardRef: (el: HTMLDivElement | null) => void;
   children?: ReactNode;
+  /** Content below the card, in the same step (the two channels, after "Candidate sourcing"). */
+  after?: ReactNode;
+  /** This step's piece of the database's fast line, on the right of the open-market checks. */
+  rail?: RailPiece;
 }) {
   const step = hiringProcess[index];
   const final = index === hiringProcess.length - 1;
@@ -853,64 +888,82 @@ function PhoneStep({
   const checking = current && lane && index >= story.passed;
   return (
     <li className="relative">
-      {/* The stop on the line. */}
-      <span
-        aria-hidden
-        style={{ left: RAIL_LEFT }}
-        className={cn(
-          'absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-300',
-          index < story.passed ? 'border-navy bg-navy' : 'border-line bg-paper',
-        )}
-      />
-      <div
-        ref={cardRef}
-        className={cn(
-          'relative z-20 ml-12 rounded-2xl border p-4 transition-shadow duration-300',
-          lane && 'mr-10',
-          final ? 'border-brand bg-brand text-white shadow-lift' : 'border-line bg-paper shadow-soft',
-          current && (final ? 'ring-4 ring-brand/30' : 'ring-4 ring-navy/20'),
-        )}
-      >
-        <div className="flex items-center gap-3.5">
-          <span
-            className={cn(
-              'flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold',
-              final ? 'bg-white text-brand' : 'bg-ink text-white',
-            )}
-          >
-            {checking ? (
-              <span
-                aria-hidden
-                className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
-              />
-            ) : (
-              pad(index + 1)
-            )}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="font-semibold leading-tight">{step.title}</p>
-            <p className={cn('mt-0.5 text-[14px]', final ? 'text-white/85' : 'text-muted')}>
-              {step.short}
-              {final && `. ${sourcingChannels.outcome}.`}
-            </p>
-          </div>
-          {/* The tick has its own fixed slot, so a card never changes size when it appears. */}
-          <span className="flex size-6 shrink-0 items-center justify-center">
-            <AnimatePresence>{done && <Tick key="tick" />}</AnimatePresence>
-          </span>
+      {/* The three pieces meet in the 12px gaps between the cards, so they read as one line. */}
+      {rail && (
+        <div
+          aria-hidden
+          ref={rail.ref}
+          style={{ right: RAIL_RIGHT }}
+          className={cn(
+            'absolute w-[3px] translate-x-1/2 overflow-hidden bg-brand/15',
+            rail.part === 'first' ? '-top-3 rounded-t-full' : '-top-1.5',
+            rail.part === 'last' ? '-bottom-3 rounded-b-full' : '-bottom-1.5',
+          )}
+        >
+          <div ref={rail.fillRef} className="size-full origin-top bg-brand" />
         </div>
-        {/* Extras (the requirement, the arrival times) get a full-width row, lined up with the title. */}
-        {children && <div className="mt-2.5 pl-[50px]">{children}</div>}
-        {final && (
-          <AnimatePresence>
-            {story.passed >= hiringProcess.length && (
-              <Pop key="hired" still={still} className="absolute -top-3 right-4 bg-emerald-500 shadow-soft">
-                Hired
-              </Pop>
-            )}
-          </AnimatePresence>
-        )}
+      )}
+      <div className="relative">
+        {/* The stop on the line. */}
+        <span
+          aria-hidden
+          style={{ left: RAIL_LEFT }}
+          className={cn(
+            'absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 transition-colors duration-300',
+            index < story.passed ? 'border-navy bg-navy' : 'border-line bg-paper',
+          )}
+        />
+        <div
+          ref={cardRef}
+          className={cn(
+            'relative z-20 ml-12 rounded-2xl border p-4 transition-shadow duration-300',
+            lane && 'mr-10',
+            final ? 'border-brand bg-brand text-white shadow-lift' : 'border-line bg-paper shadow-soft',
+            current && (final ? 'ring-4 ring-brand/30' : 'ring-4 ring-navy/20'),
+          )}
+        >
+          <div className="flex items-center gap-3.5">
+            <span
+              className={cn(
+                'flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold',
+                final ? 'bg-white text-brand' : 'bg-ink text-white',
+              )}
+            >
+              {checking ? (
+                <span
+                  aria-hidden
+                  className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                />
+              ) : (
+                pad(index + 1)
+              )}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold leading-tight">{step.title}</p>
+              <p className={cn('mt-0.5 text-[14px]', final ? 'text-white/85' : 'text-muted')}>
+                {step.short}
+                {final && `. ${sourcingChannels.outcome}.`}
+              </p>
+            </div>
+            {/* The tick has its own fixed slot, so a card never changes size when it appears. */}
+            <span className="flex size-6 shrink-0 items-center justify-center">
+              <AnimatePresence>{done && <Tick key="tick" />}</AnimatePresence>
+            </span>
+          </div>
+          {/* Extras (the requirement, the arrival times) get a full-width row, lined up with the title. */}
+          {children && <div className="mt-2.5 pl-[50px]">{children}</div>}
+          {final && (
+            <AnimatePresence>
+              {story.passed >= hiringProcess.length && (
+                <Pop key="hired" still={still} className="absolute -top-3 right-4 bg-emerald-500 shadow-soft">
+                  Hired
+                </Pop>
+              )}
+            </AnimatePresence>
+          )}
+        </div>
       </div>
+      {after}
     </li>
   );
 }
@@ -920,11 +973,11 @@ function FlowStory() {
   const reduce = useReducedMotionSafe();
   const boxRef = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
-  const forkRef = useRef<HTMLLIElement>(null);
+  const forkRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const railFillRef = useRef<HTMLDivElement>(null);
-  const redRailRef = useRef<HTMLDivElement>(null);
-  const redFillRef = useRef<HTMLDivElement>(null);
+  const redRails = useRef<(HTMLDivElement | null)[]>([]);
+  const redFills = useRef<(HTMLDivElement | null)[]>([]);
   const navyRef = useRef<HTMLDivElement>(null);
   const redRef = useRef<HTMLDivElement>(null);
   const navyClockRef = useRef<HTMLSpanElement>(null);
@@ -932,6 +985,7 @@ function FlowStory() {
   const chipRef = useRef<HTMLParagraphElement>(null);
   const typed = useInView(chipRef, { margin: '0px 0px -30% 0px' });
   const [live, setLive] = useState<PhoneStory>(PHONE_START);
+  const mounted = useMounted();
   const story = reduce ? PHONE_DONE : live;
   const { database, openMarket } = sourcingChannels;
   const requirement = REQUIREMENTS[0];
@@ -948,10 +1002,18 @@ function FlowStory() {
       if (b.bottom < -innerHeight || b.top > innerHeight * 2) return;
       const els = cards.current;
       const fork = forkRef.current;
-      const redRail = redRailRef.current;
+      const segments = redRails.current;
       const navy = navyRef.current;
       const red = redRef.current;
-      if (els.length < hiringProcess.length || els.some((el) => !el) || !fork || !redRail || !navy || !red)
+      if (
+        els.length < hiringProcess.length ||
+        els.some((el) => !el) ||
+        segments.length < CHECK_STEPS.length ||
+        segments.some((el) => !el) ||
+        !fork ||
+        !navy ||
+        !red
+      )
         return;
       const rel = (el: Element) => {
         const r = el.getBoundingClientRect();
@@ -959,7 +1021,6 @@ function FlowStory() {
       };
       const n = els.map((el) => rel(el!));
       const forkBox = rel(fork);
-      const redRailBox = rel(redRail);
       const read = innerHeight * READ_LINE - b.top;
       const first = n[0].mid;
       const last = n[n.length - 1].mid;
@@ -1020,13 +1081,14 @@ function FlowStory() {
       }
       if (railFillRef.current)
         railFillRef.current.style.transform = `scaleY(${clamp01((navyY - first) / (last - first)).toFixed(4)})`;
-      const redFill =
-        phase === 'with'
-          ? 0
-          : phase === 'jumping'
-            ? clamp01((ry - redRailBox.top) / (redRailBox.bottom - redRailBox.top))
-            : 1;
-      if (redFillRef.current) redFillRef.current.style.transform = `scaleY(${redFill.toFixed(4)})`;
+      // The database line fills behind the red candidate, piece by piece.
+      segments.forEach((segment, i) => {
+        const fill = redFills.current[i];
+        if (!fill) return;
+        const s = rel(segment!);
+        const f = phase === 'with' ? 0 : phase === 'jumping' ? clamp01((ry - s.top) / (s.bottom - s.top)) : 1;
+        fill.style.transform = `scaleY(${f.toFixed(4)})`;
+      });
 
       const navyClock = navyClockRef.current;
       if (navyClock) {
@@ -1061,8 +1123,29 @@ function FlowStory() {
   const cardRef = (index: number) => (el: HTMLDivElement | null) => {
     cards.current[index] = el;
   };
-  const step = (index: number, children?: ReactNode) => (
-    <PhoneStep key={index} index={index} story={story} still={reduce} cardRef={cardRef(index)}>
+  const railFor = (index: number): RailPiece | undefined => {
+    const i = CHECK_STEPS.indexOf(index);
+    if (i < 0) return undefined;
+    return {
+      part: i === 0 ? 'first' : i === CHECK_STEPS.length - 1 ? 'last' : 'middle',
+      ref: (el) => {
+        redRails.current[i] = el;
+      },
+      fillRef: (el) => {
+        redFills.current[i] = el;
+      },
+    };
+  };
+  const step = (index: number, children?: ReactNode, after?: ReactNode) => (
+    <PhoneStep
+      key={index}
+      index={index}
+      story={story}
+      still={reduce}
+      cardRef={cardRef(index)}
+      after={after}
+      rail={railFor(index)}
+    >
       {children}
     </PhoneStep>
   );
@@ -1103,113 +1186,105 @@ function FlowStory() {
             <span aria-hidden className="h-3.5 w-px shrink-0 animate-pulse bg-ink/60" />
           </p>,
         )}
-        {step(1)}
-
-        {/* The two channels, side by side: the line splits here. */}
-        <li ref={forkRef} className="relative z-20 pt-1">
-          <p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            Both Channels, in Parallel
-          </p>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="flex flex-col rounded-2xl border border-navy/20 bg-paper p-3.5 shadow-soft">
-              <p className="flex items-center gap-1.5 text-[14px] font-semibold">
-                <Search aria-hidden className="size-4 shrink-0 text-navy" /> {openMarket.name}
-              </p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight text-navy">{openMarket.time}</p>
-              <p className="text-[13px] leading-snug text-muted">Full Assessment, Step by Step</p>
-              <div className="mt-auto flex flex-wrap gap-1 pt-2.5">
-                {SLOW_BADGES.map((badge) => {
-                  const passed = story.passed > badge.step;
-                  const checking = story.current === badge.step && !passed;
-                  return (
-                    <span
-                      key={badge.label}
-                      className={cn(
-                        'flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium transition-colors duration-300',
-                        passed
-                          ? 'bg-emerald-500/15 text-emerald-700'
-                          : checking
-                            ? 'bg-navy text-white'
-                            : 'bg-ink/5 text-faint',
-                      )}
-                    >
-                      {/* Same-width icon in every state, so the badges never re-wrap. */}
-                      <span aria-hidden className="flex size-3 items-center justify-center">
-                        {passed ? (
-                          <Check className="size-3" strokeWidth={3} />
-                        ) : checking ? (
-                          <span className="size-2.5 animate-spin rounded-full border-[1.5px] border-white/30 border-t-white" />
+        {step(
+          1,
+          undefined,
+          /* The two channels, side by side: the line splits here. */
+          <div ref={forkRef} className="relative z-20 mt-3 pt-1">
+            <p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+              Both Channels, in Parallel
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col rounded-2xl border border-navy/20 bg-paper p-3.5 shadow-soft">
+                <p className="flex items-center gap-1.5 text-[14px] font-semibold">
+                  <Search aria-hidden className="size-4 shrink-0 text-navy" /> {openMarket.name}
+                </p>
+                <p className="mt-1 text-2xl font-semibold tracking-tight text-navy">{openMarket.time}</p>
+                <p className="text-[13px] leading-snug text-muted">Full Assessment, Step by Step</p>
+                <div className="mt-auto flex flex-wrap gap-1 pt-2.5">
+                  {SLOW_BADGES.map((badge) => {
+                    const passed = story.passed > badge.step;
+                    const checking = story.current === badge.step && !passed;
+                    return (
+                      <span
+                        key={badge.label}
+                        className={cn(
+                          'flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium transition-colors duration-300',
+                          passed
+                            ? 'bg-emerald-500/15 text-emerald-700'
+                            : checking
+                              ? 'bg-navy text-white'
+                              : 'bg-ink/5 text-faint',
+                        )}
+                      >
+                        {/* Same-width icon in every state, so the badges never re-wrap. */}
+                        <span aria-hidden className="flex size-3 items-center justify-center">
+                          {passed ? (
+                            <Check className="size-3" strokeWidth={3} />
+                          ) : checking ? (
+                            <span className="size-2.5 animate-spin rounded-full border-[1.5px] border-white/30 border-t-white" />
+                          ) : (
+                            <span className="size-1.5 rounded-full bg-current" />
+                          )}
+                        </span>
+                        {badge.label === 'L1 + Video' ? (
+                          <>
+                            {/* Short label on phones, so the three badges fit on two lines. */}
+                            <span className="sm:hidden">L1</span>
+                            <span className="hidden sm:inline">{badge.label}</span>
+                          </>
                         ) : (
-                          <span className="size-1.5 rounded-full bg-current" />
+                          badge.label
                         )}
                       </span>
-                      {badge.label === 'L1 + Video' ? (
-                        <>
-                          {/* Short label on phones, so the three badges fit on two lines. */}
-                          <span className="sm:hidden">L1</span>
-                          <span className="hidden sm:inline">{badge.label}</span>
-                        </>
-                      ) : (
-                        badge.label
-                      )}
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="flex flex-col rounded-2xl border border-brand/30 bg-paper p-3.5 shadow-soft">
+                <p className="flex items-center gap-1.5 text-[14px] font-semibold">
+                  <Database aria-hidden className="size-4 shrink-0 text-brand" /> {database.name}
+                </p>
+                <p className="mt-1 text-2xl font-semibold tracking-tight text-brand">{database.time}</p>
+                <p className="text-[13px] leading-snug text-muted">10,000+ Screened Talent Profiles</p>
+                <div className="mt-auto flex min-h-7 items-center pt-2.5 text-[12px]">
+                  {!mounted ? null : dbStatus === 'done' ? (
+                    <span className="flex items-center gap-1 font-medium text-emerald-700">
+                      <Check aria-hidden className="size-3.5" strokeWidth={3} /> Match Submitted
                     </span>
-                  );
-                })}
+                  ) : dbStatus === 'matching' ? (
+                    <span className="flex items-center gap-1.5 text-muted">
+                      <span className="flex -space-x-1.5">
+                        {[0, 1, 2].map((i) => (
+                          <motion.span
+                            key={i}
+                            initial={{ opacity: 0, scale: 0.4 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: i * 0.12, type: 'spring', stiffness: 500, damping: 22 }}
+                          >
+                            <Avatar variant={i + 2} className="size-5 ring-2 ring-paper" />
+                          </motion.span>
+                        ))}
+                      </span>
+                      Matching…
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1.5 text-muted">
+                      <span
+                        aria-hidden
+                        className="size-3 animate-spin rounded-full border-2 border-brand/25 border-t-brand"
+                      />
+                      Searching…
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
-            <div className="flex flex-col rounded-2xl border border-brand/30 bg-paper p-3.5 shadow-soft">
-              <p className="flex items-center gap-1.5 text-[14px] font-semibold">
-                <Database aria-hidden className="size-4 shrink-0 text-brand" /> {database.name}
-              </p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight text-brand">{database.time}</p>
-              <p className="text-[13px] leading-snug text-muted">10,000+ Screened Talent Profiles</p>
-              <div className="mt-auto flex min-h-7 items-center pt-2.5 text-[12px]">
-                {dbStatus === 'done' ? (
-                  <span className="flex items-center gap-1 font-medium text-emerald-700">
-                    <Check aria-hidden className="size-3.5" strokeWidth={3} /> Match Submitted
-                  </span>
-                ) : dbStatus === 'matching' ? (
-                  <span className="flex items-center gap-1.5 text-muted">
-                    <span className="flex -space-x-1.5">
-                      {[0, 1, 2].map((i) => (
-                        <motion.span
-                          key={i}
-                          initial={{ opacity: 0, scale: 0.4 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: i * 0.12, type: 'spring', stiffness: 500, damping: 22 }}
-                        >
-                          <Avatar variant={i + 2} className="size-5 ring-2 ring-paper" />
-                        </motion.span>
-                      ))}
-                    </span>
-                    Matching…
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-1.5 text-muted">
-                    <span
-                      aria-hidden
-                      className="size-3 animate-spin rounded-full border-2 border-brand/25 border-t-brand"
-                    />
-                    Searching…
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        </li>
+          </div>,
+        )}
 
         {/* The open-market checks, with the database's fast line running down the right. */}
-        <li className="relative">
-          <div
-            aria-hidden
-            ref={redRailRef}
-            style={{ right: RAIL_RIGHT }}
-            className="absolute -bottom-3 -top-3 w-[3px] translate-x-1/2 overflow-hidden rounded-full bg-brand/15"
-          >
-            <div ref={redFillRef} className="size-full origin-top rounded-full bg-brand" />
-          </div>
-          <ol className="space-y-3">{CHECK_STEPS.map((index) => step(index))}</ol>
-        </li>
+        {CHECK_STEPS.map((index) => step(index))}
 
         {step(
           5,
@@ -1244,9 +1319,7 @@ function FlowStory() {
             <span
               ref={redClockRef}
               className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-brand px-1 font-mono text-[9.5px] leading-4 text-white opacity-0 transition-opacity duration-200"
-            >
-              0h
-            </span>
+            />
           </div>
           <div
             ref={navyRef}
@@ -1257,14 +1330,22 @@ function FlowStory() {
             <span
               ref={navyClockRef}
               className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded bg-navy px-1 font-mono text-[9.5px] leading-4 text-white opacity-0 transition-opacity duration-200"
-            >
-              0h
-            </span>
+            />
           </div>
         </>
       )}
     </div>
   );
+}
+
+/**
+ * The desktop diagram is built in the browser, and only on wide screens: the server HTML (and phones) carry the
+ * steps once, in the phone story. Until then an empty box of the same size holds its place, so nothing moves.
+ */
+function DesktopDiagram() {
+  const wide = useWide();
+  if (wide) return <FlowDiagram />;
+  return <div aria-hidden className="mt-14 hidden aspect-[1000/470] w-full lg:block" />;
 }
 
 /**
@@ -1293,7 +1374,7 @@ export function HiringFlow({
           />
           {approachLink && (
             <ButtonLink
-              href="/company/approach/"
+              href="/company/about/#our-approach"
               variant="ghost-dark"
               arrow
               className="shrink-0 self-start lg:self-auto"
@@ -1302,7 +1383,7 @@ export function HiringFlow({
             </ButtonLink>
           )}
         </div>
-        <FlowDiagram />
+        <DesktopDiagram />
         <FlowStory />
       </Container>
     </section>

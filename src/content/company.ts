@@ -35,7 +35,11 @@ export const about = {
         name: 'Fulltime Staffing',
         text: 'Permanent Hires Across Technology, Sales, HR, Finance and Operations.',
       },
-      { slug: 'corp-to-corp', name: 'Contract Staffing (C2C)', text: 'Skilled Consultants for Project Work.' },
+      {
+        slug: 'corp-to-corp',
+        name: 'Contract Staffing (C2C)',
+        text: 'Skilled Consultants for Project Work.',
+      },
       {
         slug: 'rpo',
         name: 'Recruitment Process Outsourcing (RPO)',
@@ -43,7 +47,7 @@ export const about = {
       },
       {
         slug: 'international-consulting',
-        name: 'International Consulting',
+        name: 'International Recruitment',
         text: 'Cross-Border Sourcing, Screening and Verification.',
       },
     ],

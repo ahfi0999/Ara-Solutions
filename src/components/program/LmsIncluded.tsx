@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { lmsFeatures } from '@/content/lms';
 import { Container } from '@/components/ui/Section';
-import { LMS_ICONS } from '@/components/program/lmsIcons';
+import { INCLUDED } from '@/components/program/lmsIcons';
 import { Item } from '@/components/program/CourseMotion';
+import { WaveBoat } from '@/components/program/WaveBoat';
+import { cn } from '@/lib/cn';
 
 /** A smooth wave repeated `periods` times across `width` (so it can roll sideways without a seam). */
 function wavePath(width: number, periods: number, mid: number, amp: number, closeAt?: number) {
@@ -17,7 +19,10 @@ function wavePath(width: number, periods: number, mid: number, amp: number, clos
   return closeAt === undefined ? d : `${d} V${closeAt} H0 Z`;
 }
 
-/** Soft waves rolling along the bottom of the strip, two layers at different speeds and directions. */
+/**
+ * Soft waves rolling along the bottom of the strip, two layers at different speeds and directions, with the
+ * course candidate rowing a small boat along the front one.
+ */
 function Waves() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20 overflow-hidden">
@@ -35,6 +40,7 @@ function Waves() {
       >
         <path d={wavePath(2880, 6, 40, 18, 80)} />
       </svg>
+      <WaveBoat />
     </div>
   );
 }
@@ -60,14 +66,16 @@ function WaveLine({ flip = false }: { flip?: boolean }) {
 }
 
 /**
- * A strip under each program's hero: what every program includes on the learning platform. The chips ride a
- * gentle wave one after another, a glint runs along them and each icon tingles as it passes.
+ * A strip under each program's hero: what every program includes, the learning platform's features on the first
+ * row and the career support on the second. The chips ride a
+ * gentle wave one after another, a glint runs along them and each icon tingles as it passes. The bottom padding
+ * leaves the boat on the waves a clear lane under the link.
  */
 export function LmsIncluded() {
   return (
     <section
       aria-labelledby="lms-included"
-      className="relative isolate overflow-hidden border-b border-line bg-paper pb-16 pt-9"
+      className="relative isolate overflow-hidden border-b border-line bg-paper pb-20 pt-9"
     >
       <Waves />
       <Container className="flex flex-col items-center text-center">
@@ -78,22 +86,27 @@ export function LmsIncluded() {
           </h2>
           <WaveLine flip />
         </div>
-        <ul className="mt-5 flex flex-wrap justify-center gap-2.5">
-          {lmsFeatures.map((feature, index) => {
-            const Icon = LMS_ICONS[feature.key];
-            return (
-              <Item pop hover index={index} key={feature.key} className="flex">
-                <span
-                  style={{ '--i': index } as React.CSSProperties}
-                  className="chip-wave chip-glint inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2 text-[14px] shadow-[0_6px_16px_-10px_rgb(11_13_34/0.25)] transition-colors hover:border-brand/30"
-                >
-                  <Icon aria-hidden className="icon-tingle size-4 text-brand" />
-                  {feature.short}
-                </span>
-              </Item>
-            );
-          })}
-        </ul>
+        {[INCLUDED.slice(0, lmsFeatures.length), INCLUDED.slice(lmsFeatures.length)].map((row, rowIndex) => (
+          <ul
+            key={rowIndex}
+            className={cn('flex flex-wrap justify-center gap-2.5', rowIndex ? 'mt-2.5' : 'mt-5')}
+          >
+            {row.map(({ key, short, Icon }, place) => {
+              const index = rowIndex ? lmsFeatures.length + place : place;
+              return (
+                <Item pop hover index={index} key={key} className="flex">
+                  <span
+                    style={{ '--i': index } as React.CSSProperties}
+                    className="chip-wave chip-glint inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2 text-[14px] shadow-[0_6px_16px_-10px_rgb(11_13_34/0.25)] transition-colors hover:border-brand/30"
+                  >
+                    <Icon aria-hidden className="icon-tingle size-4 text-brand" />
+                    {short}
+                  </span>
+                </Item>
+              );
+            })}
+          </ul>
+        ))}
         <Link
           href="/training-placement/#learning-platform"
           className="group mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-brand hover:text-ink"

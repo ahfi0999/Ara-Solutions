@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { hiringFaqs } from '@/content/home';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { getService, serviceFit, staffingFaqs } from '@/content/services';
 import { seoFor } from '@/content/seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container, SectionHeading } from '@/components/ui/Section';
@@ -18,6 +20,48 @@ export const metadata: Metadata = {
   alternates: { canonical: '/services/' },
 };
 
+/** "Which one fits you?": a situation on each row, and the service to start with. */
+function ServiceFit() {
+  return (
+    <div className="mt-16 rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-8">
+      <h3 className="text-2xl font-semibold tracking-tight">Which One Fits You?</h3>
+      <ul className="mt-6 divide-y divide-line border-y border-line">
+        {serviceFit.map((row) => {
+          const service = getService(row.slug);
+          if (!service) return null;
+          return (
+            <li key={row.slug}>
+              <Link
+                href={`/services/${service.slug}/`}
+                className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+              >
+                <span className="text-[17px] text-muted">{row.situation}</span>
+                <span className="inline-flex shrink-0 items-center gap-2 font-semibold text-text transition-colors group-hover:text-brand">
+                  {service.shortName}
+                  <ArrowRight
+                    aria-hidden
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+        <li className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <span className="text-[17px] text-muted">Not Sure? Tell Us the Role and Timeline.</span>
+          <Link
+            href="/contact/"
+            className="group inline-flex shrink-0 items-center gap-2 font-semibold text-text transition-colors hover:text-brand"
+          >
+            Call or WhatsApp Us
+            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 /** Staffing overview: what ARA provides for businesses, why, how it hires and who it has hired for. */
 export default function ServicesPage() {
   return (
@@ -26,10 +70,10 @@ export default function ServicesPage() {
         eyebrow="Staffing services"
         title={
           <>
-            The Right People, <em>Hired the Right Way.</em>
+            IT and Non-IT Staffing Services <em>in Hyderabad</em>
           </>
         }
-        intro="IT and Non-IT Hiring for Growing Companies: Contract, Permanent, Outsourced and International. Profiles from Our Own Database in 2 to 4 Hours, Open-Market Candidates Fully Assessed Within 48 Hours."
+        intro="Profiles in 2 to 4 Hours. Fully Assessed Candidates in 48. ARA Solutions Finds IT and Non-IT Talent for Companies in India, the USA and the UK: Fulltime, Contract, Outsourced or International."
       >
         <div className="flex flex-wrap gap-3">
           <EnquiryButton size="lg" arrow interest="hiring" title="Tell Us About the Talent You Need">
@@ -55,6 +99,7 @@ export default function ServicesPage() {
           <div className="mt-12">
             <ServiceCards />
           </div>
+          <ServiceFit />
           <RoleGroups className="mt-20 border-t border-line pt-14" />
         </Container>
       </section>
@@ -63,14 +108,17 @@ export default function ServicesPage() {
       <WhyAra />
       <HiringFlow />
       <EngagementComparison highlight="none" />
-      <Faq
-        items={hiringFaqs}
-        title={
-          <>
-            Hiring Questions, <em>Answered.</em>
-          </>
-        }
-      />
+      <div className="border-t border-line">
+        <Faq
+          scene="pinboard"
+          items={staffingFaqs}
+          title={
+            <>
+              Staffing Questions, <em>Answered.</em>
+            </>
+          }
+        />
+      </div>
       <ClosingCta
         defaultInterest="hiring"
         title="Tell Us About the Role You Need to Fill."

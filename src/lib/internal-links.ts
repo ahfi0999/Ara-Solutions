@@ -43,6 +43,7 @@ const TARGETS: Target[] = [
   { phrase: 'contract staffing', href: '/services/corp-to-corp/' },
   { phrase: 'recruitment process outsourcing', href: '/services/rpo/' },
   { phrase: 'international consulting', href: '/services/international-consulting/' },
+  { phrase: 'international recruitment', href: '/services/international-consulting/' },
   // Longest first, so "Salesforce Admin & Developer course" wins over a shorter name inside it.
 ].sort((a, b) => b.phrase.length - a.phrase.length);
 

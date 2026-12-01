@@ -9,7 +9,12 @@ const nextConfig: NextConfig = {
   turbopack: { root: import.meta.dirname },
   // Keep old links from the previous website working.
   async redirects() {
-    return [{ source: '/services/training-placement/', destination: '/training-placement/', permanent: true }];
+    return [
+      { source: '/services/training-placement/', destination: '/training-placement/', permanent: true },
+      // Our Approach and Case Studies are now parts of the About Us page.
+      { source: '/company/approach/', destination: '/company/about/#our-approach', permanent: true },
+      { source: '/company/case-studies/', destination: '/company/about/#case-studies', permanent: true },
+    ];
   },
   async headers() {
     return [

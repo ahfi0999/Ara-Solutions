@@ -128,37 +128,14 @@ const trainingCategories: NavCategory[] = tracks.map((track) => {
   };
 });
 
-/** Main navigation, same structure as ARA's original website. */
+/**
+ * Main navigation: Staffing, Training & Placement, About Us, Careers, Contact. About Us is one page that also
+ * holds Our Approach and Case Studies (#our-approach, #case-studies).
+ */
 export const navigation: NavEntry[] = [
   {
-    label: 'Company',
-    strip: 'Company',
-    match: '/company',
-    href: '/company/about/',
-    items: [
-      {
-        label: 'About Us',
-        href: '/company/about/',
-        description: 'Who We Are: Staffing and Training',
-        icon: 'about',
-      },
-      {
-        label: 'Our Approach',
-        href: '/company/approach/',
-        description: 'How We Hire and How We Train',
-        icon: 'approach',
-      },
-      {
-        label: 'Case Studies',
-        href: '/company/case-studies/',
-        description: 'Hiring Results and Alumni Careers',
-        icon: 'cases',
-      },
-    ],
-  },
-  {
-    label: 'Services',
-    strip: 'Services',
+    label: 'Staffing',
+    strip: 'Staffing',
     match: '/services',
     href: '/services/',
     items: services.map((service) => ({
@@ -178,6 +155,7 @@ export const navigation: NavEntry[] = [
     items: trainingCategories.flatMap((category) => category.items),
     footer: { label: 'View All Courses', href: '/training-placement/' },
   },
+  { label: 'About Us', href: '/company/about/' },
   { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },
 ];

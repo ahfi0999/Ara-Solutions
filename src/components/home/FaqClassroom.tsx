@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useAnimate } from 'motion/react';
 import { ArrowRight, Plus } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import Link from 'next/link';
@@ -36,6 +36,43 @@ const WOOD: CSSProperties = {
 /** Chalk strokes: a slightly rough edge (the SVG filter below) and a soft dusty glow. */
 const CHALK_TEXT = '[filter:url(#faq-chalk)] [text-shadow:0_0_1.5px_rgb(255_255_255/0.45)]';
 
+/** Cork granules: dark brown specks and pale flecks from two noise layers. */
+const corkNoise = (seed: number, frequency: number, [r, g, b]: number[], alpha: string) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='2' seed='${seed}' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} ${alpha}'/></filter><rect width='100%' height='100%' filter='url(#c)'/></svg>`,
+  )}")`;
+/** A cork pinboard: warm brown, granular, darker towards the frame. */
+const CORK: CSSProperties = {
+  backgroundColor: '#bd8653',
+  backgroundImage: [
+    corkNoise(7, 0.28, [0.45, 0.25, 0.1], '6 0 0 0 -3.05'),
+    corkNoise(11, 0.36, [0.86, 0.66, 0.42], '0 6 0 0 -3.55'),
+    'radial-gradient(130% 100% at 50% 50%, transparent 55%, rgb(70 32 8 / 0.32))',
+  ].join(', '),
+};
+/** Light pine frame of the pinboard. */
+const PINE: CSSProperties = {
+  backgroundColor: '#d4a46a',
+  backgroundImage:
+    'repeating-linear-gradient(90deg, rgb(120 70 20 / 0.08) 0 1px, transparent 1px 7px, rgb(255 255 255 / 0.06) 7px 8px, transparent 8px 15px), linear-gradient(180deg, #e2b77e, #b98650)',
+};
+/** Top of the writing on an index card, in px (the red header line sits just above it). */
+const CARD_TOP = 36;
+/** A white ruled index card: red margin and header lines, blue rules every `rule` px under the writing. */
+const indexCard = (rule: number, top = CARD_TOP): CSSProperties => ({
+  backgroundColor: '#fffdf7',
+  backgroundImage: [
+    'linear-gradient(90deg, transparent 30px, rgb(244 63 94 / 0.45) 30px 31.5px, transparent 31.5px)',
+    'linear-gradient(rgb(244 63 94 / 0.5), rgb(244 63 94 / 0.5))',
+    'linear-gradient(#fffdf7, #fffdf7)',
+    `linear-gradient(transparent ${rule - 1}px, rgb(96 165 250 / 0.42) ${rule - 1}px)`,
+  ].join(', '),
+  backgroundSize: `100% 100%, 100% 1.5px, 100% ${top - 7}px, 100% ${rule}px`,
+  backgroundPosition: `0 0, 0 ${top - 8}px, 0 0, 0 ${top - 6}px`,
+  backgroundRepeat: 'no-repeat, no-repeat, no-repeat, repeat',
+});
+const NOTE_SHADOW = 'shadow-[0_14px_18px_-12px_rgb(60_30_0/0.55),0_2px_3px_rgb(60_30_0/0.18)]';
+
 /**
  * FAQ as a classroom. Wide screens: the questions on the left (scrolling inside a panel as tall as the board,
  * so the two always line up) and a chalkboard on the right, where the
@@ -44,9 +81,24 @@ const CHALK_TEXT = '[filter:url(#faq-chalk)] [text-shadow:0_0_1.5px_rgb(255_255_
  * wipes the board with the eraser first. Phones: each question opens a small chalkboard under it, with a
  * little teacher pointing from the corner. Every answer is in the page text (search engines and screen
  * readers get all of them); with animations off everything shows still.
+ *
+ * `scene="pinboard"` swaps the classroom for a recruiter's cork board: the question on a yellow sticky note,
+ * the answer on a ruled index card pinned with a red push pin; a new question unpins the old card (it falls
+ * away) and pins the next one in with a bounce. Each change of `flip` swings the board round like a
+ * revolving wall panel (the home page does this when its tab changes).
  */
-export function FaqClassroom({ items }: { items: readonly FaqItem[] }) {
+export function FaqClassroom({
+  items,
+  scene = 'chalkboard',
+  flip = 0,
+}: {
+  items: readonly FaqItem[];
+  scene?: 'chalkboard' | 'pinboard';
+  flip?: number;
+}) {
   const reduce = useReducedMotionSafe();
+  const pinboard = scene === 'pinboard';
+  const [flipScope, animateFlip] = useAnimate<HTMLDivElement>();
   const uid = useId();
   const boardId = `${uid}-board`;
   const panelId = (index: number) => `${uid}-panel-${index}`;
@@ -96,6 +148,12 @@ export function FaqClassroom({ items }: { items: readonly FaqItem[] }) {
     return () => clearInterval(idle);
   }, [shown, reduce, round]);
 
+  // The board swings round from edge-on (and a touch past) each time `flip` changes.
+  useEffect(() => {
+    if (!flip || reduce || !flipScope.current) return;
+    animateFlip(flipScope.current, { rotateY: [-90, 0] }, { duration: 0.85, ease: [0.25, 1.3, 0.45, 1] });
+  }, [flip, reduce, flipScope, animateFlip]);
+
   const pick = (index: number) => {
     const wide = window.matchMedia('(min-width: 1024px)').matches;
     // Phones: tapping the open question closes it. Wide screens: the board always shows one answer.
@@ -115,18 +173,20 @@ export function FaqClassroom({ items }: { items: readonly FaqItem[] }) {
   return (
     <div className="relative grid gap-10 lg:h-[clamp(460px,calc(100svh-230px),560px)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
       {/* Rough chalk edges for the handwriting. */}
-      <svg aria-hidden className="pointer-events-none absolute size-0 overflow-hidden">
-        <filter id="faq-chalk" x="-5%" y="-20%" width="110%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="grain" />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="grain"
-            scale="1.8"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </svg>
+      {!pinboard && (
+        <svg aria-hidden className="pointer-events-none absolute size-0 overflow-hidden">
+          <filter id="faq-chalk" x="-5%" y="-20%" width="110%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="grain" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="grain"
+              scale="1.8"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </svg>
+      )}
       <div
         data-lenis-prevent
         className="lg:-mx-3 lg:h-full lg:overflow-y-auto lg:px-3 lg:[mask-image:linear-gradient(to_bottom,transparent,black_14px,black_calc(100%-36px),transparent)] lg:[scrollbar-color:rgb(13_17_80/0.18)_transparent] lg:[scrollbar-width:thin]"
@@ -187,7 +247,11 @@ export function FaqClassroom({ items }: { items: readonly FaqItem[] }) {
                 </h3>
                 {/* Phones: the answer opens under its question on a small board. */}
                 <div id={panelId(index)} hidden={!open} className="lg:hidden">
-                  <MiniBoard key={`${index}-${round}`} answer={item.a} reduce={reduce} />
+                  {pinboard ? (
+                    <MiniCard key={`${index}-${round}`} answer={item.a} reduce={reduce} />
+                  ) : (
+                    <MiniBoard key={`${index}-${round}`} answer={item.a} reduce={reduce} />
+                  )}
                 </div>
               </li>
             );
@@ -195,8 +259,8 @@ export function FaqClassroom({ items }: { items: readonly FaqItem[] }) {
         </ol>
       </div>
 
-      {/* Wide screens: the chalkboard and the teacher, as tall as the question panel. */}
-      <div className="relative hidden pb-4 pl-16 lg:flex lg:h-full lg:flex-col">
+      {/* Wide screens: the board and its presenter, as tall as the question panel. */}
+      <div className="relative hidden pb-4 pl-16 [perspective:1600px] lg:flex lg:h-full lg:flex-col">
         <motion.div
           aria-hidden
           className="absolute bottom-1 left-0 z-20"
@@ -215,88 +279,445 @@ export function FaqClassroom({ items }: { items: readonly FaqItem[] }) {
                 )
           }
         >
-          <TeacherFigure pose={pose} walking={walking} tapKey={tapKey} className="h-[106px] w-[67px]" />
+          <TeacherFigure
+            pose={pose}
+            role={pinboard ? 'recruiter' : 'teacher'}
+            walking={walking}
+            tapKey={tapKey}
+            className="h-[106px] w-[67px]"
+          />
         </motion.div>
 
-        <div ref={boardRef} className="relative flex min-h-0 flex-1 flex-col">
-          {/* Wooden frame around the green board. */}
-          <div
-            style={WOOD}
-            className="relative flex min-h-0 flex-1 flex-col rounded-[5px] p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-2px_0_rgb(0_0_0/0.25),0_24px_40px_-26px_rgb(0_0_0/0.5)]"
-          >
-            <div
-              id={boardId}
-              role="region"
-              aria-live="polite"
-              aria-label="Answer"
-              style={SLATE}
-              data-lenis-prevent
-              className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-[2px] px-10 pb-7 pt-8 text-white shadow-[inset_0_3px_10px_rgb(0_0_0/0.55),inset_0_0_0_1px_rgb(0_0_0/0.4)] [scrollbar-width:none]"
-            >
-              <EraserHaze />
-              <p
-                aria-hidden
-                className={cn('absolute right-8 top-6 font-chalk text-[17px] text-white/55', CHALK_TEXT)}
+        <div ref={flipScope} className="relative flex min-h-0 flex-1 flex-col">
+          <div ref={boardRef} className="relative flex min-h-0 flex-1 flex-col">
+            {pinboard ? (
+              // Pine frame around the cork.
+              <div
+                style={PINE}
+                className="relative flex min-h-0 flex-1 flex-col rounded-[6px] p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_0_rgb(0_0_0/0.18),0_24px_40px_-26px_rgb(0_0_0/0.5)]"
               >
-                {boardIndex + 1} / {items.length}
-              </p>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${boardIndex}-${visit}`}
-                  className="relative flex flex-1 flex-col"
-                  exit={
-                    reduce ? undefined : { opacity: 0, filter: 'blur(3px)', transition: { duration: 0.28 } }
-                  }
+                <div
+                  id={boardId}
+                  role="region"
+                  aria-live="polite"
+                  aria-label="Answer"
+                  style={CORK}
+                  data-lenis-prevent
+                  className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-[2px] px-8 pb-6 pt-7 shadow-[inset_0_3px_10px_rgb(60_28_5/0.45),inset_0_0_0_1px_rgb(60_28_5/0.35)] [scrollbar-width:none]"
                 >
-                  <BoardWriting
-                    item={onBoard}
-                    index={boardIndex}
-                    next={items[(boardIndex + 1) % items.length]}
-                    nextIndex={(boardIndex + 1) % items.length}
-                    onNext={() => pick((boardIndex + 1) % items.length)}
-                    play={shown || reduce}
-                    reduce={reduce}
-                  />
-                </motion.div>
-              </AnimatePresence>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div key={`${boardIndex}-${visit}`} className="relative flex flex-1 flex-col">
+                      <PinboardWriting
+                        item={onBoard}
+                        index={boardIndex}
+                        total={items.length}
+                        next={items[(boardIndex + 1) % items.length]}
+                        nextIndex={(boardIndex + 1) % items.length}
+                        onNext={() => pick((boardIndex + 1) % items.length)}
+                        play={shown || reduce}
+                        reduce={reduce}
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            ) : (
+              <>
+                {/* Wooden frame around the green board. */}
+                <div
+                  style={WOOD}
+                  className="relative flex min-h-0 flex-1 flex-col rounded-[5px] p-3.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-2px_0_rgb(0_0_0/0.25),0_24px_40px_-26px_rgb(0_0_0/0.5)]"
+                >
+                  <div
+                    id={boardId}
+                    role="region"
+                    aria-live="polite"
+                    aria-label="Answer"
+                    style={SLATE}
+                    data-lenis-prevent
+                    className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-[2px] px-10 pb-7 pt-8 text-white shadow-[inset_0_3px_10px_rgb(0_0_0/0.55),inset_0_0_0_1px_rgb(0_0_0/0.4)] [scrollbar-width:none]"
+                  >
+                    <EraserHaze />
+                    <p
+                      aria-hidden
+                      className={cn(
+                        'absolute right-8 top-6 font-chalk text-[17px] text-white/55',
+                        CHALK_TEXT,
+                      )}
+                    >
+                      {boardIndex + 1} / {items.length}
+                    </p>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={`${boardIndex}-${visit}`}
+                        className="relative flex flex-1 flex-col"
+                        exit={
+                          reduce
+                            ? undefined
+                            : { opacity: 0, filter: 'blur(3px)', transition: { duration: 0.28 } }
+                        }
+                      >
+                        <BoardWriting
+                          item={onBoard}
+                          index={boardIndex}
+                          next={items[(boardIndex + 1) % items.length]}
+                          nextIndex={(boardIndex + 1) % items.length}
+                          onNext={() => pick((boardIndex + 1) % items.length)}
+                          play={shown || reduce}
+                          reduce={reduce}
+                        />
+                      </motion.div>
+                    </AnimatePresence>
 
-              {/* The eraser wiping the board when another question is picked. */}
-              {round > 0 && !reduce && (
-                <motion.span
-                  key={round}
+                    {/* The eraser wiping the board when another question is picked. */}
+                    {round > 0 && !reduce && (
+                      <motion.span
+                        key={round}
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 z-10"
+                        initial={{ x: '-100%' }}
+                        animate={{ x: '100%' }}
+                        transition={{ duration: 0.5, ease: 'easeInOut' }}
+                      >
+                        <span className="absolute right-0 top-1/2 h-[70%] w-24 -translate-y-1/2 rounded-full bg-white/[0.07] blur-xl" />
+                        <span className="absolute right-0 top-1/2 flex h-10 w-20 -translate-y-1/2 -rotate-6 flex-col overflow-hidden rounded-[3px] shadow-lift">
+                          <span className="h-6" style={WOOD} />
+                          <span className="flex-1 bg-stone-300" />
+                        </span>
+                      </motion.span>
+                    )}
+                  </div>
+                </div>
+                {/* The chalk tray: white, yellow and pink chalk, the felt eraser and a little chalk dust. */}
+                <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 z-10"
-                  initial={{ x: '-100%' }}
-                  animate={{ x: '100%' }}
-                  transition={{ duration: 0.5, ease: 'easeInOut' }}
+                  style={WOOD}
+                  className="relative -mx-1.5 h-4 rounded-b-[4px] shadow-[inset_0_2px_0_rgb(255_255_255/0.18),0_10px_16px_-10px_rgb(0_0_0/0.5)]"
                 >
-                  <span className="absolute right-0 top-1/2 h-[70%] w-24 -translate-y-1/2 rounded-full bg-white/[0.07] blur-xl" />
-                  <span className="absolute right-0 top-1/2 flex h-10 w-20 -translate-y-1/2 -rotate-6 flex-col overflow-hidden rounded-[3px] shadow-lift">
-                    <span className="h-6" style={WOOD} />
+                  <span className="absolute -top-0.5 left-[18%] h-px w-40 bg-white/25 blur-[1px]" />
+                  <span className="absolute -top-1.5 left-[20%] h-2 w-10 rotate-[-2deg] rounded-full bg-[#f4f1e8] shadow-sm" />
+                  <span className="absolute -top-1.5 left-[28%] h-2 w-6 rotate-[4deg] rounded-full bg-amber-200 shadow-sm" />
+                  <span className="absolute -top-1.5 left-[33%] h-2 w-7 rotate-[-3deg] rounded-full bg-pink-300 shadow-sm" />
+                  <span className="absolute -top-3.5 right-[16%] flex h-4 w-16 flex-col overflow-hidden rounded-[3px] shadow-sm">
+                    <span className="h-2.5" style={WOOD} />
                     <span className="flex-1 bg-stone-300" />
                   </span>
-                </motion.span>
-              )}
-            </div>
-          </div>
-          {/* The chalk tray: white, yellow and pink chalk, the felt eraser and a little chalk dust. */}
-          <div
-            aria-hidden
-            style={WOOD}
-            className="relative -mx-1.5 h-4 rounded-b-[4px] shadow-[inset_0_2px_0_rgb(255_255_255/0.18),0_10px_16px_-10px_rgb(0_0_0/0.5)]"
-          >
-            <span className="absolute -top-0.5 left-[18%] h-px w-40 bg-white/25 blur-[1px]" />
-            <span className="absolute -top-1.5 left-[20%] h-2 w-10 rotate-[-2deg] rounded-full bg-[#f4f1e8] shadow-sm" />
-            <span className="absolute -top-1.5 left-[28%] h-2 w-6 rotate-[4deg] rounded-full bg-amber-200 shadow-sm" />
-            <span className="absolute -top-1.5 left-[33%] h-2 w-7 rotate-[-3deg] rounded-full bg-pink-300 shadow-sm" />
-            <span className="absolute -top-3.5 right-[16%] flex h-4 w-16 flex-col overflow-hidden rounded-[3px] shadow-sm">
-              <span className="h-2.5" style={WOOD} />
-              <span className="flex-1 bg-stone-300" />
-            </span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Push pin heads for the cork board: colour and darker rim. */
+const PIN_COLORS = {
+  red: ['#e11d48', '#9f1239'],
+  blue: ['#2563eb', '#1e3a8a'],
+  green: ['#16a34a', '#14532d'],
+  yellow: ['#f59e0b', '#92400e'],
+} as const;
+
+/** A push pin seen from the front: a glossy round head with a soft shadow on the cork. */
+function PushPin({ color = 'red', className }: { color?: keyof typeof PIN_COLORS; className?: string }) {
+  const [fill, rim] = PIN_COLORS[color];
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 20 20"
+      className={cn(
+        'block size-5 overflow-visible [filter:drop-shadow(1px_3px_1.5px_rgb(40_20_0/0.45))]',
+        className,
+      )}
+    >
+      <circle cx="10" cy="10" r="7.5" fill={rim} />
+      <circle cx="9.4" cy="9.3" r="6.4" fill={fill} />
+      <ellipse
+        cx="7.3"
+        cy="6.9"
+        rx="2.4"
+        ry="1.6"
+        fill="white"
+        opacity="0.6"
+        transform="rotate(-32 7.3 6.9)"
+      />
+    </svg>
+  );
+}
+
+/**
+ * The picked question and answer on the cork board: the question on a yellow sticky note (taped), the
+ * answer on a ruled index card that drops in and is pinned with a red push pin, then handwritten in blue pen;
+ * the next question waits on a pink note, and a small pinned paper (checklist, calendar page or CV) takes
+ * turns in the corner. On a new question the pin pops out and the card falls away.
+ */
+function PinboardWriting({
+  item,
+  index,
+  total,
+  next,
+  nextIndex,
+  onNext,
+  play,
+  reduce,
+}: {
+  item: FaqItem;
+  index: number;
+  total: number;
+  next: FaqItem;
+  nextIndex: number;
+  onNext: () => void;
+  play: boolean;
+  reduce: boolean;
+}) {
+  const on = play || reduce;
+  const still = { duration: 0 };
+  const qWords = item.q.split(/\s+/).length;
+  const aWords = item.a.split(/\s+/).length;
+  const qStep = Math.min(0.07, 0.55 / qWords);
+  const aStep = Math.min(0.045, 1.2 / aWords);
+  const qStart = 0.3;
+  const cardIn = qStart + qWords * qStep;
+  const pinAt = cardIn + 0.35;
+  const aStart = pinAt + 0.3;
+  const after = aStart + aWords * aStep + 0.2;
+  // Long questions and answers are written a little smaller (and the card's rules closer), so all fit.
+  const rule = item.a.length > 320 ? 26 : item.a.length > 220 ? 28 : 30;
+  const aSize = item.a.length > 320 ? 'text-[16px]' : item.a.length > 220 ? 'text-[17px]' : 'text-[19px]';
+  const qSize = item.q.length > 70 ? 'text-[19px]' : 'text-[21px]';
+  const noteFrom = { y: -40, rotate: -10, opacity: 0 };
+  const cardFrom = { y: -70, x: 26, rotate: 10, opacity: 0 };
+  const pinFrom = { scale: 0, y: -18, opacity: 0 };
+  const nextFrom = { y: -26, rotate: 8, opacity: 0 };
+  return (
+    <div className="grid flex-1 grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] gap-x-7">
+      <div className="flex flex-col gap-6">
+        <motion.div
+          className={cn('relative bg-[linear-gradient(172deg,#fef6a8,#fde475)] px-5 pb-6 pt-6', NOTE_SHADOW)}
+          initial={reduce ? false : noteFrom}
+          animate={revealTo(on, noteFrom, {
+            y: 0,
+            rotate: -2.5,
+            opacity: 1,
+            transition: reduce
+              ? still
+              : { default: { type: 'spring', stiffness: 260, damping: 15 }, opacity: { duration: 0.2 } },
+          })}
+          exit={
+            reduce
+              ? undefined
+              : { x: -50, y: -70, rotate: -18, opacity: 0, transition: { duration: 0.35, ease: 'easeIn' } }
+          }
+        >
+          {/* A strip of tape holding the note. */}
+          <span
+            aria-hidden
+            className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[4deg] bg-white/50 shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+          />
+          <p className="flex items-baseline justify-between font-chalk text-[16px] font-bold text-rose-600">
+            <span>Q{index + 1}.</span>
+            <span aria-hidden className="text-[14px] font-normal text-stone-500">
+              {index + 1} / {total}
+            </span>
+          </p>
+          <p className={cn('mt-1 font-chalk font-bold leading-[1.25] text-stone-800', qSize)}>
+            <ChalkWords text={item.q} play={play} reduce={reduce} start={qStart} step={qStep} />
+          </p>
+        </motion.div>
+
+        <motion.button
+          type="button"
+          onClick={onNext}
+          aria-label={`Next question: ${next.q}`}
+          className={cn(
+            'group relative mt-auto bg-[linear-gradient(170deg,#ffdce6,#fbb9cd)] px-4 pb-3.5 pt-5 text-left font-chalk text-[16px] leading-snug text-stone-700 transition-[translate] hover:-translate-y-0.5',
+            NOTE_SHADOW,
+          )}
+          initial={reduce ? false : nextFrom}
+          animate={revealTo(on, nextFrom, {
+            y: 0,
+            rotate: 2,
+            opacity: 1,
+            transition: reduce
+              ? still
+              : {
+                  default: { type: 'spring', stiffness: 260, damping: 16, delay: after },
+                  opacity: { duration: 0.2, delay: after },
+                },
+          })}
+          exit={
+            reduce
+              ? undefined
+              : { y: 90, rotate: 14, opacity: 0, transition: { duration: 0.3, ease: 'easeIn' } }
+          }
+        >
+          <span aria-hidden className="absolute -top-2 left-1/2 -ml-2 block">
+            <PushPin color="green" className="size-4" />
+          </span>
+          <span className="font-bold text-rose-600">
+            {nextIndex === 0 ? 'Back to Q1' : 'Next'}{' '}
+            <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>{' '}
+          <span className="line-clamp-2">
+            Q{nextIndex + 1}. {next.q}
+          </span>
+        </motion.button>
+      </div>
+
+      <div className="flex flex-col">
+        <motion.div
+          style={indexCard(rule)}
+          className="relative mt-2 pb-3 pl-[42px] pr-5 shadow-[0_16px_22px_-14px_rgb(60_30_0/0.6),0_2px_4px_rgb(60_30_0/0.2)]"
+          initial={reduce ? false : cardFrom}
+          animate={revealTo(on, cardFrom, {
+            y: 0,
+            x: 0,
+            rotate: 1.2,
+            opacity: 1,
+            transition: reduce
+              ? still
+              : {
+                  default: { type: 'spring', stiffness: 210, damping: 14, delay: cardIn },
+                  opacity: { duration: 0.2, delay: cardIn },
+                },
+          })}
+          exit={
+            reduce
+              ? undefined
+              : {
+                  x: 150,
+                  y: 280,
+                  rotate: 26,
+                  opacity: 0,
+                  transition: { duration: 0.45, ease: [0.55, 0, 0.85, 0.4], delay: 0.08 },
+                }
+          }
+        >
+          <motion.span
+            aria-hidden
+            className="absolute -top-2 left-1/2 z-10 -ml-2.5 block"
+            initial={reduce ? false : pinFrom}
+            animate={revealTo(on, pinFrom, {
+              scale: [1.6, 0.9, 1],
+              y: [-18, 2, 0],
+              opacity: 1,
+              transition: reduce ? still : { duration: 0.35, delay: pinAt, ease: 'easeOut' },
+            })}
+            exit={reduce ? undefined : { y: -30, scale: 1.4, opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <PushPin />
+          </motion.span>
+          <p
+            style={{ lineHeight: `${rule}px`, paddingTop: CARD_TOP }}
+            className={cn('font-chalk text-blue-900 [text-shadow:0_0_0.6px_rgb(30_58_138/0.45)]', aSize)}
+          >
+            <ChalkWords text={item.a} play={play} reduce={reduce} start={aStart} step={aStep} links />
+          </p>
+        </motion.div>
+        <PinDecor set={index % 3} play={play} reduce={reduce} delay={after + 0.2} />
+      </div>
+    </div>
+  );
+}
+
+/** Small pinned papers for the board's corner (drawn in pen): a checklist, a calendar page and a CV. */
+const PIN_DECOR: {
+  paper: string;
+  pin: keyof typeof PIN_COLORS;
+  tilt: string;
+  strokes: [string, string][];
+}[] = [
+  {
+    paper: 'bg-sky-50',
+    pin: 'blue',
+    tilt: '-rotate-[4deg]',
+    strokes: [
+      ['M4 5h9v9H4Z M4 26h9v9H4Z M4 47h9v9H4Z', 'stroke-stone-500'],
+      ['M5.5 9.5l3 3 6.5-8.5 M5.5 30.5l3 3 6.5-8.5', 'stroke-emerald-600'],
+      [
+        'M21 10c9-3 16 3 25 0s16-3 24 0 10 2 16 0 M21 31c9-3 16 3 25 0s14-3 22 0 M21 52c9-3 16 3 25 0s10-2 16 0',
+        'stroke-blue-800/70',
+      ],
+    ],
+  },
+  {
+    paper: 'bg-white',
+    pin: 'yellow',
+    tilt: 'rotate-[3deg]',
+    strokes: [
+      ['M2 5H92', 'stroke-rose-500'],
+      [
+        'M9 21h.1 M24 21h.1 M39 21h.1 M54 21h.1 M69 21h.1 M84 21h.1 M9 36h.1 M24 36h.1 M39 36h.1 M69 36h.1 M84 36h.1 M9 51h.1 M24 51h.1 M39 51h.1 M54 51h.1 M69 51h.1 M84 51h.1',
+        'stroke-stone-400',
+      ],
+      ['M54 28c7 0 10 4 9 8s-6 7-11 6-8-5-6-9 5-6 10-5', 'stroke-rose-600'],
+    ],
+  },
+  {
+    paper: 'bg-white',
+    pin: 'green',
+    tilt: '-rotate-[3deg]',
+    strokes: [
+      ['M10 15a6 6 0 1 1 12 0a6 6 0 1 1-12 0 M5 33c2-8 20-8 22 0', 'stroke-stone-500'],
+      ['M35 10h46 M35 18h38 M35 28h44 M6 44h76 M6 53h60', 'stroke-blue-800/60'],
+      ['M70 50l5 5 11-13', 'stroke-emerald-600'],
+    ],
+  },
+];
+
+/** One of the small pinned papers, dropping in after the answer is written; its pen strokes draw in turn. */
+function PinDecor({
+  set,
+  play,
+  reduce,
+  delay,
+}: {
+  set: number;
+  play: boolean;
+  reduce: boolean;
+  delay: number;
+}) {
+  const on = play || reduce;
+  const decor = PIN_DECOR[set];
+  const from = { y: -16, opacity: 0 };
+  return (
+    <motion.div
+      aria-hidden
+      className="relative mt-auto self-end pr-2 pt-5"
+      initial={reduce ? false : from}
+      animate={revealTo(on, from, {
+        y: 0,
+        opacity: 1,
+        transition: reduce ? { duration: 0 } : { duration: 0.3, delay },
+      })}
+      exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.2 } }}
+    >
+      <div className={cn('relative w-[118px] px-3 pb-2.5 pt-4', decor.paper, decor.tilt, NOTE_SHADOW)}>
+        <span className="absolute -top-2 left-1/2 -ml-2 block">
+          <PushPin color={decor.pin} className="size-4" />
+        </span>
+        <svg viewBox="0 0 94 60" className="h-auto w-full overflow-visible">
+          {decor.strokes.map(([d, tone], i) => (
+            <motion.path
+              key={i}
+              d={d}
+              fill="none"
+              className={tone}
+              strokeWidth={set === 1 && i === 0 ? 7 : set === 1 && i === 1 ? 3.4 : 1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+              animate={revealTo(on, { pathLength: 0, opacity: 0 }, { pathLength: 1, opacity: 1 })}
+              transition={
+                reduce ? { duration: 0 } : { duration: 0.45, ease: 'easeInOut', delay: delay + 0.3 + i * 0.3 }
+              }
+            />
+          ))}
+        </svg>
+      </div>
+    </motion.div>
   );
 }
 
@@ -542,6 +963,38 @@ function MiniBoard({ answer, reduce }: { answer: string; reduce: boolean }) {
       </motion.p>
       <span aria-hidden className="absolute bottom-1 right-1.5 block -scale-x-100">
         <TeacherFigure pose={reduce ? 'point' : 'tap'} className="h-[56px] w-[35px]" />
+      </span>
+    </div>
+  );
+}
+
+/** Phones (pinboard): a small cork strip under the open question, the answer card pinned on it, the recruiter in the corner. */
+function MiniCard({ answer, reduce }: { answer: string; reduce: boolean }) {
+  return (
+    <div
+      style={{ ...CORK, borderImage: 'linear-gradient(180deg, #e2b77e, #b98650) 1' }}
+      className="relative mb-5 overflow-hidden border-[7px] border-solid pb-5 pl-4 pr-12 pt-5 shadow-[inset_0_2px_8px_rgb(60_28_5/0.4)]"
+    >
+      <motion.div
+        style={indexCard(26, 28)}
+        className="relative pb-2 pl-[40px] pr-3 shadow-[0_12px_16px_-10px_rgb(60_30_0/0.55),0_2px_3px_rgb(60_30_0/0.2)]"
+        initial={reduce ? false : { y: -26, rotate: 7, opacity: 0 }}
+        animate={{ y: 0, rotate: 1, opacity: 1 }}
+        transition={
+          reduce
+            ? { duration: 0 }
+            : { default: { type: 'spring', stiffness: 240, damping: 15 }, opacity: { duration: 0.2 } }
+        }
+      >
+        <span aria-hidden className="absolute -top-2 left-1/2 -ml-2.5 block">
+          <PushPin />
+        </span>
+        <p style={{ lineHeight: '26px', paddingTop: 28 }} className="font-chalk text-[16px] text-blue-900">
+          <LinkedText>{answer}</LinkedText>
+        </p>
+      </motion.div>
+      <span aria-hidden className="absolute bottom-1 right-1 block -scale-x-100">
+        <TeacherFigure role="recruiter" pose={reduce ? 'point' : 'tap'} className="h-[56px] w-[35px]" />
       </span>
     </div>
   );

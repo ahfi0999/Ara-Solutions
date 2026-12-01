@@ -47,6 +47,7 @@ function Field({
 /**
  * Enquiry / callback form. Posts to /api/enquiry. When online delivery isn't configured
  * (or fails), it says so and offers to send the same details on WhatsApp.
+ * `compact`: the pop-up's short form, one column with name, phone and email only, and the consent box ticked.
  */
 export function EnquiryForm({
   defaultInterest = '',
@@ -228,8 +229,8 @@ export function EnquiryForm({
           className={invalid('email')}
         />
       </Field>
-      {/* Who is asking, when no button or page has already said what the visitor came about. */}
-      {!defaultInterest && (
+      {/* Who is asking, when no button or page has already said what the visitor came about (not in the pop-up). */}
+      {!defaultInterest && !compact && (
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium text-text">
             I Am a… <span className="ml-1 text-xs font-normal text-faint">(Optional)</span>
@@ -263,6 +264,7 @@ export function EnquiryForm({
             id={id('consent')}
             name="consent"
             type="checkbox"
+            defaultChecked={compact}
             aria-invalid={!!errors.consent}
             aria-describedby={describedBy('consent')}
             className="mt-0.5 size-4 shrink-0 rounded border-line accent-brand"

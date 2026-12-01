@@ -26,7 +26,7 @@ export function ServiceHero({ service }: { service: Service }) {
             <ChevronRight aria-hidden className="size-3.5" />
             <li>
               <Link href="/services/" className="hover:text-white">
-                Services
+                Staffing
               </Link>
             </li>
             <ChevronRight aria-hidden className="size-3.5" />
@@ -158,7 +158,16 @@ export function ServiceProcess({ service }: { service: Service }) {
       <Container className="relative">
         <SectionHeading tone="dark" eyebrow={process.eyebrow} title={process.title} intro={process.intro} />
         <ol
-          className={cn('mt-12 grid gap-4', process.steps.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-4')}
+          className={cn(
+            'mt-12 grid gap-4',
+            process.steps.length === 5
+              ? 'md:grid-cols-5'
+              : process.steps.length === 6
+                ? 'sm:grid-cols-2 lg:grid-cols-3'
+                : process.steps.length > 6
+                  ? 'sm:grid-cols-2 lg:grid-cols-4'
+                  : 'md:grid-cols-4',
+          )}
         >
           {process.steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 0.06} className="h-full">
