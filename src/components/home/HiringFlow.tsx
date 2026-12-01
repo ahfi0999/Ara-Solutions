@@ -361,9 +361,12 @@ function FlowDiagram() {
   const travellerRefs = { fast: useRef<HTMLDivElement>(null), slow: useRef<HTMLDivElement>(null) };
   const clockRefs = { fast: useRef<HTMLSpanElement>(null), slow: useRef<HTMLSpanElement>(null) };
   const reduce = useReducedMotionSafe();
-  const started = useInView(ref, { once: true, amount: 0.35 });
+  // Plays each time the diagram scrolls into view: drawn once a third of it shows, reset once it is fully
+  // off screen, so scrolling back to it plays it again.
+  const entered = useInView(ref, { amount: 0.35 });
   const onScreen = useInView(ref, { amount: 0 });
   const onScreenRef = useRef(false);
+  const [started, setStarted] = useState(false);
   const [running, setRunning] = useState(false);
   const [story, setStory] = useState<Story>(EMPTY);
   const [round, setRound] = useState(0);
@@ -371,7 +374,14 @@ function FlowDiagram() {
 
   useEffect(() => {
     onScreenRef.current = onScreen;
+    if (onScreen) return;
+    setStarted(false);
+    setRunning(false);
+    setStory(EMPTY);
   }, [onScreen]);
+  useEffect(() => {
+    if (entered) setStarted(true);
+  }, [entered]);
 
   // Start the candidates once the drawing has finished.
   useEffect(() => {
@@ -502,7 +512,11 @@ function FlowDiagram() {
 
   const appear = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 14 },
-    animate: show ? { opacity: 1, y: 0 } : undefined,
+    animate: show
+      ? { opacity: 1, y: 0 }
+      : reduce
+        ? undefined
+        : { opacity: 0, y: 14, transition: { duration: 0 } },
     transition: { duration: 0.55, ease: EASE, delay },
   });
   const draw = (key: keyof typeof LINE, color: string) => (
@@ -513,7 +527,7 @@ function FlowDiagram() {
       strokeWidth={2.5}
       strokeLinecap="butt"
       initial={reduce ? false : { pathLength: 0 }}
-      animate={show ? { pathLength: 1 } : undefined}
+      animate={show ? { pathLength: 1 } : reduce ? undefined : { pathLength: 0, transition: { duration: 0 } }}
       transition={{ duration: LINE[key].duration, delay: LINE[key].delay, ease: 'easeInOut' }}
     />
   );
@@ -699,7 +713,13 @@ function FlowDiagram() {
             <motion.li
               key={step.title}
               initial={reduce ? false : { opacity: 0, y: 14 }}
-              animate={show ? { opacity: 1, y: 0, scale: glow ? 1.05 : 1 } : undefined}
+              animate={
+                show
+                  ? { opacity: 1, y: 0, scale: glow ? 1.05 : 1 }
+                  : reduce
+                    ? undefined
+                    : { opacity: 0, y: 14, transition: { duration: 0 } }
+              }
               transition={{
                 duration: 0.55,
                 ease: EASE,
@@ -910,7 +930,7 @@ function FlowStory() {
   const navyClockRef = useRef<HTMLSpanElement>(null);
   const redClockRef = useRef<HTMLSpanElement>(null);
   const chipRef = useRef<HTMLParagraphElement>(null);
-  const typed = useInView(chipRef, { once: true, margin: '0px 0px -30% 0px' });
+  const typed = useInView(chipRef, { margin: '0px 0px -30% 0px' });
   const [live, setLive] = useState<PhoneStory>(PHONE_START);
   const story = reduce ? PHONE_DONE : live;
   const { database, openMarket } = sourcingChannels;
@@ -1071,7 +1091,11 @@ function FlowStory() {
             <motion.span
               className="inline-block truncate whitespace-pre font-medium"
               initial={reduce ? false : { clipPath: 'inset(0 100% 0 0)' }}
-              animate={typed || reduce ? { clipPath: 'inset(0 0% 0 0)' } : undefined}
+              animate={
+                typed || reduce
+                  ? { clipPath: 'inset(0 0% 0 0)' }
+                  : { clipPath: 'inset(0 100% 0 0)', transition: { duration: 0 } }
+              }
               transition={{ duration: 1.2, ease: typing(requirement.length) }}
             >
               {requirement}

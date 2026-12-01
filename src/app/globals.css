@@ -131,6 +131,93 @@
   }
 }
 
+/* Course syllabus: when a module opens, its topics pop in one after another (`--i` is each topic's place). */
+@keyframes topic-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+}
+.topics-in > li {
+  animation: topic-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+/* "Included with Every Program" strip: the chips ride a gentle wave one after another (`--i` is each chip's
+   place), a glint runs along them and each icon tingles as it passes; waves roll along the bottom. */
+@keyframes chip-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.chip-wave {
+  animation: chip-wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.4s);
+}
+@keyframes chip-glint {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  28%,
+  100% {
+    transform: translateX(330%) skewX(-20deg);
+  }
+}
+.chip-glint {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.chip-glint::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.95), rgb(229 35 45 / 0.12), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: chip-glint 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s + 1.2s);
+  pointer-events: none;
+}
+@keyframes icon-tingle {
+  0%,
+  8%,
+  100% {
+    transform: none;
+  }
+  2% {
+    transform: rotate(-14deg) scale(1.2);
+  }
+  4% {
+    transform: rotate(12deg) scale(1.2);
+  }
+  6% {
+    transform: rotate(-5deg) scale(1.08);
+  }
+}
+.icon-tingle {
+  animation: icon-tingle 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s + 1.35s);
+}
+@keyframes wave-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.wave-roll {
+  animation: wave-roll 16s linear infinite;
+}
+.wave-roll-slow {
+  animation: wave-roll 26s linear infinite reverse;
+}
+.wave-roll-fast {
+  animation: wave-roll 2.4s linear infinite;
+}
+
 /* Career path walker (PathWalker in HubVisuals): legs and arms swing while it walks, one arm waves at the end. */
 @keyframes walker-swing {
   from {
@@ -171,6 +258,36 @@
 .walker-waving .walker-wave {
   transform: rotate(-110deg);
   animation: walker-wave 0.4s ease-in-out infinite alternate;
+}
+
+/* Syllabus candidate (ModuleRail): a quick pop and a few sparkles each time it changes look. */
+@keyframes form-pop {
+  from {
+    transform: scale(1.3);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.form-pop {
+  animation: form-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes form-sparkle {
+  from {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--sx), var(--sy)) scale(1);
+    opacity: 0;
+  }
+}
+.form-sparkle {
+  opacity: 0;
+  animation: form-sparkle 0.7s ease-out both;
 }
 
 /* Soft aurora used behind dark heroes. */

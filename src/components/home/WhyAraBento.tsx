@@ -1,12 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useInView } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Check, Globe2, Play, ShieldCheck, UserRound, Video, X } from 'lucide-react';
 import { hiringBarriers as BARRIERS, pillars, sourcingChannels } from '@/content/home';
 import { site } from '@/content/site';
 import { afterJoining } from '@/content/company';
-import { CountUp, Reveal, Spotlight, useReducedMotionSafe } from '@/components/motion/primitives';
+import {
+  CountUp,
+  Reveal,
+  Spotlight,
+  useReducedMotionSafe,
+  useReplayInView,
+} from '@/components/motion/primitives';
 import { type SceneProps, useScene, useSceneRun } from '@/components/motion/scene';
 import { cn } from '@/lib/cn';
 
@@ -403,13 +409,20 @@ const ICONS: Partial<Record<Pillar['title'], typeof Video>> = {
  */
 export function WhyAraBento() {
   const boardRef = useRef<HTMLDivElement>(null);
-  const boardSeen = useInView(boardRef, { once: true, amount: 0.5 });
+  // Solves again on every visit: the board resets once it is off screen.
+  const boardSeen = useReplayInView(boardRef, { amount: 0.5 });
   const [solved, setSolved] = useState(0);
   const [pulse, setPulse] = useState<Barrier | null>(null);
   const [focusBarrier, setFocusBarrier] = useState<Barrier | null>(null);
   const [focusPillar, setFocusPillar] = useState<Pillar['title'] | null>(null);
   const [hovers, setHovers] = useState<Record<string, number>>({});
   const reduce = useReducedMotionSafe();
+
+  useEffect(() => {
+    if (boardSeen || reduce) return;
+    setSolved(0);
+    setPulse(null);
+  }, [boardSeen, reduce]);
 
   // Solve the barriers one by one once the board is on screen.
   useEffect(() => {

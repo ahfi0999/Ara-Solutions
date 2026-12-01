@@ -15,11 +15,39 @@ import {
   useSpring,
   useTransform,
   type HTMLMotionProps,
+  type Target,
+  type TargetAndTransition,
 } from 'motion/react';
-import { Children, Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Children, Fragment, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { cn } from '@/lib/cn';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
+
+type InViewOptions = Pick<NonNullable<Parameters<typeof useInView>[1]>, 'margin' | 'amount'>;
+
+/**
+ * Whether a scroll animation should show, every time the visitor scrolls to it (down or back up): true once
+ * the element comes `margin` (or `amount`) into the window, false again only after it has left the window
+ * completely. So it resets out of sight and plays again on the next visit, without fading out on screen.
+ */
+export function useReplayInView(
+  ref: RefObject<Element | null>,
+  options: InViewOptions = { margin: '0px 0px -10% 0px' },
+) {
+  const entered = useInView(ref, options);
+  const onScreen = useInView(ref);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (entered) setShown(true);
+    else if (!onScreen) setShown(false);
+  }, [entered, onScreen]);
+  return shown;
+}
+
+/** Animation target for a replaying reveal: the end state, or the start state set instantly (out of sight). */
+export function revealTo(shown: boolean, start: Target, end: TargetAndTransition): TargetAndTransition {
+  return shown ? end : { ...start, transition: { duration: 0 } };
+}
 
 /**
  * The visitor's reduced-motion preference, safe for server rendering. The server cannot know it,
@@ -82,17 +110,20 @@ export function Reveal({
   as?: 'div' | 'li' | 'section' | 'article' | 'tr';
 }) {
   const reduce = useReducedMotionSafe();
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useReplayInView(ref);
   const Component = motion[as];
   if (reduce) {
     const Static = as;
     return <Static className={className}>{children}</Static>;
   }
+  const start = { opacity: 0, y, filter: 'blur(6px)' };
   return (
     <Component
+      ref={ref as never}
       className={className}
-      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      initial={start}
+      animate={revealTo(shown, start, { opacity: 1, y: 0, filter: 'blur(0px)' })}
       transition={{ duration: 0.8, ease: EASE, delay }}
     >
       {children}
@@ -124,9 +155,17 @@ export function Stagger({
 }
 
 /** Number that counts up when it scrolls into view. Server HTML shows the final value. */
-export function CountUp({ value, suffix = '', className }: { value: number; suffix?: string; className?: string }) {
+export function CountUp({
+  value,
+  suffix = '',
+  className,
+}: {
+  value: number;
+  suffix?: string;
+  className?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const inView = useReplayInView(ref);
   // Read straight away (not the hydration-safe version): it is only used in effects, which run in the
   // browser, so a reduced-motion visitor never sees the number reset to 0 or count up.
   const reduce = Boolean(usePrefersReducedMotion());
@@ -137,7 +176,12 @@ export function CountUp({ value, suffix = '', className }: { value: number; suff
   }, [reduce, value]);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (reduce) return;
+    // Out of sight: back to 0, ready to count up again on the next visit.
+    if (!inView) {
+      setDisplay(0);
+      return;
+    }
     const controls = animate(0, value, {
       duration: 1.8,
       ease: EASE,
@@ -161,7 +205,10 @@ export function Spotlight({
   color = 'rgb(255 255 255 / 0.10)',
   size = 380,
   ...props
-}: { children: ReactNode; className?: string; color?: string; size?: number } & Omit<HTMLMotionProps<'div'>, 'children'>) {
+}: { children: ReactNode; className?: string; color?: string; size?: number } & Omit<
+  HTMLMotionProps<'div'>,
+  'children'
+>) {
   const x = useMotionValue(-1000);
   const y = useMotionValue(-1000);
   const background = useMotionTemplate`radial-gradient(${size}px circle at ${x}px ${y}px, ${color}, transparent 70%)`;
@@ -190,7 +237,15 @@ export function Spotlight({
 }
 
 /** Subtle 3D tilt towards the cursor. */
-export function Tilt({ children, className, max = 6 }: { children: ReactNode; className?: string; max?: number }) {
+export function Tilt({
+  children,
+  className,
+  max = 6,
+}: {
+  children: ReactNode;
+  className?: string;
+  max?: number;
+}) {
   const reduce = useReducedMotionSafe();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
@@ -217,7 +272,15 @@ export function Tilt({ children, className, max = 6 }: { children: ReactNode; cl
 }
 
 /** Element drifts slightly towards the cursor (for primary buttons). */
-export function Magnetic({ children, className, strength = 0.25 }: { children: ReactNode; className?: string; strength?: number }) {
+export function Magnetic({
+  children,
+  className,
+  strength = 0.25,
+}: {
+  children: ReactNode;
+  className?: string;
+  strength?: number;
+}) {
   const reduce = useReducedMotionSafe();
   const x = useSpring(0, { stiffness: 250, damping: 18 });
   const y = useSpring(0, { stiffness: 250, damping: 18 });
@@ -242,7 +305,15 @@ export function Magnetic({ children, className, strength = 0.25 }: { children: R
 }
 
 /** Moves its content vertically at a different speed than the page (parallax). */
-export function Parallax({ children, className, offset = 60 }: { children: ReactNode; className?: string; offset?: number }) {
+export function Parallax({
+  children,
+  className,
+  offset = 60,
+}: {
+  children: ReactNode;
+  className?: string;
+  offset?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });

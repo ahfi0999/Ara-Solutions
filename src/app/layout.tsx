@@ -11,6 +11,7 @@ import { TagManager } from '@/components/layout/TagManager';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollProgress } from '@/components/motion/primitives';
 import { PageBackdrop } from '@/components/motion/PageBackdrop';
+import { ReplayEntrances } from '@/components/motion/ReplayEntrances';
 import './globals.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PageBackdrop />
         <SmoothScroll />
         <ScrollProgress />
+        <ReplayEntrances />
         <EnquiryProvider>
           <EnquiryNudge />
           <Header />
