@@ -96,7 +96,7 @@ export default async function ProgramPage({ params }: Props) {
     {
       covered: /online|live|recorded/i,
       q: 'Are Classes Live or Recorded?',
-      a: 'Both. Classes Are Live on Zoom with Your Trainer, and Every Class Is Recorded and Added to Your Course on Our Learning Platform, so You Can Watch It Again or Catch up on One You Missed.',
+      a: 'Both. Classes Are Live with Your Trainer, Online or In-Class in Hyderabad, and Every Class Is Recorded and Added to Your Course on Our Learning Platform, so You Can Watch It Again or Catch up on One You Missed.',
     },
     {
       covered: /placement/i,

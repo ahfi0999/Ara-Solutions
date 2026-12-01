@@ -46,7 +46,7 @@ export function SectionNav({ sections }: { sections: { id: string; label: string
       <MotionConfig reducedMotion="user">
         <ul
           ref={listRef}
-          className="relative mx-auto flex max-w-7xl gap-1 overflow-x-auto px-5 py-2.5 [scrollbar-width:none] sm:px-8"
+          className="relative mx-auto flex max-w-page gap-1 overflow-x-auto px-5 py-2.5 [scrollbar-width:none] sm:px-8"
         >
           {sections.map((section) => {
             const current = active === section.id;

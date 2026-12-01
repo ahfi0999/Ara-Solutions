@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 import { HeadingReveal } from '@/components/motion/HeadingReveal';
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('mx-auto w-full max-w-7xl px-5 sm:px-8', className)}>{children}</div>;
+  return <div className={cn('mx-auto w-full max-w-page px-5 sm:px-8', className)}>{children}</div>;
 }
 
 /** Small uppercase label above section titles. */
@@ -53,7 +53,9 @@ export function SectionHeading({
 }) {
   const dark = tone === 'dark';
   return (
-    <HeadingReveal className={cn(align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}>
+    <HeadingReveal
+      className={cn(align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}
+    >
       {[
         eyebrow ? (
           <Eyebrow key="eyebrow" tone={tone} className={align === 'center' ? 'justify-center' : undefined}>
@@ -73,7 +75,10 @@ export function SectionHeading({
         intro ? (
           <p
             key="intro"
-            className={cn('mt-5 text-pretty text-base leading-relaxed sm:text-lg', dark ? 'text-white/65' : 'text-muted')}
+            className={cn(
+              'mt-5 text-pretty text-base leading-relaxed sm:text-lg',
+              dark ? 'text-white/65' : 'text-muted',
+            )}
           >
             {intro}
           </p>

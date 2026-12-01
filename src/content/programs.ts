@@ -110,7 +110,7 @@ export const programs: Program<ProgramSlug>[] = [
     prerequisites:
       'No Prior Salesforce Experience Needed. Basic Computer Skills Help, and Any Exposure to Programming Makes the Developer Modules Easier.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Apex and LWC Taught from the Basics',
       location: 'Hyderabad',
     },
@@ -119,7 +119,7 @@ export const programs: Program<ProgramSlug>[] = [
       paragraphs: [
         'Salesforce Admin & Developer with Agentforce Is Our Complete Salesforce Training and Placement Course in Hyderabad. It Is a Salesforce Admin and Developer Course in One: You Learn to Configure the Platform as an Administrator and to Extend It with Code as a Developer, Two Skills Many Salesforce Job Postings Ask for Together, Then Add Agentforce, Salesforce’s AI Agents.',
         'You Start with CRM Basics, Security and Flow Automation, Move into Apex, SOQL and Lightning Web Components (LWC), Connect Salesforce to Other Systems and Finish by Launching an Agentforce Agent. Every Module Ends with a Hands-on Lab in Your Own Free Salesforce Developer Edition Org, and the Course Doubles as Salesforce Certification Training for the Platform Administrator, Platform Developer and Agentforce Specialist Exams.',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn Salesforce with AI in 2026',
       why: [
@@ -451,7 +451,7 @@ export const programs: Program<ProgramSlug>[] = [
       },
       {
         q: 'Is the Salesforce Training in Hyderabad Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Does Salesforce Training with Placement in Hyderabad Include?',
@@ -480,7 +480,7 @@ export const programs: Program<ProgramSlug>[] = [
     prerequisites:
       'No Prior ServiceNow Experience Needed. A Basic Understanding of IT Concepts Helps, and Any Exposure to Programming Makes the Development Modules Easier.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'JavaScript Taught from the Basics',
       location: 'Hyderabad',
     },
@@ -489,7 +489,7 @@ export const programs: Program<ProgramSlug>[] = [
       paragraphs: [
         'ServiceNow Masters Is Our Complete ServiceNow Training and Placement Course in Hyderabad. It Is ServiceNow Admin and Developer Training, Extended with HR Service Delivery (HRSD) and AI: Four Courses in One, so You Can Apply for Administrator, Developer, HRSD and AI Roles from a Single Course.',
         'You Start by Running the Platform, Move into JavaScript, Integrations and Custom Applications, Then Deliver HR Services and Finish by Building ServiceNow Otto Skills and AI Agents, Governed in Super Intelligence Control Tower (Formerly AI Control Tower). Every Module Has a Hands-on Lab, and the Course Doubles as ServiceNow Certification Training for the CSA, CAD and CIS-HR Exams and ServiceNow’s AI Micro-Certifications.',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn ServiceNow with AI in 2026',
       why: [
@@ -1129,7 +1129,7 @@ export const programs: Program<ProgramSlug>[] = [
       },
       {
         q: 'Is the ServiceNow Training in Hyderabad Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Does ServiceNow Training and Placement in Hyderabad Include?',
@@ -1160,7 +1160,7 @@ export const programs: Program<ProgramSlug>[] = [
     prerequisites:
       'Basic Programming Helps, but Python Is Taught from the Essentials. School-Level Maths Is Enough to Start.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Python Taught from the Basics',
       location: 'Hyderabad',
     },
@@ -1169,7 +1169,7 @@ export const programs: Program<ProgramSlug>[] = [
       paragraphs: [
         'Our AI and Machine Learning Course in Hyderabad Takes You from Python Basics to Building and Deploying AI Applications. You Learn Classic Machine Learning, Which Predicts Outcomes from Data, and Generative AI with Large Language Models (LLMs), Which Many New AI Roles Now Ask For.',
         'You Train Models with scikit-learn and PyTorch, See How Transformers Work, Build RAG Apps with LangChain and a Vector Database, Fine-Tune and Evaluate a Model, and Deploy It as an API with FastAPI and Docker. Every Module Has a Hands-on Lab, and the Course Builds the Machine Learning and Generative AI Skills Tested in the AWS Machine Learning Engineer and Microsoft AI-103 Exams.',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn AI and Machine Learning in 2026',
       why: [
@@ -1465,7 +1465,7 @@ export const programs: Program<ProgramSlug>[] = [
       },
       {
         q: 'Is the AI and Machine Learning Course in Hyderabad Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Is There Placement Support with This AI & ML Course in Hyderabad?',
@@ -1492,7 +1492,7 @@ export const programs: Program<ProgramSlug>[] = [
     prerequisites:
       'Basic Python Needed. The AI & Machine Learning Course, or Similar Experience with LLMs, Is Recommended.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Python Required (Basic Level)',
       location: 'Hyderabad',
     },
@@ -1501,7 +1501,7 @@ export const programs: Program<ProgramSlug>[] = [
       paragraphs: [
         'Our Agentic AI Course in Hyderabad, Agentic AI Engineering, Is an AI Engineering Course Built Around AI Agents That Plan, Use Tools and Complete Real Tasks. Agents Go Beyond Chatbots: They Read Data, Call APIs, Take Actions and Work Together, so Companies That Build Them Need Engineers Who Can Make Them Safe and Reliable.',
         'You Learn Agent Design, Tools and the Model Context Protocol (MCP), Memory and Retrieval, LangGraph and CrewAI, Multi-Agent Systems, Evaluation, Guardrails and Observability, and How to Deploy Agents as Reliable Services. Every Module Has a Hands-on Lab, and the Course Covers the Agent, RAG and Guardrail Skills Tested in the AWS Generative AI Developer – Professional and Microsoft AI-103 Exams.',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn Agentic AI in 2026',
       why: [
@@ -1790,7 +1790,7 @@ export const programs: Program<ProgramSlug>[] = [
       },
       {
         q: 'Is the Agentic AI Course in Hyderabad Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Does the Agentic AI Course in Hyderabad Include Placement Support?',
@@ -1816,7 +1816,7 @@ export const programs: Program<ProgramSlug>[] = [
     accent: 'amber',
     prerequisites: 'No Security Experience Needed. Basic Networking and Computer Skills Help.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -1825,7 +1825,7 @@ export const programs: Program<ProgramSlug>[] = [
       paragraphs: [
         'Our Cybersecurity Course Prepares You for Security Operations Roles That Protect Companies from Attacks. You Learn How Attacks Work, How to Detect Them in a SIEM and How to Respond, with a Focus on the Defensive (Blue Team) Skills That SOC Analysts Use Every Day.',
         'You Cover Security Fundamentals, Network and Cloud Security, Identity and Access Management, SIEM and SOC Operations with Splunk and Microsoft Sentinel, Vulnerability Management and Incident Response. Every Module Has a Hands-on Lab, and the Course Prepares You for CompTIA Security+, Microsoft SC-200 and ISC2 Certified in Cybersecurity (CC).',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn Cybersecurity in 2026',
       why: [
@@ -2116,7 +2116,7 @@ export const programs: Program<ProgramSlug>[] = [
       },
       {
         q: 'Are the Cybersecurity Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Does the Cybersecurity Course Include Placement Support?',
@@ -2144,7 +2144,7 @@ export const programs: Program<ProgramSlug>[] = [
     prerequisites:
       'No Prior Coding Experience Needed. Logical Thinking and Regular Practice Matter More Than Your Background.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Taught from the Basics (JavaScript)',
       location: 'Hyderabad',
     },
@@ -2153,7 +2153,7 @@ export const programs: Program<ProgramSlug>[] = [
       paragraphs: [
         'Our MERN Stack Course in Hyderabad Teaches Full Stack Development with AI in One Language, JavaScript. You Build Front Ends with React and Next.js, Servers and REST APIs with Node.js and Express, and Store Data in MongoDB, with SQL Basics so You Can Work with Both Kinds of Database. It Is a React and Node.js Course from the First Lab to the Last Project.',
         'Along the Way You Add AI Features to Your Apps, Such as Chat, Summaries and Answers from Your Own Documents (RAG), and Learn to Use AI Coding Assistants While Checking What They Produce. You Deploy Your Apps with Docker and GitHub Actions so Employers Can Try Them, and Finish with Three Projects and a Capstone. The Course Also Prepares You for the MongoDB Associate Developer Exam in Its Node.js Version.',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn the MERN Stack with AI in 2026',
       why: [
@@ -2457,7 +2457,7 @@ export const programs: Program<ProgramSlug>[] = [
       },
       {
         q: 'Is the MERN Stack Course in Hyderabad Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Does the MERN Stack Course Include Placement Support?',

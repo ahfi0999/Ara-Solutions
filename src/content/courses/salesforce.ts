@@ -28,7 +28,7 @@ export const salesforceCourses: Program<SalesforceCourseSlug>[] = [
       'A Salesforce Administrator Keeps the CRM Running for Everyone in Sales and Service, from Who Sees Which Records to the Reports Leaders Read Every Monday. This Salesforce Administrator Training Goes Beyond Fields and Page Layouts: You Secure an Org, Automate Processes with Flow, Set up Sales Cloud and Service Cloud and Build the Dashboards Managers Use.',
     prerequisites: 'No Prior Salesforce Experience Needed. Basic Computer and Logical-Thinking Skills Help.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -343,7 +343,7 @@ export const salesforceCourses: Program<SalesforceCourseSlug>[] = [
       },
       {
         q: 'Are the Salesforce Admin Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'How Much Is the Salesforce Admin Course Fee in Hyderabad?',
@@ -376,7 +376,7 @@ export const salesforceCourses: Program<SalesforceCourseSlug>[] = [
     prerequisites:
       'Programming Experience and Salesforce Basics Are Recommended. The Course Suits Developers and Experienced Salesforce Professionals.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Coding Required (Apex)',
       location: 'Hyderabad',
     },
@@ -690,7 +690,7 @@ export const salesforceCourses: Program<SalesforceCourseSlug>[] = [
       },
       {
         q: 'Are the Salesforce FDE Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the Salesforce Forward Deployed Engineer Course Fee?',
@@ -719,7 +719,7 @@ export const salesforceCourses: Program<SalesforceCourseSlug>[] = [
       'A Salesforce Business Analyst Is the Bridge Between the Business and the Salesforce Team, Deciding What Gets Built and Why. In This Course You Run Discovery for a Real Salesforce Process, Write User Stories a Developer Can Build from and Take a Release Through Testing and User Adoption.',
     prerequisites: 'No Coding Needed. Experience in Sales, Service, Operations or Business Roles Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -1020,7 +1020,7 @@ export const salesforceCourses: Program<SalesforceCourseSlug>[] = [
       },
       {
         q: 'Are the Salesforce BA Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the Salesforce Business Analyst Course Fee in Hyderabad?',

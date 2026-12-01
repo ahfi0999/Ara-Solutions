@@ -28,7 +28,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
     prerequisites:
       'Basic Maths and Logical Thinking. No Coding Experience Needed: Python Is Taught from the Essentials.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Python Taught from the Basics',
       location: 'Hyderabad',
     },
@@ -314,7 +314,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
       },
       {
         q: 'Are the Data Science Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Can I Learn After the Data Science Course?',
@@ -347,7 +347,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
       'A Data Engineer Builds the Pipelines That Collect, Clean and Deliver Data to Analysts, Data Scientists and AI Systems. This Data Engineer Training Goes Beyond Writing SQL Queries: You Build a Lakehouse on Databricks, Orchestrate Daily Pipelines with Airflow and dbt, Stream Live Orders with Kafka and Add the Tests and Monitoring That Production Data Needs.',
     prerequisites: 'Basic Programming or SQL Helps. Python and SQL Are Covered from the Essentials Up.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'SQL and Python Taught from the Essentials',
       location: 'Hyderabad',
     },
@@ -636,7 +636,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
       },
       {
         q: 'Are the Data Engineering Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Does the Data Engineering Course in Hyderabad Include Placement Support?',
@@ -658,7 +658,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
       'A Data Analyst Turns Raw Business Data into the Dashboards and Answers Managers Use to Decide What to Do Next. This Data Analytics Course Goes Beyond Tool Features: You Clean Messy Data, Query It with SQL, Build Power BI and Tableau Dashboards and Present a Clear Recommendation from Them.',
     prerequisites: 'No Coding Experience Needed. Basic Excel Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Prior Coding Needed; SQL and Python Are Taught from Scratch',
       location: 'Hyderabad',
     },
@@ -932,7 +932,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
       },
       {
         q: 'Are the Data Analytics Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the Data Analytics Course Fee in Hyderabad?',
@@ -961,7 +961,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
     prerequisites:
       'No Coding Needed. Experience as a Business Analyst, Product Owner, Project Manager or in a Business Role Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -1239,7 +1239,7 @@ export const aiDataCourses: Program<AiDataCourseSlug>[] = [
       },
       {
         q: 'Are the AI Product Owner Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the AI Product Owner Course Fee in Hyderabad?',

@@ -78,8 +78,8 @@ const NOTE_SHADOW = 'shadow-[0_14px_18px_-12px_rgb(60_30_0/0.55),0_2px_3px_rgb(6
  * so the two always line up) and a chalkboard on the right, where the
  * teacher (our syllabus candidate in its finished look) walks in when the board comes into view, taps the
  * board with a pointer and the picked question and answer write themselves in chalk; picking another one
- * wipes the board with the eraser first. Phones: each question opens a small chalkboard under it, with a
- * little teacher pointing from the corner. Every answer is in the page text (search engines and screen
+ * wipes the board with the eraser first. Phones: each question opens a small chalkboard under it; as it comes
+ * into view a little teacher walks into the corner, taps it, and the answer writes itself. Every answer is in the page text (search engines and screen
  * readers get all of them); with animations off everything shows still.
  *
  * `scene="pinboard"` swaps the classroom for a recruiter's cork board: the question on a yellow sticky note,
@@ -245,9 +245,14 @@ export function FaqClassroom({
                     </span>
                   </button>
                 </h3>
-                {/* Phones: the answer opens under its question on a small board. */}
+                {/* Phones: the answer opens under its question as a small scene; closed answers stay in the
+                    page text (hidden) for search engines. */}
                 <div id={panelId(index)} hidden={!open} className="lg:hidden">
-                  {pinboard ? (
+                  {!open ? (
+                    <p>
+                      <LinkedText>{item.a}</LinkedText>
+                    </p>
+                  ) : pinboard ? (
                     <MiniCard key={`${index}-${round}`} answer={item.a} reduce={reduce} />
                   ) : (
                     <MiniBoard key={`${index}-${round}`} answer={item.a} reduce={reduce} />
@@ -946,56 +951,181 @@ function ChalkWords({
   );
 }
 
-/** Phones: a small chalkboard under the open question, its answer writing in, a little teacher pointing at it. */
-function MiniBoard({ answer, reduce }: { answer: string; reduce: boolean }) {
+/*
+ * Phones: the open answer as a small scene under its question. It plays each time it comes into view (not when
+ * the page loads, so the visitor actually sees it): the little presenter walks in from the side and taps the
+ * board, and the answer writes itself word by word. Off screen it resets, ready for the next visit.
+ */
+const MINI_VIEW = { amount: 0.5 };
+/** How long the presenter takes to walk in, and when the writing starts (seconds). */
+const MINI_WALK = 0.7;
+const MINI_WRITE_AT = 0.85;
+
+/** The presenter's steps on a phone board: walk in, tap the board, then keep pointing at it. */
+function useMiniPresenter(play: boolean, reduce: boolean) {
+  const [walking, setWalking] = useState(false);
+  const [pose, setPose] = useState<TeacherPose>('rest');
+  const [tapKey, setTapKey] = useState(0);
+  useEffect(() => {
+    if (reduce || !play) {
+      setWalking(false);
+      setPose(reduce ? 'point' : 'rest');
+      return;
+    }
+    setWalking(true);
+    const arrive = setTimeout(() => {
+      setWalking(false);
+      setPose('tap');
+      setTapKey((key) => key + 1);
+    }, MINI_WALK * 1000);
+    const settle = setTimeout(() => setPose('point'), MINI_WALK * 1000 + 900);
+    return () => {
+      clearTimeout(arrive);
+      clearTimeout(settle);
+    };
+  }, [play, reduce]);
+  return { walking, pose, tapKey };
+}
+
+/** The little presenter in the corner of a phone board, facing the writing; it walks in from the right. */
+function MiniPresenter({
+  role = 'teacher',
+  play,
+  reduce,
+  walking,
+  pose,
+  tapKey,
+}: {
+  role?: 'teacher' | 'recruiter';
+  play: boolean;
+  reduce: boolean;
+  walking: boolean;
+  pose: TeacherPose;
+  tapKey: number;
+}) {
+  const from = { x: 56, opacity: 0 };
   return (
-    <div
-      style={{ ...SLATE, borderImage: 'linear-gradient(180deg, #9c6638, #6c401e) 1' }}
-      className="relative mb-5 overflow-hidden border-[7px] border-solid pb-5 pl-5 pr-14 pt-4 text-white shadow-[inset_0_2px_8px_rgb(0_0_0/0.5)]"
+    <motion.span
+      aria-hidden
+      className="absolute bottom-1 right-1.5 block"
+      initial={reduce ? false : from}
+      animate={
+        reduce
+          ? { x: 0, opacity: 1 }
+          : revealTo(play, from, {
+              x: 0,
+              opacity: 1,
+              transition: { x: { duration: MINI_WALK, ease: 'linear' }, opacity: { duration: 0.2 } },
+            })
+      }
     >
-      <motion.p
-        className={cn('font-chalk text-[18px] leading-[1.55] text-white/90', CHALK_TEXT)}
-        initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
-        animate={{ clipPath: 'inset(0 0 0% 0)' }}
-        transition={{ duration: 0.8, ease: 'linear' }}
-      >
-        <LinkedText>{answer}</LinkedText>
-      </motion.p>
-      <span aria-hidden className="absolute bottom-1 right-1.5 block -scale-x-100">
-        <TeacherFigure pose={reduce ? 'point' : 'tap'} className="h-[56px] w-[35px]" />
+      <span className="block -scale-x-100">
+        <TeacherFigure
+          role={role}
+          pose={pose}
+          walking={walking}
+          tapKey={tapKey}
+          className="h-[56px] w-[35px]"
+        />
       </span>
+    </motion.span>
+  );
+}
+
+/** Phones (chalkboard): the answer written in chalk on a small board with its tray, the teacher in the corner. */
+function MiniBoard({ answer, reduce }: { answer: string; reduce: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const play = useReplayInView(ref, MINI_VIEW);
+  const presenter = useMiniPresenter(play, reduce);
+  const step = Math.min(0.045, 1.4 / answer.split(/\s+/).length);
+  return (
+    <div ref={ref} className="mb-5">
+      <div
+        style={{ ...SLATE, borderImage: 'linear-gradient(180deg, #9c6638, #6c401e) 1' }}
+        className="relative overflow-hidden border-[7px] border-solid pb-5 pl-5 pr-14 pt-4 text-white shadow-[inset_0_2px_8px_rgb(0_0_0/0.5)]"
+      >
+        <p className={cn('font-chalk text-[18px] leading-[1.55] text-white/90', CHALK_TEXT)}>
+          <ChalkWords text={answer} play={play} reduce={reduce} start={MINI_WRITE_AT} step={step} links />
+        </p>
+        <MiniPresenter play={play} reduce={reduce} {...presenter} />
+      </div>
+      {/* The chalk tray: two sticks of chalk and the eraser. */}
+      <div
+        aria-hidden
+        style={WOOD}
+        className="relative -mx-1 h-2.5 rounded-b-[3px] shadow-[0_6px_10px_-6px_rgb(0_0_0/0.5)]"
+      >
+        <span className="absolute -top-1 left-[14%] h-1.5 w-7 rotate-[-2deg] rounded-full bg-[#f4f1e8]" />
+        <span className="absolute -top-1 left-[24%] h-1.5 w-4 rotate-[4deg] rounded-full bg-amber-200" />
+        <span className="absolute -top-2.5 right-[22%] flex h-3 w-10 flex-col overflow-hidden rounded-[2px]">
+          <span className="h-1.5" style={WOOD} />
+          <span className="flex-1 bg-stone-300" />
+        </span>
+      </div>
     </div>
   );
 }
 
-/** Phones (pinboard): a small cork strip under the open question, the answer card pinned on it, the recruiter in the corner. */
+/**
+ * Phones (pinboard): a small cork strip under the open question. The index card drops in and is pinned, the
+ * answer is handwritten on it in blue pen, and the recruiter walks into the corner.
+ */
 function MiniCard({ answer, reduce }: { answer: string; reduce: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const play = useReplayInView(ref, MINI_VIEW);
+  const presenter = useMiniPresenter(play, reduce);
+  const on = play || reduce;
+  const still = { duration: 0 };
+  const step = Math.min(0.045, 1.4 / answer.split(/\s+/).length);
+  const cardFrom = { y: -26, rotate: 7, opacity: 0 };
+  const pinFrom = { scale: 0, y: -14, opacity: 0 };
   return (
     <div
+      ref={ref}
       style={{ ...CORK, borderImage: 'linear-gradient(180deg, #e2b77e, #b98650) 1' }}
       className="relative mb-5 overflow-hidden border-[7px] border-solid pb-5 pl-4 pr-12 pt-5 shadow-[inset_0_2px_8px_rgb(60_28_5/0.4)]"
     >
       <motion.div
         style={indexCard(26, 28)}
         className="relative pb-2 pl-[40px] pr-3 shadow-[0_12px_16px_-10px_rgb(60_30_0/0.55),0_2px_3px_rgb(60_30_0/0.2)]"
-        initial={reduce ? false : { y: -26, rotate: 7, opacity: 0 }}
-        animate={{ y: 0, rotate: 1, opacity: 1 }}
-        transition={
-          reduce
-            ? { duration: 0 }
-            : { default: { type: 'spring', stiffness: 240, damping: 15 }, opacity: { duration: 0.2 } }
-        }
+        initial={reduce ? false : cardFrom}
+        animate={revealTo(on, cardFrom, {
+          y: 0,
+          rotate: 1,
+          opacity: 1,
+          transition: reduce
+            ? still
+            : {
+                default: { type: 'spring', stiffness: 240, damping: 15, delay: 0.25 },
+                opacity: { duration: 0.2, delay: 0.25 },
+              },
+        })}
       >
-        <span aria-hidden className="absolute -top-2 left-1/2 -ml-2.5 block">
+        <motion.span
+          aria-hidden
+          className="absolute -top-2 left-1/2 -ml-2.5 block"
+          initial={reduce ? false : pinFrom}
+          animate={revealTo(on, pinFrom, {
+            scale: [1.6, 0.9, 1],
+            y: [-14, 2, 0],
+            opacity: 1,
+            transition: reduce ? still : { duration: 0.35, delay: 0.6, ease: 'easeOut' },
+          })}
+        >
           <PushPin />
-        </span>
+        </motion.span>
         <p style={{ lineHeight: '26px', paddingTop: 28 }} className="font-chalk text-[16px] text-blue-900">
-          <LinkedText>{answer}</LinkedText>
+          <ChalkWords
+            text={answer}
+            play={play}
+            reduce={reduce}
+            start={MINI_WRITE_AT + 0.1}
+            step={step}
+            links
+          />
         </p>
       </motion.div>
-      <span aria-hidden className="absolute bottom-1 right-1 block -scale-x-100">
-        <TeacherFigure role="recruiter" pose={reduce ? 'point' : 'tap'} className="h-[56px] w-[35px]" />
-      </span>
+      <MiniPresenter role="recruiter" play={play} reduce={reduce} {...presenter} />
     </div>
   );
 }

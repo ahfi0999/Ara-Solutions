@@ -26,7 +26,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
     summary:
       'A Python Full Stack Developer Builds Web Apps from the Database to the Screen, in a Language Also Widely Used for AI. This Python Full Stack Developer Course Goes Beyond Scripts and Syntax: You Build a Django and React Job Portal, an AI Document Assistant with FastAPI and a SaaS Dashboard You Deploy Live.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Taught from the Basics',
       location: 'Hyderabad',
     },
@@ -320,7 +320,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
       },
       {
         q: 'Are the Python Full Stack Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the Python Full Stack Course Fee in Hyderabad?',
@@ -346,7 +346,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
     summary:
       'A Java Full Stack Developer Builds the Secure, Large-Scale Applications That Banks, Insurers and Enterprises Run on. This Java Full Stack Developer Course Goes Beyond Core Syntax and Small Programs: You Build a Secure Banking App with Spring Boot and React, Split an E-Commerce System into Microservices and Add an AI Help-Desk Assistant with Spring AI.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'Taught from the Basics',
       location: 'Hyderabad',
     },
@@ -632,7 +632,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
       },
       {
         q: 'Are the Java Full Stack Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'What Is the Java Full Stack Course Fee in Hyderabad?',
@@ -661,7 +661,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
       'A Business Analyst Works Out What a Business Really Needs and Makes Sure the IT Team Builds the Right Thing. In This Course You Run Elicitation for a Case Study, Model the Process, Write Agile User Stories, Check the Data with SQL and Use GenAI Tools to Produce a Complete Requirements Pack Faster.',
     prerequisites: 'No Coding Background Needed. Graduates from Any Field Can Join; Work Experience Helps.',
     details: {
-      mode: 'Live Classes on Zoom, Every Class Recorded',
+      mode: 'Live, Online or In-Class in Hyderabad',
       coding: 'No Coding Needed',
       location: 'Hyderabad',
     },
@@ -670,7 +670,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
       paragraphs: [
         'Our Business Analyst Course in Hyderabad Prepares You to Work Out What Businesses Need and Make Sure IT Teams Build the Right Thing. Business Analysts Work in Every Industry, and Generative AI Tools Now Help Them Draft, Summarise and Check Their Work Faster.',
         'You Learn Elicitation and Requirements, BPMN Process Modelling, Agile and Scrum, Data Analysis with SQL and Power BI, Generative AI for Business Analysts, Testing and Delivery, and Domain Knowledge in Banking, Healthcare and Retail. Every Module Has a Hands-on Lab, and the Course Prepares You for the IIBA Entry Certificate in Business Analysis (ECBA).',
-        'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
+        'Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded. Placement Support Covers Your Resume and LinkedIn, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
       ],
       whyTitle: 'Why Learn Business Analysis with GenAI in 2026',
       why: [
@@ -948,7 +948,7 @@ export const fullStackCourses: Program<FullStackCourseSlug>[] = [
       },
       {
         q: 'Are the Business Analyst Classes Live or Recorded?',
-        a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
+        a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded so You Can Revise or Catch up. ARA Solutions Is Based in Hyderabad.',
       },
       {
         q: 'Does the Business Analyst Course in Hyderabad Include Placement Support?',

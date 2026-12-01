@@ -164,8 +164,8 @@ const workday: TrackHub = {
         text: 'ARA Also Runs an IT Staffing Business, so Our Workday Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live Classes, Every Class Recorded',
-        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
+        title: 'Live Classes, Online or In-Class',
+        text: 'Instructor-Led Classes Online or In-Class in Hyderabad, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
         title: 'Projects and Certification Guidance',
@@ -192,7 +192,7 @@ const workday: TrackHub = {
     },
     {
       q: 'Are the Workday Classes Live or Recorded?',
-      a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded for Revision. Our Advisors Are Based in Hyderabad.',
+      a: 'Both. Classes Are Live and Instructor-Led, Online or In-Class in Hyderabad, and Every Class Is Recorded for Revision. Our Advisors Are Based in Hyderabad.',
     },
     {
       q: 'What Are the Workday Course Fees?',
@@ -443,8 +443,8 @@ const servicenow: TrackHub = {
         text: 'ARA Also Runs an IT Staffing Business, so Our ServiceNow Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live Classes, Every Class Recorded',
-        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
+        title: 'Live Classes, Online or In-Class',
+        text: 'Instructor-Led Classes Online or In-Class in Hyderabad, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
         title: 'Labs, Projects and Certification Guidance',
@@ -640,8 +640,8 @@ const salesforce: TrackHub = {
         text: 'ARA Also Runs an IT Staffing Business, so Our Salesforce Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live Classes, Every Class Recorded',
-        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
+        title: 'Live Classes, Online or In-Class',
+        text: 'Instructor-Led Classes Online or In-Class in Hyderabad, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
         title: 'Labs, Projects and Certification Guidance',
@@ -882,8 +882,8 @@ const aiData: TrackHub = {
         text: 'ARA Also Runs an IT Staffing Business, so Our AI and Data Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live Classes, Every Class Recorded',
-        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
+        title: 'Live Classes, Online or In-Class',
+        text: 'Instructor-Led Classes Online or In-Class in Hyderabad, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
         title: 'Projects and Certification Guidance',
@@ -934,7 +934,7 @@ const aiData: TrackHub = {
     },
     {
       q: 'Can Working Professionals Join the AI and Data Courses?',
-      a: 'Yes. Classes Are Live on Zoom and Every Class Is Recorded, so You Can Catch up on One You Miss. Ask an Advisor About Batch Timings That Suit Working Professionals.',
+      a: 'Yes. Join In-Class in Hyderabad or Live Online, and Every Class Is Recorded, so You Can Catch up on One You Miss. Ask an Advisor About Batch Timings That Suit Working Professionals.',
     },
     {
       q: 'What Are the AI Course Fees in Hyderabad?',
@@ -1080,8 +1080,8 @@ const fullStack: TrackHub = {
         text: 'ARA Also Runs an IT Staffing Business, so Our Full Stack Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live Classes, Every Class Recorded',
-        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
+        title: 'Live Classes, Online or In-Class',
+        text: 'Instructor-Led Classes Online or In-Class in Hyderabad, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
         title: 'Projects and Certification Preparation',

@@ -123,7 +123,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
   const a = accent[program.accent];
   const about = program.about;
   return (
-    <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_340px] lg:gap-16">
+    <div className="mx-auto grid max-w-page gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_340px] lg:gap-16">
       <div className="min-w-0 space-y-12">
         <Block
           id="overview"
