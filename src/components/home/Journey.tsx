@@ -1,63 +1,19 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import { Check, PartyPopper } from 'lucide-react';
 import { journey, journeyFinale } from '@/content/home';
 import { cn } from '@/lib/cn';
 import { Container, SectionHeading } from '@/components/ui/Section';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
-import { useReducedMotionSafe } from '@/components/motion/primitives';
-
-const CONFETTI_COLOURS = ['#e5232d', '#1f2680', '#10b981', '#f59e0b', '#ff7a80'];
-
-/** A one-off burst of confetti from the finish-line marker. Mounted only when it should play. */
-function Confetti() {
-  const pieces = useMemo(
-    () =>
-      Array.from({ length: 22 }, (_, i) => {
-        const angle = ((-150 + Math.random() * 170) * Math.PI) / 180; // mostly up and to the right
-        const distance = 70 + Math.random() * 110;
-        return {
-          dx: Math.cos(angle) * distance,
-          dy: Math.sin(angle) * distance,
-          rotate: (Math.random() - 0.5) * 720,
-          colour: CONFETTI_COLOURS[i % CONFETTI_COLOURS.length],
-          round: i % 3 === 0,
-          delay: Math.random() * 0.08,
-        };
-      }),
-    [],
-  );
-  return (
-    <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 z-20">
-      {pieces.map((piece, i) => (
-        <motion.span
-          key={i}
-          className={cn(
-            'absolute -ml-1 -mt-1',
-            piece.round ? 'size-2 rounded-full' : 'h-2.5 w-1.5 rounded-[1px]',
-          )}
-          style={{ backgroundColor: piece.colour }}
-          initial={{ x: 0, y: 0, opacity: 1, rotate: 0, scale: 0.6 }}
-          animate={{
-            x: [0, piece.dx, piece.dx * 1.15],
-            y: [0, piece.dy, piece.dy + 90],
-            rotate: piece.rotate,
-            opacity: [1, 1, 0],
-            scale: 1,
-          }}
-          transition={{ duration: 1.5, delay: piece.delay, times: [0, 0.45, 1], ease: 'easeOut' }}
-        />
-      ))}
-    </span>
-  );
-}
+import { revealTo, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
+import { Confetti } from '@/components/motion/Confetti';
 
 /**
  * Learner journey with a progress line that fills as you scroll; each step gets a tick as the line
  * reaches it. The line ends at a finish line: when it gets there the marker turns green, confetti
- * bursts once and an offer letter gets its "Offer accepted" stamp. `eyebrow`, `id` and `children`
+ * bursts and an offer letter gets its "Offer accepted" stamp (again on every trip down the section). `eyebrow`, `id` and `children`
  * (shown under the heading) let other pages reuse it.
  */
 export function Journey({
@@ -87,7 +43,7 @@ export function Journey({
     return () => observer.disconnect();
   }, []);
 
-  // Celebrate once, when the drawn line reaches the finish line.
+  // Celebrate when the drawn line reaches the finish line; scrolling back up resets it for the next trip.
   const [arrived, setArrived] = useState(false);
   const [burst, setBurst] = useState(false);
   const arrivedRef = useRef(false);
@@ -99,6 +55,10 @@ export function Journey({
   }, []);
   useMotionValueEvent(progress, 'change', (value) => {
     if (value >= 0.98) arrive();
+    else if (value < 0.9 && arrivedRef.current) {
+      arrivedRef.current = false;
+      setArrived(false);
+    }
   });
   // Page opened (or restored) already past the section.
   useEffect(() => {
@@ -142,17 +102,7 @@ export function Journey({
             <li key={step.title} className="relative flex gap-6 pb-12">
               <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-paper font-mono text-sm font-medium text-text shadow-soft">
                 {String(index + 1).padStart(2, '0')}
-                {/* Tick pops in as the progress line reaches this step. */}
-                <motion.span
-                  aria-hidden
-                  initial={reduce ? false : { scale: 0, rotate: -40 }}
-                  whileInView={{ scale: 1, rotate: 0 }}
-                  viewport={{ once: true, margin: '0px 0px -42% 0px' }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 16 }}
-                  className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-paper"
-                >
-                  <Check className="size-3" strokeWidth={3} />
-                </motion.span>
+                <StepTick reduce={reduce} />
               </span>
               <div className="pt-1.5">
                 <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
@@ -209,5 +159,24 @@ export function Journey({
         </ol>
       </Container>
     </section>
+  );
+}
+
+/** A step's tick: pops in as the progress line reaches the step, every time the visitor scrolls past it. */
+function StepTick({ reduce }: { reduce: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useReplayInView(ref, { margin: '0px 0px -42% 0px' });
+  const start = { scale: 0, rotate: -40 };
+  return (
+    <span ref={ref} aria-hidden className="pointer-events-none absolute inset-0">
+      <motion.span
+        initial={reduce ? false : start}
+        animate={reduce ? undefined : revealTo(shown, start, { scale: 1, rotate: 0 })}
+        transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+        className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-paper"
+      >
+        <Check className="size-3" strokeWidth={3} />
+      </motion.span>
+    </span>
   );
 }

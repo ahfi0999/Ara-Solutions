@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useInView } from 'motion/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { allPrograms, type Program } from '@/content/programs';
 import { accent } from '@/lib/accent';
 import { cn } from '@/lib/cn';
 import { Container, SectionHeading } from '@/components/ui/Section';
-import { Spotlight, Tilt, useReducedMotionSafe } from '@/components/motion/primitives';
+import { Spotlight, Tilt, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
 import { ProgramExplorer } from './ProgramExplorer';
 import { ProgramBanner } from '@/components/visuals/ProgramBanner';
 
@@ -17,8 +16,8 @@ import { ProgramBanner } from '@/components/visuals/ProgramBanner';
 export function ProgramCard({ program, isNew = false }: { program: Program; isNew?: boolean }) {
   const a = accent[program.accent];
   const ref = useRef<HTMLAnchorElement>(null);
-  // Phones have no hover, so the photo's light sweep plays once as the card comes into view.
-  const seen = useInView(ref, { once: true, amount: 0.6 });
+  // Phones have no hover, so the photo's light sweep plays each time the card comes into view.
+  const seen = useReplayInView(ref, { amount: 0.6 });
   const [touch, setTouch] = useState(false);
   useEffect(() => setTouch(window.matchMedia('(hover: none)').matches), []);
   // Opening the course: the card presses in and the photo zooms, as if diving into the course page.

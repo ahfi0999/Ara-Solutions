@@ -10,7 +10,7 @@ export const lmsFeatures = [
   {
     key: 'live',
     title: 'Live Classes on Zoom',
-    short: 'Live Zoom Classes',
+    short: 'Live Classes',
     text: 'Live Classes Are Scheduled for Your Batch, with Your Trainer.',
   },
   {

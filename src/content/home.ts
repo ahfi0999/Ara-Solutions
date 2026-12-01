@@ -253,7 +253,7 @@ export const trainingPillars = [
   },
   {
     title: 'Our Own Learning Platform',
-    text: 'Live Zoom Classes, Every Class Recorded, Progress Tracking and an AI Study Helper, in One Place.',
+    text: 'Live Classes, Every Class Recorded, Progress Tracking and an AI Study Helper, in One Place.',
     href: '/training-placement/#learning-platform',
   },
 ] as const;
