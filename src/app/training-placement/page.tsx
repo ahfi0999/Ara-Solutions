@@ -34,34 +34,34 @@ export const metadata: Metadata = {
  */
 const TRACK_COMPARE: Record<string, { bestFor: string; coding: string; ai: string }> = {
   'servicenow-courses': {
-    bestFor: 'IT, HR, customer service and risk platform careers',
-    coding: 'No, except the ITSM Development and FDSE courses',
-    ai: 'ServiceNow Otto and AI agents',
+    bestFor: 'IT, HR, Customer Service and Risk Platform Careers',
+    coding: 'No, Except the ITSM Development and FDSE Courses',
+    ai: 'ServiceNow Otto and AI Agents',
   },
   'salesforce-courses': {
-    bestFor: 'CRM and enterprise application careers',
-    coding: 'No, except the FDE course',
+    bestFor: 'CRM and Enterprise Application Careers',
+    coding: 'No, Except the FDE Course',
     ai: 'Agentforce',
   },
   'workday-courses': {
-    bestFor: 'HR, finance and integration roles on Workday',
-    coding: 'No, except Integration',
-    ai: 'Not a focus',
+    bestFor: 'HR, Finance and Integration Roles on Workday',
+    coding: 'No, Except Integration',
+    ai: 'Not a Focus',
   },
   security: {
-    bestFor: 'Security operations and cloud security careers',
+    bestFor: 'Security Operations and Cloud Security Careers',
     coding: 'No',
-    ai: 'Not a focus',
+    ai: 'Not a Focus',
   },
   'ai-and-data-courses': {
-    bestFor: 'AI, machine learning, data and AI product careers',
-    coding: 'No, Python is taught (Agentic AI needs basic Python)',
-    ai: 'Core of the track',
+    bestFor: 'AI, Machine Learning, Data and AI Product Careers',
+    coding: 'No, Python Is Taught (Agentic AI Needs Basic Python)',
+    ai: 'Core of the Track',
   },
   'full-stack-courses': {
-    bestFor: 'Software development and business analysis careers',
-    coding: 'No, taught from the basics',
-    ai: 'AI features & AI-assisted work',
+    bestFor: 'Software Development and Business Analysis Careers',
+    coding: 'No, Taught from the Basics',
+    ai: 'AI Features & AI-Assisted Work',
   },
 };
 
@@ -110,7 +110,7 @@ function trackCertifications(track: Track) {
 
 /** "Six" for 6: the hero reads better with small counts in words. */
 const inWords = (n: number) =>
-  ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
+  ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] ?? String(n);
 
 export default function TrainingPlacementPage() {
   const page = trainingPage;
@@ -146,8 +146,8 @@ export default function TrainingPlacementPage() {
         }
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <EnquiryButton size="lg" arrow interest="not-sure" title="Which course fits you?">
-            Talk to an advisor
+          <EnquiryButton size="lg" arrow interest="not-sure" title="Which Course Fits You?">
+            Talk to an Advisor
           </EnquiryButton>
           <a
             href={trainingLine.phoneHref}
@@ -165,7 +165,7 @@ export default function TrainingPlacementPage() {
             eyebrow="Training tracks"
             title={
               <>
-                Choose your <em>training track</em>
+                Choose Your <em>Training Track</em>
               </>
             }
             intro={page.tracks.intro}
@@ -183,14 +183,14 @@ export default function TrainingPlacementPage() {
             eyebrow="Compare"
             title={
               <>
-                Compare the <em>courses</em>
+                Compare the <em>Courses</em>
               </>
             }
-            intro="Each track side by side: who it suits, whether you need to code and where AI comes in."
+            intro="Each Track Side by Side: Who It Suits, Whether You Need to Code and Where AI Comes In."
           />
           <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-paper shadow-soft">
             <table className="w-full min-w-[860px] text-left">
-              <caption className="sr-only">Comparison of ARA Solutions training tracks</caption>
+              <caption className="sr-only">Comparison of ARA Solutions Training Tracks</caption>
               <thead>
                 <tr className="border-b border-line text-[13px] text-muted">
                   <th scope="col" className="p-5 font-medium">
@@ -200,16 +200,16 @@ export default function TrainingPlacementPage() {
                     Courses
                   </th>
                   <th scope="col" className="p-5 font-medium">
-                    Best for
+                    Best For
                   </th>
                   <th scope="col" className="p-5 font-medium">
-                    Coding needed to start
+                    Coding Needed to Start
                   </th>
                   <th scope="col" className="p-5 font-medium">
-                    Certification prep
+                    Certification Prep
                   </th>
                   <th scope="col" className="p-5 font-medium">
-                    AI in the curriculum
+                    AI in the Curriculum
                   </th>
                 </tr>
               </thead>
@@ -218,7 +218,7 @@ export default function TrainingPlacementPage() {
                   const courses = trackPrograms(track).map(({ program }) => program);
                   const row = TRACK_COMPARE[track.slug] ?? {
                     bestFor: track.intro,
-                    coding: 'Ask an advisor',
+                    coding: 'Ask an Advisor',
                     ai: '—',
                   };
                   return (
@@ -245,7 +245,7 @@ export default function TrainingPlacementPage() {
             </table>
           </div>
           <p className="mt-4 text-sm text-faint">
-            All courses include hands-on projects, interview preparation and placement support.
+            All Courses Include Hands-on Projects, Interview Preparation and Placement Support.
           </p>
         </Container>
       </section>
@@ -265,7 +265,7 @@ export default function TrainingPlacementPage() {
                 <p className="text-[13px] font-medium text-muted">If</p>
                 <h3 className="mt-1 text-lg font-semibold tracking-tight">{row.background}</h3>
                 <p className="mt-5 text-[13px] font-medium text-muted">
-                  {'note' in row ? row.note : 'Start with'}
+                  {'note' in row ? row.note : 'Start With'}
                 </p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {row.courses.map((slug) => {
@@ -336,7 +336,7 @@ export default function TrainingPlacementPage() {
                       {track.name}
                     </Link>
                     <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-muted">
-                      {certs.length} {certs.length === 1 ? 'certification' : 'certifications'}
+                      {certs.length} {certs.length === 1 ? 'certification' : 'Certifications'}
                     </span>
                   </div>
                   <ul className="grid flex-1 content-start gap-3.5 p-5">
@@ -378,7 +378,7 @@ export default function TrainingPlacementPage() {
         items={page.faqs}
         title={
           <>
-            IT training and placement <em>FAQs</em>
+            IT Training and Placement <em>FAQs</em>
           </>
         }
       />
@@ -393,10 +393,10 @@ export default function TrainingPlacementPage() {
       <section className="border-t border-line py-20 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="All courses"
+            eyebrow="All Courses"
             title={
               <>
-                Explore all our <em>courses</em>
+                Explore All Our <em>Courses</em>
               </>
             }
           />

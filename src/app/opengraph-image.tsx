@@ -30,14 +30,14 @@ export default async function Image() {
       <img src={logoSrc} width={330} height={45} alt="" />
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>
-          Build the tech career companies hire for
+          Build the Tech Career Companies Hire For
         </div>
         <div style={{ marginTop: 24, fontSize: 32, color: 'rgba(255,255,255,0.7)' }}>
           Salesforce · ServiceNow · AI · Cybersecurity · Full Stack
         </div>
       </div>
       <div style={{ display: 'flex', gap: 16 }}>
-        {['2 decades in IT', '1,000+ professionals placed', 'Placement assistance'].map((item) => (
+        {['2 Decades in IT', '1,000+ Professionals Placed', 'Placement Assistance'].map((item) => (
           <div
             key={item}
             style={{

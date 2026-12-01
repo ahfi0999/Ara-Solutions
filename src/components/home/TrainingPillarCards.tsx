@@ -31,7 +31,7 @@ const PILLAR_ICONS: LucideIcon[] = [
 /** 01 Hands-on labs: a command types out in a terminal, the checks run, the lab completes. */
 function LabScene(props: SceneProps) {
   const { from, to } = useScene(props);
-  const command = 'run lab --module 3';
+  const command = 'Run Lab --module 3';
   return (
     <div className="font-mono text-[11.5px] leading-6">
       <p className="flex items-center gap-2">
@@ -51,7 +51,7 @@ function LabScene(props: SceneProps) {
         animate={to({ opacity: 1 })}
         transition={{ delay: 1.3, duration: 0.3 }}
       >
-        Running 12 checks…
+        Running 12 Checks…
       </motion.p>
       <motion.p
         className="flex items-center gap-1.5 text-emerald-300"
@@ -59,7 +59,7 @@ function LabScene(props: SceneProps) {
         animate={to({ opacity: 1, y: 0 })}
         transition={{ delay: 2.1, duration: 0.4 }}
       >
-        <Check aria-hidden className="size-3.5" strokeWidth={3} /> Lab complete
+        <Check aria-hidden className="size-3.5" strokeWidth={3} /> Lab Complete
       </motion.p>
     </div>
   );
@@ -68,7 +68,7 @@ function LabScene(props: SceneProps) {
 /** 02 Real projects: a small task board whose tasks tick off one by one. */
 function ProjectScene(props: SceneProps) {
   const { from, to } = useScene(props);
-  const tasks = ['Design the data model', 'Build the features', 'Demo the capstone'];
+  const tasks = ['Design the Data Model', 'Build the Features', 'Demo the Capstone'];
   return (
     <ul className="space-y-1.5 text-[12px] leading-4">
       {tasks.map((task, index) => (
@@ -127,8 +127,8 @@ function CertificationScene(props: SceneProps) {
         animate={to({ opacity: 1, x: 0 })}
         transition={{ delay: 1.5, duration: 0.4 }}
       >
-        <p className="text-[13px] font-semibold">Exam-ready</p>
-        <p className="text-[11.5px] text-white/50">Mock tests completed</p>
+        <p className="text-[13px] font-semibold">Exam-Ready</p>
+        <p className="text-[11.5px] text-white/50">Mock Tests Completed</p>
       </motion.div>
     </div>
   );
@@ -153,7 +153,7 @@ function InterviewScene(props: SceneProps) {
         animate={to({ opacity: 1, y: 0 })}
         transition={{ delay: 0.2, duration: 0.4 }}
       >
-        Tell me about a project you built.
+        Tell Me About a Project You Built.
       </motion.p>
       <motion.div
         className="ml-auto flex h-8 w-fit max-w-[88%] items-center rounded-2xl rounded-br-md bg-brand px-3 text-white"
@@ -163,7 +163,7 @@ function InterviewScene(props: SceneProps) {
       >
         {answered ? (
           <motion.span initial={from({ opacity: 0 })} animate={{ opacity: 1 }}>
-            I built a working capstone app.
+            I Built a Working Capstone App.
           </motion.span>
         ) : (
           <span className="flex gap-1">
@@ -193,7 +193,7 @@ function PlacementScene(props: SceneProps) {
         animate={to({ opacity: 1, y: 0 })}
         transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Offer letter</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Offer Letter</p>
         <span className="mt-2 block h-1.5 w-4/5 rounded-full bg-ink/10" />
         <span className="mt-1.5 block h-1.5 w-3/5 rounded-full bg-ink/10" />
       </motion.div>
@@ -270,7 +270,7 @@ function PillarCard({ index }: { index: number }) {
       <p className="mt-2 text-[15px] leading-relaxed text-white/65">{pillar.text}</p>
       {href && (
         <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-medium text-brand-300 group-hover:text-white">
-          See the platform <ArrowRight aria-hidden className="size-4" />
+          See the Platform <ArrowRight aria-hidden className="size-4" />
         </span>
       )}
     </>

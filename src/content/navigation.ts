@@ -88,7 +88,7 @@ const trainingCategories: NavCategory[] = tracks.map((track) => {
   return {
     label: track.name,
     href: track.page || !first ? trackHref(track) : `/training-placement/${first.program.slug}/`,
-    note: `${track.courses.length} ${track.courses.length === 1 ? 'course' : 'courses'}`,
+    note: `${track.courses.length} ${track.courses.length === 1 ? 'Course' : 'Courses'}`,
     icon: TRACK_ICONS[track.slug] ?? 'program',
     items: track.courses.flatMap((course): NavItem[] => {
       if (course.kind === 'course')
@@ -137,21 +137,21 @@ export const navigation: NavEntry[] = [
     href: '/company/about/',
     items: [
       {
-        label: 'About us',
+        label: 'About Us',
         href: '/company/about/',
-        description: 'Who we are: staffing and training',
+        description: 'Who We Are: Staffing and Training',
         icon: 'about',
       },
       {
-        label: 'Our approach',
+        label: 'Our Approach',
         href: '/company/approach/',
-        description: 'How we hire and how we train',
+        description: 'How We Hire and How We Train',
         icon: 'approach',
       },
       {
-        label: 'Case studies',
+        label: 'Case Studies',
         href: '/company/case-studies/',
-        description: 'Hiring results and alumni careers',
+        description: 'Hiring Results and Alumni Careers',
         icon: 'cases',
       },
     ],
@@ -167,7 +167,7 @@ export const navigation: NavEntry[] = [
       description: service.menuText,
       icon: service.slug,
     })),
-    footer: { label: 'All staffing services', href: '/services/' },
+    footer: { label: 'All Staffing Services', href: '/services/' },
   },
   {
     label: 'Training & Placement',
@@ -176,7 +176,7 @@ export const navigation: NavEntry[] = [
     href: '/training-placement/',
     categories: trainingCategories,
     items: trainingCategories.flatMap((category) => category.items),
-    footer: { label: 'View all courses', href: '/training-placement/' },
+    footer: { label: 'View All Courses', href: '/training-placement/' },
   },
   { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },

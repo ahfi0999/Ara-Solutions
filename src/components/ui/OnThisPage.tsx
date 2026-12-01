@@ -87,14 +87,14 @@ export function OnThisPage({ items }: { items: Item[] }) {
         onClick={() => setOpen((value) => !value)}
         className="flex w-full items-center justify-between text-[15px] font-medium lg:hidden"
       >
-        On this page
+        On This Page
         <ChevronDown
           aria-hidden
           className={cn('size-4 text-muted transition-transform', open && 'rotate-180')}
         />
       </button>
       <p aria-hidden className="hidden text-[13px] font-medium text-faint lg:block">
-        On this page
+        On This Page
       </p>
       <div id={listId} className={cn('lg:block', !open && 'hidden')}>
         {list()}

@@ -25,10 +25,10 @@ const SOLVED_BY: Record<Barrier, Pillar['title'][]> = Object.fromEntries(
 
 /** How each pillar is shown next to a barrier it solves. */
 const PILLAR_TAG: Record<Pillar['title'], ReactNode> = {
-  '48-hour turnaround': '48H',
-  '24×7 support': '24×7',
-  'L1 interview + video': <Video aria-hidden className="size-3.5" />,
-  'Background check': <ShieldCheck aria-hidden className="size-3.5" />,
+  '48-Hour Turnaround': '48H',
+  '24×7 Support': '24×7',
+  'L1 Interview + Video': <Video aria-hidden className="size-3.5" />,
+  'Background Check': <ShieldCheck aria-hidden className="size-3.5" />,
 };
 
 const SOLVE_EVERY_MS = 650;
@@ -66,7 +66,7 @@ function TurnaroundScene(props: SceneProps) {
         animate={to({ opacity: 1, y: 0 })}
         transition={{ delay: 2.4, duration: 0.4 }}
       >
-        <Check aria-hidden className="size-4" strokeWidth={3} /> Shortlist ready
+        <Check aria-hidden className="size-4" strokeWidth={3} /> Shortlist Ready
       </motion.p>
     </div>
   );
@@ -132,7 +132,7 @@ function InterviewScene(props: SceneProps) {
           <span className="flex size-6 items-center justify-center rounded-full bg-white/15">
             <UserRound aria-hidden className="size-3.5" />
           </span>
-          L1 interview · recorded
+          L1 Interview · Recorded
         </span>
         <motion.span
           className="absolute right-3 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink"
@@ -157,7 +157,7 @@ function InterviewScene(props: SceneProps) {
         animate={to({ opacity: 1, y: 0 })}
         transition={{ delay: 2.1, duration: 0.4 }}
       >
-        <Check aria-hidden className="size-4" strokeWidth={3} /> Video shared with you
+        <Check aria-hidden className="size-4" strokeWidth={3} /> Video Shared with You
       </motion.p>
     </div>
   );
@@ -386,14 +386,14 @@ function BigFigure({ value, unit }: { value: string; unit: string }) {
 /* ------------------------------------------------------------------ the grid */
 
 const SCENES: Record<Pillar['title'], (props: SceneProps) => ReactNode> = {
-  '48-hour turnaround': TurnaroundScene,
-  '24×7 support': SupportScene,
-  'L1 interview + video': InterviewScene,
-  'Background check': VerificationScene,
+  '48-Hour Turnaround': TurnaroundScene,
+  '24×7 Support': SupportScene,
+  'L1 Interview + Video': InterviewScene,
+  'Background Check': VerificationScene,
 };
 const ICONS: Partial<Record<Pillar['title'], typeof Video>> = {
-  'L1 interview + video': Video,
-  'Background check': ShieldCheck,
+  'L1 Interview + Video': Video,
+  'Background Check': ShieldCheck,
 };
 
 /**
@@ -495,8 +495,8 @@ export function WhyAraBento() {
       <Reveal className="md:col-span-2" delay={0.18}>
         <Card accent>
           <div ref={boardRef}>
-            <h3 className="text-xl font-semibold tracking-tight">One partner for all six hiring barriers</h3>
-            <p className="mt-1 text-[13px] text-white/75">Point at a barrier to see what solves it.</p>
+            <h3 className="text-xl font-semibold tracking-tight">One Partner for All Six Hiring Barriers</h3>
+            <p className="mt-1 text-[13px] text-white/75">Point at a Barrier to See What Solves It.</p>
             <ul className="mt-4 space-y-1" onMouseLeave={() => setFocusBarrier(null)}>
               {BARRIERS.map((barrier, index) => {
                 const done = index < solved;
@@ -579,9 +579,9 @@ export function WhyAraBento() {
           <span className="flex size-11 items-center justify-center rounded-xl bg-white/[0.08] text-brand-300">
             <Globe2 aria-hidden className="size-5" />
           </span>
-          <h3 className="mt-5 text-xl font-semibold tracking-tight">Global hubs: US, EU and Asia</h3>
+          <h3 className="mt-5 text-xl font-semibold tracking-tight">Global Hubs: US, EU and Asia</h3>
           <p className="mt-2 leading-relaxed text-white/65">
-            {`Based in ${site.address.city}, with clients in India, the USA and the UK, and recruitment coverage across European markets.`}
+            {`Based in ${site.address.city}, with Clients in India, the USA and the UK, and Recruitment Coverage Across European Markets.`}
           </p>
           <SceneFrame scene={HubsScene} replayOn={hovers.hubs ?? 0} className="mt-auto pt-4" />
         </Card>
@@ -590,9 +590,9 @@ export function WhyAraBento() {
       {/* After joining. */}
       <Reveal className="md:col-span-3" delay={0.12}>
         <Card state={otherState} onHover={hoverOther('commitment')}>
-          <h3 className="text-xl font-semibold tracking-tight">Our commitment doesn’t end at joining</h3>
+          <h3 className="text-xl font-semibold tracking-tight">Our Commitment Doesn’t End at Joining</h3>
           <p className="mt-2 leading-relaxed text-white/65">
-            Beyond recruitment, beyond placement: a partnership that lasts.
+            Beyond Recruitment, Beyond Placement: A Partnership That Lasts.
           </p>
           <SceneFrame scene={CommitmentScene} replayOn={hovers.commitment ?? 0} className="mt-6" />
         </Card>

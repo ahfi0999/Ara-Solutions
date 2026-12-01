@@ -58,7 +58,7 @@ export function ServiceHero({ service }: { service: Service }) {
                 {`${service.cta[0].toUpperCase()}${service.cta.slice(1)}`}
               </EnquiryButton>
               <ButtonLink href="/contact/" variant="ghost-light" size="lg">
-                Talk to our team
+                Talk to Our Team
               </ButtonLink>
             </div>
           </div>
@@ -190,10 +190,10 @@ export function ServiceProcess({ service }: { service: Service }) {
 /** IT and non-IT roles covered (Fulltime Staffing). */
 export function RoleCoverage() {
   const columns = [
-    { title: 'IT roles', text: 'Powering innovation with technical excellence.', roles: roleCoverage.it },
+    { title: 'IT Roles', text: 'Powering Innovation with Technical Excellence.', roles: roleCoverage.it },
     {
-      title: 'Non-IT roles',
-      text: 'Driving growth through people and operations.',
+      title: 'Non-IT Roles',
+      text: 'Driving Growth Through People and Operations.',
       roles: roleCoverage.nonIt,
     },
   ];
@@ -202,8 +202,8 @@ export function RoleCoverage() {
       <Container>
         <SectionHeading
           eyebrow="Talent coverage"
-          title="Domain coverage across roles"
-          intro="End-to-end hiring support across technical and business functions."
+          title="Domain Coverage Across Roles"
+          intro="End-to-End Hiring Support Across Technical and Business Functions."
         />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {columns.map((column) => (
@@ -236,8 +236,8 @@ export function EngagementComparison({ highlight }: { highlight: string }) {
       <Container>
         <SectionHeading
           eyebrow="Engagement comparison"
-          title="Contract or permanent?"
-          intro="Choose the talent structure that fits your roadmap and budget."
+          title="Contract or Permanent?"
+          intro="Choose the Talent Structure That Fits Your Roadmap and Budget."
         />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {engagementComparison.map((model) => {
@@ -269,14 +269,14 @@ export function EngagementComparison({ highlight }: { highlight: string }) {
                     active ? 'border-white/10 text-white/60' : 'border-line text-muted',
                   )}
                 >
-                  Best for: <span className={active ? 'text-white' : 'text-text'}>{model.bestFor}</span>
+                  Best For: <span className={active ? 'text-white' : 'text-text'}>{model.bestFor}</span>
                 </p>
                 {!active && (
                   <Link
                     href={model.href}
                     className="mt-4 text-sm font-medium text-navy underline-offset-4 hover:underline"
                   >
-                    Learn about {model.name} →
+                    Learn About {model.name} →
                   </Link>
                 )}
               </div>

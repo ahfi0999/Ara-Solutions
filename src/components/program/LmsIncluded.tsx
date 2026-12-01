@@ -11,13 +11,13 @@ export function LmsIncluded() {
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <h2 id="lms-included" className="text-[15px] font-semibold tracking-tight">
-            Included with every program
+            Included with Every Program
           </h2>
           <Link
             href="/training-placement/#learning-platform"
             className="inline-flex items-center gap-1.5 text-[14px] font-medium text-brand hover:text-ink"
           >
-            How the platform works
+            How the Platform Works
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>

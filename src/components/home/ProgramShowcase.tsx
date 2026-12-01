@@ -99,16 +99,16 @@ function Heading() {
         eyebrow="Training & Placement"
         title={
           <>
-            Build your <em>technology career</em>
+            Build Your <em>Technology Career</em>
           </>
         }
-        intro={`${allPrograms.length} career-focused courses with hands-on projects, interview preparation and placement assistance.`}
+        intro={`${allPrograms.length} Career-Focused Courses with Hands-on Projects, Interview Preparation and Placement Assistance.`}
       />
       <Link
         href="/training-placement/"
         className="shrink-0 text-[15px] font-medium text-text underline-offset-4 hover:underline"
       >
-        See all courses →
+        See All Courses →
       </Link>
     </div>
   );

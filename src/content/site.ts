@@ -9,7 +9,7 @@ export const site = {
   tagline: 'IT Always The Right Choice',
   /** The client's own one-line description of ARA: the home hero's line under the headline, and Google's company data. */
   description:
-    'ARA Solutions connects growing businesses with the right talent while helping aspiring professionals build in-demand technology skills through practical training, hands-on learning, and placement assistance.',
+    'ARA Solutions Connects Growing Businesses with the Right Talent While Helping Aspiring Professionals Build in-Demand Technology Skills Through Practical Training, Hands-on Learning, and Placement Assistance.',
   url: 'https://arasolutions.in',
   /** The one phone and WhatsApp number for the whole site (client, 26 Nov 2026: one number site-wide). */
   phone: '+91 90100 09225',
@@ -58,10 +58,10 @@ export type Stat = {
 };
 
 export const stats: readonly Stat[] = [
-  { value: 20, suffix: '+', text: '2 decades', label: "Our founders' IT experience" },
-  { value: 10000, suffix: '+', label: 'Screened talent profiles' },
-  { value: 1000, suffix: '+', label: 'Professionals placed' },
-  { value: 48, suffix: ' hrs', label: 'To a targeted shortlist' },
+  { value: 20, suffix: '+', text: '2 Decades', label: "Our Founders' IT Experience" },
+  { value: 10000, suffix: '+', label: 'Screened Talent Profiles' },
+  { value: 1000, suffix: '+', label: 'Professionals Placed' },
+  { value: 48, suffix: ' Hrs', label: 'To a Targeted Shortlist' },
 ];
 
 /** A phone line: the number as shown, its tel: link and its WhatsApp number. */

@@ -12,132 +12,132 @@ export const trainingPage = {
     accent: 'Courses in Hyderabad',
     /** `{courses}` and `{tracks}` are filled in from the course data. */
     intro:
-      'ARA Solutions offers job-focused IT training and placement support from Hyderabad. Choose from {courses} courses across {tracks} tracks: Salesforce, ServiceNow, Workday, AI and Data, Cybersecurity and Full Stack with AI.',
+      'ARA Solutions Offers Job-Focused IT Training and Placement Support from Hyderabad. Choose from {courses} Courses Across {tracks} Tracks: Salesforce, ServiceNow, Workday, AI and Data, Cybersecurity and Full Stack with AI.',
   },
   tracks: {
-    title: 'Choose your training track',
+    title: 'Choose Your Training Track',
     intro:
-      'Every course is taught live by working professionals, recorded for revision and built around hands-on labs, real projects and official certifications. Because ARA Solutions also runs an IT staffing business, our courses follow the skills client companies are hiring for, and our placement team refers trained learners to those openings.',
+      'Every Course Is Taught Live by Working Professionals, Recorded for Revision and Built Around Hands-on Labs, Real Projects and Official Certifications. Because ARA Solutions Also Runs an IT Staffing Business, Our Courses Follow the Skills Client Companies Are Hiring for, and Our Placement Team Refers Trained Learners to Those Openings.',
   },
   chooser: {
-    title: 'Which course is right for you?',
-    intro: 'Start from your background. An advisor can then match you to a course and batch on a free call.',
+    title: 'Which Course Is Right for You?',
+    intro: 'Start from Your Background. An Advisor Can Then Match You to a Course and Batch on a Free Call.',
     rows: [
       {
-        background: 'You are new to IT and have never coded',
+        background: 'You Are New to IT and Have Never Coded',
         courses: ['salesforce-admin', 'servicenow-admin-platform', 'data-analytics'],
       },
-      { background: 'You want to code', courses: ['full-stack-ai', 'python-full-stack', 'java-full-stack'] },
+      { background: 'You Want to Code', courses: ['full-stack-ai', 'python-full-stack', 'java-full-stack'] },
       {
-        background: 'You have an HR or finance background',
+        background: 'You Have an HR or Finance Background',
         courses: ['workday-hcm', 'workday-finance', 'servicenow-hrsd'],
       },
-      { background: 'You want to work in AI', courses: ['ai-ml', 'agentic-ai'], note: 'AI & ML first, then Agentic AI' },
+      { background: 'You Want to Work in AI', courses: ['ai-ml', 'agentic-ai'], note: 'AI & ML First, Then Agentic AI' },
       {
-        background: 'You are good with business and people',
+        background: 'You Are Good with Business and People',
         courses: ['business-analyst-genai', 'salesforce-ba', 'ai-product-owner'],
       },
-      { background: 'You want security work', courses: ['cybersecurity'] },
+      { background: 'You Want Security Work', courses: ['cybersecurity'] },
     ] satisfies { background: string; courses: PageSlug[]; note?: string }[],
   },
   careers: {
-    title: 'IT careers and salaries in India',
+    title: 'IT Careers and Salaries in India',
     intro:
-      'Each track leads to different roles and salary ranges. These are typical annual ranges for common entry and mid-level roles across our tracks.',
+      'Each Track Leads to Different Roles and Salary Ranges. These Are Typical Annual Ranges for Common Entry and Mid-Level Roles Across Our Tracks.',
     salaries: [
-      { role: 'Salesforce Administrator', experience: '1 to 6 years', pay: '₹2.5 L to ₹12 L' },
-      { role: 'ServiceNow Administrator', experience: '1 to 7 years', pay: '₹2.7 L to ₹10 L' },
-      { role: 'Workday HCM Consultant', experience: '2 to 10 years', pay: '₹4 L to ₹15.6 L' },
-      { role: 'Data Analyst', experience: '0 to 6 years', pay: '₹2 L to ₹13.9 L' },
-      { role: 'Full Stack Developer', experience: '0 to 7 years', pay: '₹1.8 L to ₹15.4 L' },
-      { role: 'SOC Analyst', experience: '1 to 5 years', pay: '₹3 L to ₹8.9 L' },
+      { role: 'Salesforce Administrator', experience: '1 to 6 Years', pay: '₹2.5 L to ₹12 L' },
+      { role: 'ServiceNow Administrator', experience: '1 to 7 Years', pay: '₹2.7 L to ₹10 L' },
+      { role: 'Workday HCM Consultant', experience: '2 to 10 Years', pay: '₹4 L to ₹15.6 L' },
+      { role: 'Data Analyst', experience: '0 to 6 Years', pay: '₹2 L to ₹13.9 L' },
+      { role: 'Full Stack Developer', experience: '0 to 7 Years', pay: '₹1.8 L to ₹15.4 L' },
+      { role: 'SOC Analyst', experience: '1 to 5 Years', pay: '₹3 L to ₹8.9 L' },
     ],
     salaryNote:
-      'Annual salary ranges from AmbitionBox (accessed November 2026). Actual pay depends on the company, city, skills and experience.',
-    pathTitle: 'Your IT career path',
+      'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
+    pathTitle: 'Your IT Career Path',
     path: [
-      { stage: 'Start (0 to 2 years)', roles: 'Administrator, Analyst, Junior Developer or Support roles in your track' },
-      { stage: 'Grow (2 to 5 years)', roles: 'Developer, Consultant, Engineer or Specialist roles' },
-      { stage: 'Lead (5+ years)', roles: 'Senior Consultant, Lead, Architect or Manager roles' },
+      { stage: 'Start (0 to 2 Years)', roles: 'Administrator, Analyst, Junior Developer or Support Roles in Your Track' },
+      { stage: 'Grow (2 to 5 Years)', roles: 'Developer, Consultant, Engineer or Specialist Roles' },
+      { stage: 'Lead (5+ Years)', roles: 'Senior Consultant, Lead, Architect or Manager Roles' },
     ],
   },
   certifications: {
-    title: 'Certifications across our IT courses',
+    title: 'Certifications Across Our IT Courses',
     intro:
-      'Each course prepares you for official certifications from the platform or body that issues them. Open a course for its exams and what you need to do to sit them.',
-    note: 'You book and pay for each exam with its issuer. Some exams have their own eligibility rules, which each course page explains.',
+      'Each Course Prepares You for Official Certifications from the Platform or Body That Issues Them. Open a Course for Its Exams and What You Need to Do to Sit Them.',
+    note: 'You Book and Pay for Each Exam with Its Issuer. Some Exams Have Their Own Eligibility Rules, Which Each Course Page Explains.',
   },
   benefits: {
-    title: 'Why learn with ARA Solutions',
+    title: 'Why Learn with ARA Solutions',
     items: [
       {
-        title: 'Training shaped by real hiring',
-        text: 'ARA also runs an IT staffing business, so our courses follow what client companies hire for.',
+        title: 'Training Shaped by Real Hiring',
+        text: 'ARA Also Runs an IT Staffing Business, so Our Courses Follow What Client Companies Hire For.',
       },
-      { title: 'Live classes, all recorded', text: 'Live, instructor-led classes on Zoom, with every class recorded.' },
+      { title: 'Live Classes, All Recorded', text: 'Live, Instructor-Led Classes on Zoom, with Every Class Recorded.' },
       {
-        title: 'Projects and certification prep',
-        text: 'Hands-on projects you can show employers, plus preparation for official certifications.',
+        title: 'Projects and Certification Prep',
+        text: 'Hands-on Projects You Can Show Employers, Plus Preparation for Official Certifications.',
       },
       {
-        title: 'Placement support',
-        text: 'Resume and LinkedIn help, mock interviews and job referrals. Offers depend on your interview performance.',
+        title: 'Placement Support',
+        text: 'Resume and LinkedIn Help, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
       },
     ],
   },
   faqs: [
     {
-      q: 'Which IT course is right for freshers?',
-      a: 'Salesforce Admin, ServiceNow Admin and Data Analytics are good first courses with clear entry roles. If you enjoy coding, choose a Full Stack course.',
+      q: 'Which IT Course Is Right for Freshers?',
+      a: 'Salesforce Admin, ServiceNow Admin and Data Analytics Are Good First Courses with Clear Entry Roles. If You Enjoy Coding, Choose a Full Stack Course.',
     },
     {
-      q: 'Where is ARA Solutions located?',
-      a: 'Our office is in Hyderabad. Classes run live on Zoom, and every class is recorded.',
+      q: 'Where Is ARA Solutions Located?',
+      a: 'Our Office Is in Hyderabad. Classes Run Live on Zoom, and Every Class Is Recorded.',
     },
     {
-      q: 'Are the IT training classes online or in a classroom?',
-      a: 'Classes are live and instructor-led on Zoom, and every class is recorded so you can revise or catch up. Ask an advisor about classroom options.',
+      q: 'Are the IT Training Classes Online or in a Classroom?',
+      a: 'Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded so You Can Revise or Catch up. Ask an Advisor About Classroom Options.',
     },
     {
-      q: 'Do you provide placement support after the course?',
-      a: 'Yes: resume and LinkedIn help, mock interviews and job referrals through ARA’s IT staffing clients and partner companies. Offers depend on your interview performance.',
+      q: 'Do You Provide Placement Support After the Course?',
+      a: 'Yes: Resume and LinkedIn Help, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'Do the courses include certification preparation?',
-      a: 'Yes. Each course page lists the official certifications it prepares you for and what you need to do to take each exam.',
+      q: 'Do the Courses Include Certification Preparation?',
+      a: 'Yes. Each Course Page Lists the Official Certifications It Prepares You for and What You Need to Do to Take Each Exam.',
     },
     {
-      q: 'How do I choose an IT course?',
-      a: 'Use the guide on this page, or talk to an advisor, who will match a course to your background and goals.',
+      q: 'How Do I Choose an IT Course?',
+      a: 'Use the Guide on This Page, or Talk to an Advisor, Who Will Match a Course to Your Background and Goals.',
     },
     {
-      q: 'Do I need a technical degree to join?',
-      a: 'No. Many of our courses suit graduates from any field.',
+      q: 'Do I Need a Technical Degree to Join?',
+      a: 'No. Many of Our Courses Suit Graduates from Any Field.',
     },
     {
-      q: 'Can working professionals join an IT course?',
-      a: 'Yes. Ask an advisor about batch timings that suit working professionals.',
+      q: 'Can Working Professionals Join an IT Course?',
+      a: 'Yes. Ask an Advisor About Batch Timings That Suit Working Professionals.',
     },
     {
-      q: 'What projects will I build in an IT course?',
-      a: 'Every course includes hands-on projects you can show employers. Each course page lists its projects.',
+      q: 'What Projects Will I Build in an IT Course?',
+      a: 'Every Course Includes Hands-on Projects You Can Show Employers. Each Course Page Lists Its Projects.',
     },
     {
-      q: 'How do I find course fees and batch dates?',
-      a: 'Call or WhatsApp an advisor on +91 90100 09225 for current fees and the next batch dates.',
+      q: 'How Do I Find Course Fees and Batch Dates?',
+      a: 'Call or WhatsApp an Advisor on +91 90100 09225 for Current Fees and the Next Batch Dates.',
     },
     {
-      q: 'Which IT track has the most jobs in Hyderabad?',
-      a: 'Salesforce, ServiceNow and data roles are all widely hired for in Hyderabad. The right choice depends on your background, so talk to an advisor.',
+      q: 'Which IT Track Has the Most Jobs in Hyderabad?',
+      a: 'Salesforce, ServiceNow and Data Roles Are All Widely Hired for in Hyderabad. The Right Choice Depends on Your Background, so Talk to an Advisor.',
     },
     {
-      q: 'Can I switch to IT from a non-IT career?',
-      a: 'Yes. Salesforce Admin, ServiceNow Admin, Data Analytics and Business Analyst courses suit career switchers.',
+      q: 'Can I Switch to IT from a Non-IT Career?',
+      a: 'Yes. Salesforce Admin, ServiceNow Admin, Data Analytics and Business Analyst Courses Suit Career Switchers.',
     },
   ],
   closing: {
-    title: 'Start your IT career with ARA Solutions',
+    title: 'Start Your IT Career with ARA Solutions',
     intro:
-      'Our advisors help you choose the right course, explain fees and batch timings, and answer any question before you join.',
+      'Our Advisors Help You Choose the Right Course, Explain Fees and Batch Timings, and Answer Any Question Before You Join.',
   },
 };

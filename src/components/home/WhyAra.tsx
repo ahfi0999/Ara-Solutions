@@ -20,16 +20,16 @@ export function WhyAra() {
           eyebrow="Why ARA Solutions"
           title={
             <>
-              Our pillars. <em>Your hiring advantage.</em>
+              Our Pillars. <em>Your Hiring Advantage.</em>
             </>
           }
-          intro="Founded in 2022 by industry veterans, we connect elite talent and technology to accelerate enterprise growth. Four pillars tackle the barriers that slow hiring down."
+          intro="Founded in 2022 by Industry Veterans, We Connect Elite Talent and Technology to Accelerate Enterprise Growth. Four Pillars Tackle the Barriers That Slow Hiring Down."
         />
 
         <WhyAraBento />
 
         <p className="mt-12 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">
-          Qualified talent · Faster hiring · Stronger teams
+          Qualified Talent · Faster Hiring · Stronger Teams
         </p>
       </Container>
     </section>

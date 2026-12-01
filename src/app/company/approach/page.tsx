@@ -21,20 +21,20 @@ export default function ApproachPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our approach"
+        eyebrow="Our Approach"
         title={
           <>
-            One standard for every hire <em>and every learner.</em>
+            One Standard for Every Hire <em>and Every Learner.</em>
           </>
         }
-        intro="A disciplined, transparent process for companies hiring with us, and a hands-on path from first class to placement for individuals training with us."
+        intro="A Disciplined, Transparent Process for Companies Hiring with Us, and a Hands-on Path from First Class to Placement for Individuals Training with Us."
       >
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="#how-we-hire" size="lg" arrow>
-            How we hire
+            How We Hire
           </ButtonLink>
           <ButtonLink href="#how-we-train" variant="ghost-light" size="lg">
-            How we train
+            How We Train
           </ButtonLink>
         </div>
       </PageHero>
@@ -48,10 +48,10 @@ export default function ApproachPage() {
             eyebrow="Beyond placement"
             title={
               <>
-                Our commitment doesn’t end <em>at joining</em>
+                Our Commitment Doesn’t End <em>at Joining</em>
               </>
             }
-            intro="Beyond recruitment, beyond placement: building partnerships that last."
+            intro="Beyond Recruitment, Beyond Placement: Building Partnerships That Last."
           />
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {afterJoining.map((step, index) => (
@@ -85,7 +85,7 @@ export default function ApproachPage() {
           <SectionHeading
             tone="dark"
             eyebrow="Delivery structures"
-            title="Built around how your team works"
+            title="Built Around How Your Team Works"
           />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {deliveryStructures.map((item, index) => (
@@ -105,7 +105,7 @@ export default function ApproachPage() {
             eyebrow="Why it matters"
             title={
               <>
-                A bad process costs more <em>than you think</em>
+                A Bad Process Costs More <em>Than You Think</em>
               </>
             }
             intro={processBenefits.intro}
@@ -139,14 +139,14 @@ export default function ApproachPage() {
             href="/training-placement/"
             className="mt-6 inline-block text-[15px] font-medium text-brand underline-offset-4 hover:underline"
           >
-            Explore all training programs →
+            Explore All Training Programs →
           </Link>
         </Journey>
       </div>
 
       <ClosingCta
-        title="Hiring, or building your career?"
-        intro="Tell us what you need. Our team will call you back with the right next step."
+        title="Hiring, or Building Your Career?"
+        intro="Tell Us What You Need. Our Team Will Call You Back with the Right Next Step."
       />
     </>
   );

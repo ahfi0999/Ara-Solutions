@@ -232,7 +232,7 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-semibold leading-tight">{group.footer.label}</span>
                   <span className="mt-0.5 block truncate text-[12px] text-muted group-hover/all:text-white/70">
-                    {group.categories.length} tracks
+                    {group.categories.length} Tracks
                   </span>
                 </span>
                 <ArrowRight aria-hidden className="size-4 shrink-0 text-brand group-hover/all:text-white" />
@@ -254,13 +254,13 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
           ))}
         </ul>
         {/* At the bottom: the track's own page ("See all 8 ServiceNow courses"); a single-course track has none
-            ("View all courses" is on the left). */}
+            ("View All Courses" is on the left). */}
         {current.items.length > 1 && (
           <Link
             href={current.href}
             className="mt-2 flex items-center justify-between rounded-xl bg-canvas px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white"
           >
-            See all {current.items.length} {current.label} courses
+            See All {current.items.length} {current.label} Courses
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         )}
@@ -481,7 +481,7 @@ export function Header() {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
       >
-        Skip to content
+        Skip to Content
       </a>
       <nav
         aria-label="Main"
@@ -548,7 +548,7 @@ export function Header() {
             onClick={() => open()}
             className="h-10 rounded-full bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-white/90"
           >
-            Talk to us
+            Talk to Us
           </button>
         </div>
 
@@ -648,7 +648,7 @@ export function Header() {
                                       href={category.href}
                                       className="mx-1 mt-2 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:border-white/40"
                                     >
-                                      See all {category.items.length} {category.label} courses
+                                      See All {category.items.length} {category.label} Courses
                                       <ArrowRight aria-hidden className="size-4" />
                                     </Link>
                                   </li>
@@ -714,7 +714,7 @@ export function Header() {
                   }}
                   className="h-12 rounded-full bg-brand font-medium text-white"
                 >
-                  Talk to us
+                  Talk to Us
                 </button>
                 <a
                   href={line.phoneHref}

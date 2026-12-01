@@ -31,7 +31,7 @@ export const tracks: Track[] = [
     slug: 'servicenow-courses',
     name: 'ServiceNow',
     intro:
-      'ServiceNow courses for administrators, developers, consultants and analysts: from the core platform and ITSM to HR Service Delivery, CRM, GRC and AI.',
+      'ServiceNow Courses for Administrators, Developers, Consultants and Analysts: From the Core Platform and ITSM to HR Service Delivery, CRM, GRC and AI.',
     courses: [
       { kind: 'program', slug: 'servicenow-admin-platform', label: 'ServiceNow Admin' },
       { kind: 'program', slug: 'servicenow-itsm-development', label: 'ServiceNow ITSM Development' },
@@ -48,7 +48,7 @@ export const tracks: Track[] = [
     slug: 'salesforce-courses',
     name: 'Salesforce',
     intro:
-      'Salesforce courses for administrators, developers and business analysts, including Agentforce, the platform’s AI agents.',
+      'Salesforce Courses for Administrators, Developers and Business Analysts, Including Agentforce, the Platform’s AI Agents.',
     courses: [
       { kind: 'program', slug: 'salesforce-admin', label: 'Salesforce Admin' },
       { kind: 'program', slug: 'salesforce', label: 'Salesforce Admin & Developer' },
@@ -60,7 +60,7 @@ export const tracks: Track[] = [
   {
     slug: 'workday-courses',
     name: 'Workday',
-    intro: 'Workday courses for HCM, Finance and Integration roles.',
+    intro: 'Workday Courses for HCM, Finance and Integration Roles.',
     courses: [
       { kind: 'program', slug: 'workday-hcm', label: 'Workday HCM' },
       { kind: 'program', slug: 'workday-finance', label: 'Workday Finance', isNew: true },
@@ -79,7 +79,7 @@ export const tracks: Track[] = [
     slug: 'ai-and-data-courses',
     name: 'AI & Data',
     intro:
-      'Courses for the roles companies are hiring for in AI and data: machine learning, data science, data engineering, data analytics, AI engineering and AI product ownership.',
+      'Courses for the Roles Companies Are Hiring for in AI and Data: Machine Learning, Data Science, Data Engineering, Data Analytics, AI Engineering and AI Product Ownership.',
     courses: [
       { kind: 'program', slug: 'ai-ml', label: 'AI & Machine Learning' },
       { kind: 'program', slug: 'data-science', label: 'Data Science' },
@@ -94,7 +94,7 @@ export const tracks: Track[] = [
     slug: 'full-stack-courses',
     name: 'Full Stack with AI',
     intro:
-      'Full stack development with AI built in, in the stack you want to work in: Python, Java or MERN (React and Node.js), plus business analysis with generative AI.',
+      'Full Stack Development with AI Built in, in the Stack You Want to Work In: Python, Java or MERN (React and Node.js), Plus Business Analysis with Generative AI.',
     courses: [
       { kind: 'program', slug: 'python-full-stack', label: 'Python Full Stack with AI' },
       { kind: 'program', slug: 'java-full-stack', label: 'Java Full Stack with AI' },
@@ -102,7 +102,7 @@ export const tracks: Track[] = [
         kind: 'program',
         slug: 'full-stack-ai',
         label: 'MERN Full Stack with AI',
-        text: 'React + Node.js + databases',
+        text: 'React + Node.js + Databases',
       },
       { kind: 'program', slug: 'business-analyst-genai', label: 'Business Analyst with GenAI' },
     ],

@@ -115,7 +115,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         code: 'RATE_LIMITED',
-        message: 'Too many submissions. Please try again in a few minutes.',
+        message: 'Too Many Submissions. Please Try Again in a Few Minutes.',
       },
       { status: 429 },
     );
@@ -125,7 +125,7 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ ok: false, code: 'BAD_REQUEST', message: 'Invalid request.' }, { status: 400 });
+    return Response.json({ ok: false, code: 'BAD_REQUEST', message: 'Invalid Request.' }, { status: 400 });
   }
 
   const { data, errors } = validateEnquiry(body);
@@ -151,7 +151,7 @@ export async function POST(request: Request) {
 
   if (deliveries.length === 0) {
     return Response.json(
-      { ok: false, code: 'NOT_CONFIGURED', message: 'Online enquiries are not connected yet.' },
+      { ok: false, code: 'NOT_CONFIGURED', message: 'Online Enquiries Are Not Connected Yet.' },
       { status: 503 },
     );
   }
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
 
   if (delivered === 0) {
     return Response.json(
-      { ok: false, code: 'DELIVERY_FAILED', message: 'We could not send your enquiry right now.' },
+      { ok: false, code: 'DELIVERY_FAILED', message: 'We Could Not Send Your Enquiry Right Now.' },
       { status: 502 },
     );
   }

@@ -26,27 +26,27 @@ export const metadata: Metadata = {
 /** Training outcomes: real figures only (from ARA's original website and the program list). */
 const TRAINING_FIGURES: Stat[] = [
   ...stats.filter((stat) => /placed|experience/i.test(stat.label)),
-  { value: allPrograms.length, suffix: '', label: 'Career-focused training courses' },
+  { value: allPrograms.length, suffix: '', label: 'Career-Focused Training Courses' },
 ];
 
 export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Case studies"
+        eyebrow="Case Studies"
         title={
           <>
-            Proven delivery outcomes. <em>Careers launched.</em>
+            Proven Delivery Outcomes. <em>Careers Launched.</em>
           </>
         }
-        intro="How we have staffed engineering teams, run end-to-end recruitment, supported market entry and built leadership pipelines, and where the professionals we train now work."
+        intro="How We Have Staffed Engineering Teams, Run End-to-End Recruitment, Supported Market Entry and Built Leadership Pipelines, and Where the Professionals We Train Now Work."
       >
         <div className="flex flex-wrap gap-3">
           <EnquiryButton size="lg" arrow interest="hiring">
-            Discuss your project
+            Discuss Your Project
           </EnquiryButton>
           <ButtonLink href="#training-outcomes" variant="ghost-light" size="lg">
-            Training outcomes
+            Training Outcomes
           </ButtonLink>
         </div>
       </PageHero>
@@ -57,7 +57,7 @@ export default function CaseStudiesPage() {
             eyebrow="For businesses: hiring case studies"
             title={
               <>
-                Engagements we have <em>delivered</em>
+                Engagements We Have <em>Delivered</em>
               </>
             }
           />
@@ -103,7 +103,7 @@ export default function CaseStudiesPage() {
                   </div>
                 </div>
                 <div className="border-t border-line bg-canvas/60 px-7 py-6 sm:px-10">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">Key outcomes</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">Key Outcomes</p>
                   <ul className="mt-3 grid gap-2.5 md:grid-cols-3">
                     {study.keyOutcomes.map((outcome) => (
                       <li key={outcome} className="flex gap-2.5 text-[15px]">
@@ -130,13 +130,13 @@ export default function CaseStudiesPage() {
               eyebrow="For individuals: training outcomes"
               title={
                 <>
-                  Careers built <em>with ARA</em>
+                  Careers Built <em>with ARA</em>
                 </>
               }
-              intro="Our Training & Placement programs prepare professionals for the roles companies hire for, with real projects, interview preparation and placement assistance."
+              intro="Our Training & Placement Programs Prepare Professionals for the Roles Companies Hire for, with Real Projects, Interview Preparation and Placement Assistance."
             />
             <ButtonLink href="/training-placement/" arrow className="shrink-0 self-start lg:self-auto">
-              Explore training programs
+              Explore Training Programs
             </ButtonLink>
           </div>
           <dl className="mt-12 grid gap-4 sm:grid-cols-3">
@@ -155,12 +155,12 @@ export default function CaseStudiesPage() {
         <Container className="mt-14">
           <p className="flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.2em] text-muted">
             <span aria-hidden className="h-px flex-1 bg-text/15" />
-            Where the professionals we trained now work
+            Where the Professionals We Trained Now Work
             <span aria-hidden className="h-px flex-1 bg-text/15" />
           </p>
           <div className="mt-8">
             <LogoMarquee
-              label="Companies where professionals trained by ARA work"
+              label="Companies Where Professionals Trained by ARA Work"
               duration={60}
               items={alumniCompanies.map((company) => ({
                 id: company.logo,
@@ -174,8 +174,8 @@ export default function CaseStudiesPage() {
       </section>
 
       <ClosingCta
-        title="Hiring, or building your career?"
-        intro="Tell us what you need. We'd be glad to share how we've handled similar requirements, or which program fits your goals."
+        title="Hiring, or Building Your Career?"
+        intro="Tell Us What You Need. We'd Be Glad to Share How We've Handled Similar Requirements, or Which Program Fits Your Goals."
       />
     </>
   );

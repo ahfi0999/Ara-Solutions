@@ -14,17 +14,17 @@ export default function NotFound() {
       <Container className="text-center">
         <p className="font-mono text-sm text-brand-300">404</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
-          This page doesn&apos;t exist.
+          This Page Doesn&apos;t Exist.
         </h1>
         <p className="mx-auto mt-5 max-w-md text-lg text-white/65">
-          It may have moved. Here are some places to start instead.
+          It May Have Moved. Here Are Some Places to Start Instead.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
             className="inline-flex h-11 items-center rounded-full bg-white px-5 font-medium text-ink"
           >
-            Go home
+            Go Home
           </Link>
           {services.map((service) => (
             <Link

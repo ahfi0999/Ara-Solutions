@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
       <ClosingCta defaultInterest={service.slug} title={service.closing.title} intro={service.closing.text} />
       <section className="py-20 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="More services" title="Other ways we can help" />
+          <SectionHeading eyebrow="More services" title="Other Ways We Can Help" />
           <div className="mt-10">
             <ServiceCards exclude={service.slug} />
           </div>

@@ -110,7 +110,7 @@ export function ProgramExplorer({
 }) {
   const tabs = useMemo(
     () => [
-      { key: ALL, name: 'All courses', count: COURSES.length },
+      { key: ALL, name: 'All Courses', count: COURSES.length },
       ...tracks.map((track) => ({
         key: track.slug,
         name: track.name,
@@ -149,10 +149,10 @@ export function ProgramExplorer({
   return (
     <div ref={top}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <p className="text-[13px] font-medium text-muted">Browse by track</p>
+        <p className="text-[13px] font-medium text-muted">Browse by Track</p>
         {search && (
           <label className="relative block w-full sm:w-80">
-            <span className="sr-only">Search courses</span>
+            <span className="sr-only">Search Courses</span>
             <Search
               aria-hidden
               className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-faint"
@@ -161,7 +161,7 @@ export function ProgramExplorer({
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by skill, tool or role"
+              placeholder="Search by Skill, Tool or Role"
               className="h-11 w-full appearance-none rounded-full border border-line bg-paper pl-11 pr-10 text-sm outline-none [&::-webkit-search-cancel-button]:hidden transition-colors placeholder:text-faint focus:border-navy"
             />
             {query && (
@@ -231,8 +231,8 @@ export function ProgramExplorer({
 
       <p aria-live="polite" className="sr-only">
         {showOverview
-          ? `${COURSES.length} courses in ${tracks.length} tracks`
-          : `${filtered.length} courses shown`}
+          ? `${COURSES.length} Courses in ${tracks.length} Tracks`
+          : `${filtered.length} Courses Shown`}
       </p>
 
       {showOverview ? (
@@ -275,8 +275,8 @@ export function ProgramExplorer({
                     <div>
                       <h3 className="text-xl font-semibold tracking-tight">{track.name}</h3>
                       <p className="text-[13px] text-white/65">
-                        {courses.length} {courses.length === 1 ? 'course' : 'courses'}
-                        {fresh > 0 && `, ${fresh} new`}
+                        {courses.length} {courses.length === 1 ? 'Course' : 'Courses'}
+                        {fresh > 0 && `, ${fresh} New`}
                       </p>
                     </div>
                   </div>
@@ -335,8 +335,8 @@ export function ProgramExplorer({
                       className="group/more inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[14px] font-semibold text-text transition-colors hover:border-text/30"
                     >
                       {courses.length === 1
-                        ? `See the ${track.name} course`
-                        : `See all ${courses.length} ${track.name} courses`}
+                        ? `See the ${track.name} Course`
+                        : `See All ${courses.length} ${track.name} Courses`}
                       <ArrowRight
                         aria-hidden
                         className="size-4 transition-transform group-hover/more:translate-x-0.5"
@@ -370,9 +370,9 @@ export function ProgramExplorer({
 
       {filtered.length === 0 && (
         <div className="mt-8 rounded-3xl border border-dashed border-line p-10 text-center">
-          <p className="font-medium">No courses match &ldquo;{query}&rdquo;.</p>
+          <p className="font-medium">No Courses Match &ldquo;{query}&rdquo;.</p>
           <p className="mt-1 text-sm text-muted">
-            Try another skill, or talk to us about what you want to learn.
+            Try Another Skill, or Talk to Us About What You Want to Learn.
           </p>
           <button
             type="button"
@@ -382,7 +382,7 @@ export function ProgramExplorer({
             }}
             className="mt-5 text-sm font-medium text-navy underline underline-offset-4"
           >
-            Show all courses
+            Show All Courses
           </button>
         </div>
       )}
@@ -393,7 +393,7 @@ export function ProgramExplorer({
             href={activeTrack?.page ? trackHref(activeTrack) : '/training-placement/'}
             className="group inline-flex h-12 items-center gap-2 rounded-full border border-line bg-paper px-6 font-medium transition-colors hover:border-text/30"
           >
-            View all {filtered.length} {activeTrack ? `${activeTrack.name} ` : ''}courses
+            View All {filtered.length} {activeTrack ? `${activeTrack.name} ` : ''}Courses
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

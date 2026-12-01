@@ -90,18 +90,18 @@ export default async function ProgramPage({ params }: Props) {
   const shared = [
     {
       covered: /fee/i,
-      q: 'What are the fees, duration and batch timings?',
-      a: 'These depend on the batch. Request a callback or message us on WhatsApp and an advisor will share the current details.',
+      q: 'What Are the Fees, Duration and Batch Timings?',
+      a: 'These Depend on the Batch. Request a Callback or Message Us on WhatsApp and an Advisor Will Share the Current Details.',
     },
     {
       covered: /online|live|recorded/i,
-      q: 'Are classes live or recorded?',
-      a: 'Both. Classes are live on Zoom with your trainer, and every class is recorded and added to your course on our learning platform, so you can watch it again or catch up on one you missed.',
+      q: 'Are Classes Live or Recorded?',
+      a: 'Both. Classes Are Live on Zoom with Your Trainer, and Every Class Is Recorded and Added to Your Course on Our Learning Platform, so You Can Watch It Again or Catch up on One You Missed.',
     },
     {
       covered: /placement/i,
-      q: 'Do you provide placement assistance?',
-      a: 'Yes. The program includes interview preparation and placement assistance, and our alumni work at leading companies including Accenture, Deloitte, TCS and Infosys.',
+      q: 'Do You Provide Placement Assistance?',
+      a: 'Yes. The Program Includes Interview Preparation and Placement Assistance, and Our Alumni Work at Leading Companies Including Accenture, Deloitte, TCS and Infosys.',
     },
   ];
   const faqs = [
@@ -203,11 +203,11 @@ export default async function ProgramPage({ params }: Props) {
         title={
           program.about ? (
             <>
-              {program.shortName} course <em>FAQs</em>
+              {program.shortName} Course <em>FAQs</em>
             </>
           ) : (
             <>
-              About this <em>program</em>
+              About This <em>program</em>
             </>
           )
         }
@@ -215,8 +215,8 @@ export default async function ProgramPage({ params }: Props) {
       <ClosingCta
         line="training"
         defaultInterest={program.slug}
-        title={`Ready to start ${program.shortName}?`}
-        intro="Request a callback and an advisor will share the latest batch dates, fees and a detailed syllabus."
+        title={`Ready to Start ${program.shortName}?`}
+        intro="Request a Callback and an Advisor Will Share the Latest Batch Dates, Fees and a Detailed Syllabus."
       />
       <section className="py-20 sm:py-24">
         <Container>
@@ -225,7 +225,7 @@ export default async function ProgramPage({ params }: Props) {
               eyebrow="Explore more"
               title={
                 <>
-                  You may also <em>like</em>
+                  You May Also <em>Like</em>
                 </>
               }
             />
@@ -233,7 +233,7 @@ export default async function ProgramPage({ params }: Props) {
               href="/training-placement/"
               className="shrink-0 text-[15px] font-medium underline-offset-4 hover:underline"
             >
-              All training programs →
+              All Training Programs →
             </Link>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

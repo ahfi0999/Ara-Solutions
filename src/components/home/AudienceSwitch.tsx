@@ -6,8 +6,8 @@ import { Building2, GraduationCap } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 const PARTS = [
-  { key: 'business', label: 'For businesses', target: 'for-businesses', icon: Building2 },
-  { key: 'training', label: 'For individuals', target: 'for-professionals', icon: GraduationCap },
+  { key: 'business', label: 'For Businesses', target: 'for-businesses', icon: Building2 },
+  { key: 'training', label: 'For Individuals', target: 'for-professionals', icon: GraduationCap },
 ] as const;
 
 /** After this long without scrolling, a tucked-away switch comes back. */

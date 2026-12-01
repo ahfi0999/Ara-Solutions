@@ -11,7 +11,7 @@ const pages: Record<string, PageSeo> = {
     // characters) on purpose: Google shows about the first 160 and cuts the rest.
     title: 'Staffing, Training & Placement in Hyderabad',
     description:
-      'ARA Solutions connects growing businesses with the right talent while helping aspiring professionals build in-demand technology skills through practical training, hands-on learning, and placement assistance.',
+      'ARA Solutions Connects Growing Businesses with the Right Talent While Helping Aspiring Professionals Build in-Demand Technology Skills Through Practical Training, Hands-on Learning, and Placement Assistance.',
   },
   '/services/': {
     title: 'IT & Non-IT Recruitment & Staffing Services',

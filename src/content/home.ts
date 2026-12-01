@@ -52,24 +52,24 @@ export const clientele: { name: string; sector: string; logo?: string; height?: 
 /** How a learner goes from first call to placement support. Based on ARA's existing services. */
 export const journey = [
   {
-    title: 'Talk to an advisor',
-    text: 'Share your background and goals. We recommend the right program and explain schedules and fees.',
+    title: 'Talk to an Advisor',
+    text: 'Share Your Background and Goals. We Recommend the Right Program and Explain Schedules and Fees.',
   },
   {
-    title: 'Learn by doing',
-    text: 'Concepts are taught through hands-on labs, so you practise every skill as you learn it.',
+    title: 'Learn by Doing',
+    text: 'Concepts Are Taught Through Hands-on Labs, so You Practise Every Skill as You Learn It.',
   },
   {
-    title: 'Build real projects',
-    text: 'Work on industry-style projects and a capstone you can show to employers.',
+    title: 'Build Real Projects',
+    text: 'Work on Industry-Style Projects and a Capstone You Can Show to Employers.',
   },
   {
-    title: 'Get interview-ready',
-    text: 'Resume and LinkedIn reviews, mock interviews and guidance on how teams hire.',
+    title: 'Get Interview-Ready',
+    text: 'Resume and LinkedIn Reviews, Mock Interviews and Guidance on How Teams Hire.',
   },
   {
-    title: 'Placement assistance',
-    text: 'Our team helps connect you with hiring opportunities, drawing on 2 decades in the IT industry.',
+    title: 'Placement Assistance',
+    text: 'Our Team Helps Connect You with Hiring Opportunities, Drawing on 2 Decades in the IT Industry.',
   },
 ] as const;
 
@@ -78,20 +78,20 @@ export const journey = [
  * Worded as the goal we work towards, never as a guaranteed job (we offer placement assistance).
  */
 export const journeyFinale = {
-  label: 'Offer letter',
-  stamp: 'Offer accepted',
-  title: 'Offer in hand. Congratulations!',
-  text: 'The moment we work towards with every learner: your first offer in a new tech role.',
+  label: 'Offer Letter',
+  stamp: 'Offer Accepted',
+  title: 'Offer in Hand. Congratulations!',
+  text: 'The Moment We Work Towards with Every Learner: Your First Offer in a New Tech Role.',
 } as const;
 
 /** The six barriers to better hiring, from ARA's pitch deck. */
 export const hiringBarriers = [
-  'Talent shortages',
-  'Unqualified profiles',
-  'Candidate drop-offs',
-  'Long hiring cycles',
-  'Rising hiring costs',
-  'Scalability challenges',
+  'Talent Shortages',
+  'Unqualified Profiles',
+  'Candidate Drop-Offs',
+  'Long Hiring Cycles',
+  'Rising Hiring Costs',
+  'Scalability Challenges',
 ] as const;
 
 /**
@@ -100,26 +100,26 @@ export const hiringBarriers = [
  */
 export const pillars = [
   {
-    title: '48-hour turnaround',
-    text: 'Targeted shortlists delivered fast: profiles from our own database in 2 to 4 hours, open-market candidates fully assessed within 48 hours.',
+    title: '48-Hour Turnaround',
+    text: 'Targeted Shortlists Delivered Fast: Profiles from Our Own Database in 2 to 4 Hours, Open-Market Candidates Fully Assessed Within 48 Hours.',
     big: { value: '48', unit: 'H' },
-    solves: ['Talent shortages', 'Long hiring cycles'],
+    solves: ['Talent Shortages', 'Long Hiring Cycles'],
   },
   {
-    title: '24×7 support',
-    text: 'Coverage across international time zones, so your hiring keeps moving while your team sleeps.',
+    title: '24×7 Support',
+    text: 'Coverage Across International Time Zones, so Your Hiring Keeps Moving While Your Team Sleeps.',
     big: { value: '24×', unit: '7' },
-    solves: ['Candidate drop-offs', 'Scalability challenges'],
+    solves: ['Candidate Drop-Offs', 'Scalability Challenges'],
   },
   {
-    title: 'L1 interview + video',
-    text: 'Every candidate is screened by a recruiter-led L1 interview, and the video is shared with you.',
-    solves: ['Unqualified profiles'],
+    title: 'L1 Interview + Video',
+    text: 'Every Candidate Is Screened by a Recruiter-Led L1 Interview, and the Video Is Shared with You.',
+    solves: ['Unqualified Profiles'],
   },
   {
-    title: 'Background check',
-    text: 'Employment, education and identity verified before a profile reaches you.',
-    solves: ['Unqualified profiles', 'Rising hiring costs'],
+    title: 'Background Check',
+    text: 'Employment, Education and Identity Verified Before a Profile Reaches You.',
+    solves: ['Unqualified Profiles', 'Rising Hiring Costs'],
   },
 ] as const;
 
@@ -128,41 +128,41 @@ export const pillars = [
  * Steps 3 to 5 are the open-market path; profiles from ARA's own database skip them.
  */
 export const hiringProcess = [
-  { title: 'Requirement understanding', short: 'Role, skills & hiring needs' },
-  { title: 'Candidate sourcing', short: 'Two sourcing channels' },
-  { title: 'Profile screening', short: 'Skills, experience & fit' },
-  { title: 'L1 interview + video', short: 'Recruiter-led screening' },
-  { title: 'Background verification', short: 'Employment, education & identity' },
-  { title: 'Profile submission', short: 'Shortlisted profiles to you' },
-  { title: 'Client interview', short: 'Interviews & feedback' },
-  { title: 'Offer & joining', short: 'Offer closure & onboarding' },
+  { title: 'Requirement Understanding', short: 'Role, Skills & Hiring Needs' },
+  { title: 'Candidate Sourcing', short: 'Two Sourcing Channels' },
+  { title: 'Profile Screening', short: 'Skills, Experience & Fit' },
+  { title: 'L1 Interview + Video', short: 'Recruiter-Led Screening' },
+  { title: 'Background Verification', short: 'Employment, Education & Identity' },
+  { title: 'Profile Submission', short: 'Shortlisted Profiles to You' },
+  { title: 'Client Interview', short: 'Interviews & Feedback' },
+  { title: 'Offer & Joining', short: 'Offer Closure & Onboarding' },
 ] as const;
 
 /** The two sourcing channels in ARA's hiring process. */
 export const sourcingChannels = {
-  database: { name: 'Our database', text: 'Direct submission in', time: '2–4 hrs' },
-  openMarket: { name: 'Open market', text: 'Full assessment in', time: '48 hrs' },
-  outcome: 'Successful talent deployment',
+  database: { name: 'Our Database', text: 'Direct Submission in', time: '2–4 Hrs' },
+  openMarket: { name: 'Open Market', text: 'Full Assessment in', time: '48 Hrs' },
+  outcome: 'Successful Talent Deployment',
 } as const;
 
 /** Roles ARA recruits for, from the pitch deck: specialist IT and non-IT hiring. */
 export const roleGroups = [
   {
-    title: 'IT & niche technology',
+    title: 'IT & Niche Technology',
     groups: [
-      { name: 'AI & data', roles: 'AI, ML & GenAI · Data engineering & BI' },
-      { name: 'Cloud & security', roles: 'Cloud, DevOps & SRE · Cybersecurity, GRC & IAM' },
-      { name: 'Enterprise & software', roles: 'ERP, Salesforce & ServiceNow · Full stack & QA' },
+      { name: 'AI & Data', roles: 'AI, ML & GenAI · Data Engineering & BI' },
+      { name: 'Cloud & Security', roles: 'Cloud, DevOps & SRE · Cybersecurity, GRC & IAM' },
+      { name: 'Enterprise & Software', roles: 'ERP, Salesforce & ServiceNow · Full Stack & QA' },
     ],
   },
   {
-    title: 'Non-IT & industry',
+    title: 'Non-IT & Industry',
     groups: [
-      { name: 'Corporate functions', roles: 'Finance & banking · HR & admin · Sales & support' },
-      { name: 'Healthcare & engineering', roles: 'Pharma & life sciences · Healthcare · Manufacturing' },
+      { name: 'Corporate Functions', roles: 'Finance & Banking · HR & Admin · Sales & Support' },
+      { name: 'Healthcare & Engineering', roles: 'Pharma & Life Sciences · Healthcare · Manufacturing' },
       {
-        name: 'Commerce & operations',
-        roles: 'Retail & e-commerce · Logistics & supply chain · Volume hiring',
+        name: 'Commerce & Operations',
+        roles: 'Retail & E-Commerce · Logistics & Supply Chain · Volume Hiring',
       },
     ],
   },
@@ -176,48 +176,48 @@ export const roleGroups = [
 /** For businesses (home Hiring tab, Services page). */
 export const hiringFaqs = [
   {
-    q: 'What recruitment and staffing services does ARA Solutions offer?',
-    a: 'ARA Solutions offers fulltime staffing, contract staffing (Corp-to-Corp / C2C), IT and non-IT recruitment, international recruitment support and background verification services.',
+    q: 'What Recruitment and Staffing Services Does ARA Solutions Offer?',
+    a: 'ARA Solutions Offers Fulltime Staffing, Contract Staffing (Corp-to-Corp / C2C), IT and Non-IT Recruitment, International Recruitment Support and Background Verification Services.',
   },
   {
-    q: 'Does ARA Solutions recruit for both IT and non-IT positions?',
-    a: 'Yes. We support recruitment across technology, software development, enterprise platforms, AI, data, cloud, cybersecurity, finance, HR, sales, healthcare, engineering and other business functions.',
+    q: 'Does ARA Solutions Recruit for Both IT and Non-IT Positions?',
+    a: 'Yes. We Support Recruitment Across Technology, Software Development, Enterprise Platforms, AI, Data, Cloud, Cybersecurity, Finance, HR, Sales, Healthcare, Engineering and Other Business Functions.',
   },
   {
-    q: 'Can ARA Solutions support specialised technical and bulk hiring requirements?',
-    a: 'We support specialised and volume recruitment requirements based on the skills, experience, hiring location, number of positions and agreed timelines.',
+    q: 'Can ARA Solutions Support Specialised Technical and Bulk Hiring Requirements?',
+    a: 'We Support Specialised and Volume Recruitment Requirements Based on the Skills, Experience, Hiring Location, Number of Positions and Agreed Timelines.',
   },
   {
-    q: 'How does the recruitment process work?',
-    a: 'Our process typically includes requirement understanding, talent sourcing, candidate screening, initial evaluation, profile submission, interview coordination, offer support and joining follow-up.',
+    q: 'How Does the Recruitment Process Work?',
+    a: 'Our Process Typically Includes Requirement Understanding, Talent Sourcing, Candidate Screening, Initial Evaluation, Profile Submission, Interview Coordination, Offer Support and Joining Follow-up.',
   },
   {
-    q: 'Does ARA Solutions provide international recruitment services?',
-    a: 'Yes. We support relevant international recruitment and cross-border hiring requirements across selected markets, depending on the role and engagement requirements.',
+    q: 'Does ARA Solutions Provide International Recruitment Services?',
+    a: 'Yes. We Support Relevant International Recruitment and Cross-Border Hiring Requirements Across Selected Markets, Depending on the Role and Engagement Requirements.',
   },
 ] as const;
 
 /** For individuals (home Training tab). */
 export const trainingFaqs = [
   {
-    q: 'What IT training programs are available at ARA Solutions?',
-    a: 'Our current programs include Salesforce, ServiceNow, AI & Machine Learning, Agentic AI, Cybersecurity and Full Stack Development with AI.',
+    q: 'What IT Training Programs Are Available at ARA Solutions?',
+    a: 'Our Current Programs Include Salesforce, ServiceNow, AI & Machine Learning, Agentic AI, Cybersecurity and Full Stack Development with AI.',
   },
   {
-    q: 'Do the training programs include practical projects?',
-    a: 'Yes. Our programs incorporate hands-on learning, practical exercises and industry-oriented projects to help learners apply their technical knowledge.',
+    q: 'Do the Training Programs Include Practical Projects?',
+    a: 'Yes. Our Programs Incorporate Hands-on Learning, Practical Exercises and Industry-Oriented Projects to Help Learners Apply Their Technical Knowledge.',
   },
   {
-    q: 'Does ARA Solutions provide placement assistance after training?',
-    a: 'Yes. We provide placement assistance, interview preparation and career guidance to help eligible learners explore relevant employment opportunities. Placement assistance does not guarantee employment.',
+    q: 'Does ARA Solutions Provide Placement Assistance After Training?',
+    a: 'Yes. We Provide Placement Assistance, Interview Preparation and Career Guidance to Help Eligible Learners Explore Relevant Employment Opportunities. Placement Assistance Does Not Guarantee Employment.',
   },
   {
-    q: 'Are the courses suitable for freshers and working professionals?',
-    a: 'Program suitability depends on the course, your educational background, existing technical knowledge and career objectives. Our advisors can help you identify an appropriate program.',
+    q: 'Are the Courses Suitable for Freshers and Working Professionals?',
+    a: 'Program Suitability Depends on the Course, Your Educational Background, Existing Technical Knowledge and Career Objectives. Our Advisors Can Help You Identify an Appropriate Program.',
   },
   {
-    q: 'Does ARA Solutions provide certification preparation?',
-    a: 'Selected programs include preparation for relevant certification examinations, such as ServiceNow CSA and Salesforce Platform Administrator, depending on the course structure.',
+    q: 'Does ARA Solutions Provide Certification Preparation?',
+    a: 'Selected Programs Include Preparation for Relevant Certification Examinations, Such as ServiceNow CSA and Salesforce Platform Administrator, Depending on the Course Structure.',
   },
 ] as const;
 
@@ -232,28 +232,28 @@ export const generalFaqs = [...hiringFaqs, ...trainingFaqs];
 /** Why learn with ARA: what every program includes. */
 export const trainingPillars = [
   {
-    title: 'Hands-on labs',
-    text: 'Concepts are taught through hands-on labs, so you practise every skill as you learn it.',
+    title: 'Hands-on Labs',
+    text: 'Concepts Are Taught Through Hands-on Labs, so You Practise Every Skill as You Learn It.',
   },
   {
-    title: 'Real projects',
-    text: 'Industry-style projects and a capstone you can show to employers.',
+    title: 'Real Projects',
+    text: 'Industry-Style Projects and a Capstone You Can Show to Employers.',
   },
   {
-    title: 'Certification preparation',
-    text: 'Prepare for official exams such as Salesforce Platform Administrator and ServiceNow CSA, where the program has one.',
+    title: 'Certification Preparation',
+    text: 'Prepare for Official Exams Such as Salesforce Platform Administrator and ServiceNow CSA, Where the Program Has One.',
   },
   {
-    title: 'Interview preparation',
-    text: 'Resume and LinkedIn reviews, mock interviews and guidance on how teams hire.',
+    title: 'Interview Preparation',
+    text: 'Resume and LinkedIn Reviews, Mock Interviews and Guidance on How Teams Hire.',
   },
   {
-    title: 'Placement assistance',
-    text: 'Our team connects you with hiring opportunities, drawing on 2 decades in the IT industry.',
+    title: 'Placement Assistance',
+    text: 'Our Team Connects You with Hiring Opportunities, Drawing on 2 Decades in the IT Industry.',
   },
   {
-    title: 'Our own learning platform',
-    text: 'Live Zoom classes, every class recorded, progress tracking and an AI study helper, in one place.',
+    title: 'Our Own Learning Platform',
+    text: 'Live Zoom Classes, Every Class Recorded, Progress Tracking and an AI Study Helper, in One Place.',
     href: '/training-placement/#learning-platform',
   },
 ] as const;

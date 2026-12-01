@@ -7,8 +7,8 @@ import { MediaBackground } from '@/components/motion/MediaBackground';
 
 /** Final call to action with the full enquiry form and direct contact options. */
 export function ClosingCta({
-  title = "Let's talk about what you need.",
-  intro = 'Hiring for your team or starting your tech career? Share a few details and our team will call you back.',
+  title = "Let's Talk About What You Need.",
+  intro = 'Hiring for Your Team or Starting Your Tech Career? Share a Few Details and Our Team Will Call You Back.',
   defaultInterest,
   line = 'staffing',
   actions,
@@ -19,7 +19,7 @@ export function ClosingCta({
   defaultInterest?: string;
   /** Which phone line to show: the training line on Training & Placement pages, the main line elsewhere. */
   line?: 'staffing' | 'training';
-  /** Buttons under the intro (the About page's "Hire talent" and "Find the right course"). */
+  /** Buttons under the intro (the About page's "Hire Talent" and "Find the Right Course"). */
   actions?: ReactNode;
   /** Also list the email address with the phone and WhatsApp. */
   email?: boolean;
@@ -41,7 +41,7 @@ export function ClosingCta({
       <div aria-hidden className="grid-lines absolute inset-0 -z-10" />
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
         <div>
-          <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-brand-300">Get in touch</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-brand-300">Get in Touch</p>
           <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl">
             {title}
           </h2>
@@ -54,7 +54,7 @@ export function ClosingCta({
                   <Phone aria-hidden className="size-5" />
                 </span>
                 <span>
-                  <span className="block text-sm text-white/50">Call us</span>{' '}
+                  <span className="block text-sm text-white/50">Call Us</span>{' '}
                   <span className="text-lg font-medium">{contact.phone}</span>
                 </span>
               </a>
@@ -71,7 +71,7 @@ export function ClosingCta({
                 </span>
                 <span>
                   <span className="block text-sm text-white/50">WhatsApp</span>{' '}
-                  <span className="text-lg font-medium">Chat with our team</span>
+                  <span className="text-lg font-medium">Chat with Our Team</span>
                 </span>
               </a>
             </li>
@@ -92,14 +92,14 @@ export function ClosingCta({
               <span className="flex size-11 items-center justify-center rounded-full bg-white/[0.07]">
                 <Clock aria-hidden className="size-5" />
               </span>
-              Our team will get back to you on the number you share.
+              Our Team Will Get Back to You on the Number You Share.
             </li>
           </ul>
         </div>
 
         <div className="rounded-3xl bg-paper p-6 text-text shadow-lift sm:p-9">
-          <h3 className="text-xl font-semibold tracking-tight">Request a callback</h3>
-          <p className="mt-1 text-sm text-muted">Takes less than a minute.</p>
+          <h3 className="text-xl font-semibold tracking-tight">Request a Callback</h3>
+          <p className="mt-1 text-sm text-muted">Takes Less Than a Minute.</p>
           <div className="mt-6">
             <EnquiryForm defaultInterest={defaultInterest} />
           </div>

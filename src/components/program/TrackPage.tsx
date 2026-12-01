@@ -47,7 +47,7 @@ export function TrackPage({ track }: { track: Track }) {
       {hub && <HubJsonLd track={track} hub={hub} />}
       <PageHero
         eyebrow="Training track"
-        title={hub ? <AccentTitle text={hub.hero.title} accent={hub.hero.accent} /> : `${track.name} courses`}
+        title={hub ? <AccentTitle text={hub.hero.title} accent={hub.hero.accent} /> : `${track.name} Courses`}
         intro={hub?.hero.intro ?? track.intro}
         aside={
           hub && (
@@ -93,8 +93,8 @@ export function TrackPage({ track }: { track: Track }) {
       >
         {hub ? (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <EnquiryButton size="lg" arrow interest="not-sure" title={`Which ${track.name} course fits you?`}>
-              Talk to an advisor
+            <EnquiryButton size="lg" arrow interest="not-sure" title={`Which ${track.name} Course Fits You?`}>
+              Talk to an Advisor
             </EnquiryButton>
             <a
               href={trainingLine.phoneHref}
@@ -103,14 +103,14 @@ export function TrackPage({ track }: { track: Track }) {
               <Phone aria-hidden className="size-4" /> Call {trainingLine.phone}
             </a>
             <p className="w-full text-[15px] text-white/60">
-              {track.courses.length} courses{fresh > 0 && `, ${fresh} new`}. Not sure which fits you? An
-              advisor will help you choose.
+              {track.courses.length} Courses{fresh > 0 && `, ${fresh} New`}. Not Sure Which Fits You? An
+              Advisor Will Help You Choose.
             </p>
           </div>
         ) : (
           <p className="text-[15px] text-white/60">
-            {track.courses.length} {track.courses.length === 1 ? 'course' : 'courses'}
-            {fresh > 0 && `, ${fresh} new`}
+            {track.courses.length} {track.courses.length === 1 ? 'Course' : 'Courses'}
+            {fresh > 0 && `, ${fresh} New`}
           </p>
         )}
       </PageHero>
@@ -124,18 +124,18 @@ export function TrackPage({ track }: { track: Track }) {
                 title={
                   hub ? (
                     <>
-                      Choose your {track.name} <em>course</em>
+                      Choose Your {track.name} <em>Course</em>
                     </>
                   ) : (
                     <>
-                      Every course, with its full <em>syllabus</em>
+                      Every Course, with Its Full <em>syllabus</em>
                     </>
                   )
                 }
                 intro={
                   hub
-                    ? `${hub.why.text} Open a course for its full syllabus, tools, projects and the roles it prepares you for.`
-                    : 'Open a course for its curriculum, tools, projects, certifications and the roles it prepares you for.'
+                    ? `${hub.why.text} Open a Course for Its Full Syllabus, Tools, Projects and the Roles It Prepares You For.`
+                    : 'Open a Course for Its Curriculum, Tools, Projects, Certifications and the Roles It Prepares You For.'
                 }
               />
               <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -156,10 +156,10 @@ export function TrackPage({ track }: { track: Track }) {
                 eyebrow="More courses"
                 title={
                   <>
-                    More {track.name} <em>courses</em>
+                    More {track.name} <em>Courses</em>
                   </>
                 }
-                intro="Ask an advisor for the syllabus, duration, fees and next batch of any of these courses."
+                intro="Ask an Advisor for the Syllabus, Duration, Fees and Next Batch of Any of These Courses."
               />
               <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {courses.map((course) => (
@@ -177,16 +177,16 @@ export function TrackPage({ track }: { track: Track }) {
                       )}
                     </div>
                     <p className="mt-2 leading-relaxed text-muted">
-                      Part of the {track.name} track at ARA Solutions, Hyderabad, with placement assistance.
+                      Part of the {track.name} Track at ARA Solutions, Hyderabad, with Placement Assistance.
                     </p>
                     <div className="mt-auto pt-6">
                       <EnquiryButton
                         variant="dark"
                         interest="not-sure"
-                        title={`${course.name}: syllabus and batches`}
+                        title={`${course.name}: Syllabus and Batches`}
                         arrow
                       >
-                        Ask about this course
+                        Ask About This Course
                       </EnquiryButton>
                     </div>
                   </li>
@@ -202,10 +202,10 @@ export function TrackPage({ track }: { track: Track }) {
       <ClosingCta
         line="training"
         defaultInterest="not-sure"
-        title={hub?.closing.title ?? `Not sure which ${track.name} course fits you?`}
+        title={hub?.closing.title ?? `Not Sure Which ${track.name} Course Fits You?`}
         intro={
           hub?.closing.intro ??
-          'Share your background and goals, and an advisor will recommend a course and share batch dates and fees.'
+          'Share Your Background and Goals, and an Advisor Will Recommend a Course and Share Batch Dates and Fees.'
         }
       />
 
@@ -312,10 +312,10 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
             eyebrow="Compare"
             title={
               <>
-                Compare the {track.name} <em>courses</em>
+                Compare the {track.name} <em>Courses</em>
               </>
             }
-            intro="Who each course suits, coding, certification paths and the roles it prepares you for."
+            intro="Who Each Course Suits, Coding, Certification Paths and the Roles It Prepares You For."
           />
           <CourseExplorer
             courses={hub.compare.map((row) => {
@@ -366,7 +366,7 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
           <SalaryTable caption={hub.careers.title} salaries={hub.careers.salaries} />
           <p className="mt-4 text-sm text-faint">{hub.careers.salaryNote}</p>
 
-          <h3 className="mt-14 text-xl font-semibold tracking-tight">Your {track.name} career path</h3>
+          <h3 className="mt-14 text-xl font-semibold tracking-tight">Your {track.name} Career Path</h3>
           <PathSteps steps={hub.careers.path} />
         </Container>
       </section>
@@ -435,7 +435,7 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
                         {getProgram(group.slug)?.shortName ?? group.slug}
                       </Link>
                       <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-muted">
-                        {group.certs.length} {group.certs.length === 1 ? 'exam' : 'exams'}
+                        {group.certs.length} {group.certs.length === 1 ? 'Exam' : 'Exams'}
                       </span>
                     </div>
                   </div>
@@ -451,7 +451,7 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
                   {group.next.length > 0 && (
                     <div className="border-t border-line px-5 pb-5 pt-4">
                       <p className="text-[12.5px] font-medium text-faint">
-                        {group.next.length === 1 ? 'Next step' : 'Next steps'} after the course
+                        {group.next.length === 1 ? 'Next Step' : 'Next Steps'} After the Course
                       </p>
                       <ul className="mt-2 grid gap-2">
                         {group.next.map((cert) => (
@@ -484,7 +484,7 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
         items={hub.faqs}
         title={
           <>
-            {track.name} course <em>FAQs</em>
+            {track.name} Course <em>FAQs</em>
           </>
         }
       />
@@ -508,12 +508,12 @@ export function SalaryTable({ caption, salaries }: { caption: string; salaries: 
               Experience
             </th>
             <th scope="col" className={th}>
-              Annual salary in India
+              Annual Salary in India
             </th>
             <th scope="col" className={cn(th, 'hidden w-[34%] md:table-cell')}>
               <span className="flex justify-between gap-4">
                 <span>₹0</span>
-                <span>₹{scale} L a year</span>
+                <span>₹{scale} L a Year</span>
               </span>
             </th>
           </tr>
@@ -594,7 +594,7 @@ function OtherTracks({ current }: { current: Track }) {
       const first = trackPrograms(track)[0];
       if (track.page)
         return {
-          name: `${track.name} courses`,
+          name: `${track.name} Courses`,
           href: trackHref(track),
           count: track.courses.length,
           tone: first?.program.accent ?? 'indigo',
@@ -617,7 +617,7 @@ function OtherTracks({ current }: { current: Track }) {
           eyebrow="Explore more"
           title={
             <>
-              Explore our other <em>courses</em>
+              Explore Our Other <em>Courses</em>
             </>
           }
         />
@@ -654,7 +654,7 @@ function OtherTracks({ current }: { current: Track }) {
                       <span className="block text-[15px] font-semibold tracking-tight">{item.name}</span>
                       {item.count && (
                         <span className="mt-0.5 block text-[13px] text-white/60">
-                          {item.count} {item.count === 1 ? 'course' : 'courses'}
+                          {item.count} {item.count === 1 ? 'Course' : 'Courses'}
                         </span>
                       )}
                     </span>
@@ -673,7 +673,7 @@ function OtherTracks({ current }: { current: Track }) {
             href="/training-placement/"
             className="text-[15px] font-medium underline-offset-4 hover:underline"
           >
-            All training programs →
+            All Training Programs →
           </Link>
         </p>
       </Container>

@@ -71,7 +71,7 @@ const organisationJsonLd = {
   email: site.email,
   telephone: site.phone,
   contactPoint: [
-    { '@type': 'ContactPoint', contactType: 'sales', name: 'Staffing & services', telephone: site.phone },
+    { '@type': 'ContactPoint', contactType: 'sales', name: 'Staffing & Services', telephone: site.phone },
     {
       '@type': 'ContactPoint',
       contactType: 'admissions',

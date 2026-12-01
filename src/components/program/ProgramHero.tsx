@@ -42,7 +42,7 @@ export function ProgramHero({ program, track }: { program: Program; track?: Trac
               <>
                 <li>
                   <Link href={trackHref(track)} className="hover:text-white">
-                    {track.name} courses
+                    {track.name} Courses
                   </Link>
                 </li>
                 <ChevronRight aria-hidden className="size-3.5" />
@@ -86,17 +86,17 @@ export function ProgramHero({ program, track }: { program: Program; track?: Trac
                 size="lg"
                 arrow
                 interest={program.slug}
-                title={`Talk to an advisor about ${program.shortName}`}
+                title={`Talk to an Advisor About ${program.shortName}`}
               >
-                Talk to an advisor
+                Talk to an Advisor
               </EnquiryButton>
               <EnquiryButton
                 size="lg"
                 variant="ghost-light"
                 interest={program.slug}
-                title={`Get the detailed ${program.shortName} syllabus`}
+                title={`Get the Detailed ${program.shortName} Syllabus`}
               >
-                Get the syllabus
+                Get the Syllabus
               </EnquiryButton>
             </div>
             <ul className="fade-up mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-white/70 [animation-delay:300ms]">
@@ -115,7 +115,7 @@ export function ProgramHero({ program, track }: { program: Program; track?: Trac
               </div>
             </Tilt>
             <p className="mt-3 text-center font-mono text-[11px] text-white/35">
-              Illustration of the kind of work you&apos;ll do
+              Illustration of the Kind of Work You&apos;ll Do
             </p>
           </div>
         </div>

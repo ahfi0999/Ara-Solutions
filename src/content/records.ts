@@ -30,9 +30,9 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'it-staffing-saas',
     tag: 'IT STAFFING',
-    title: 'Scaling engineering teams for a global product company',
+    title: 'Scaling Engineering Teams for a Global Product Company',
     description:
-      'Helped a fast-growing SaaS company hire 50+ skilled engineers in 6 months, reducing time-to-hire by 40% while maintaining high quality.',
+      'Helped a Fast-Growing SaaS Company Hire 50+ Skilled Engineers in 6 Months, Reducing Time-to-Hire by 40% While Maintaining High Quality.',
     metrics: [
       {
         value: '50+',
@@ -40,31 +40,31 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         value: '40%',
-        label: 'Faster hiring',
+        label: 'Faster Hiring',
       },
       {
         value: '95%',
-        label: 'Retention rate',
+        label: 'Retention Rate',
       },
     ],
     clientOverview:
-      'High-growth B2B enterprise SaaS provider undergoing Series C expansion across North America and offshore hubs.',
+      'High-Growth B2B Enterprise SaaS Provider Undergoing Series C Expansion Across North America and Offshore Hubs.',
     challenge:
-      'Sudden product roadmap acceleration required onboarding distributed senior full-stack, DevOps, and cloud architects within tight sprint cycles without compromising technical screening thresholds.',
+      'Sudden Product Roadmap Acceleration Required Onboarding Distributed Senior Full-Stack, DevOps, and Cloud Architects Within Tight Sprint Cycles Without Compromising Technical Screening Thresholds.',
     solution:
-      'ARA Solutions deployed a dedicated technical sourcing pod with standardised coding assessments, structured cultural interviews, and pre-calibrated offer negotiation workflows.',
+      'ARA Solutions Deployed a Dedicated Technical Sourcing Pod with Standardised Coding Assessments, Structured Cultural Interviews, and Pre-Calibrated Offer Negotiation Workflows.',
     keyOutcomes: [
-      '52 specialised engineering hires closed in under 6 months',
-      'Average time-to-fill decreased from 58 days to 34 days',
-      '95% 12-month retention rate across all onboarded technical staff',
+      '52 Specialised Engineering Hires Closed in Under 6 Months',
+      'Average Time-to-Fill Decreased from 58 Days to 34 Days',
+      '95% 12-Month Retention Rate Across All Onboarded Technical Staff',
     ],
   },
   {
     id: 'rpo-healthcare',
     tag: 'RPO',
-    title: 'End-to-end recruitment for a healthcare provider',
+    title: 'End-to-End Recruitment for a Healthcare Provider',
     description:
-      'Delivered a complete RPO solution, hiring 200+ clinical and non-clinical staff across multiple locations, improving the offer acceptance rate by 30%.',
+      'Delivered a Complete RPO Solution, Hiring 200+ Clinical and Non-Clinical Staff Across Multiple Locations, Improving the Offer Acceptance Rate by 30%.',
     metrics: [
       {
         value: '200+',
@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         value: '30%',
-        label: 'Higher acceptance',
+        label: 'Higher Acceptance',
       },
       {
         value: '3',
@@ -80,23 +80,23 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     clientOverview:
-      'Regional multi-facility healthcare system experiencing rapid network expansion and acute nurse/administrative staffing shortages.',
+      'Regional Multi-Facility Healthcare System Experiencing Rapid Network Expansion and Acute Nurse/Administrative Staffing Shortages.',
     challenge:
-      'Fragmented, decentralised recruiting caused high candidate drop-off, inconsistent credentialing verification, and costly reliance on emergency locum tenens agencies.',
+      'Fragmented, Decentralised Recruiting Caused High Candidate Drop-off, Inconsistent Credentialing Verification, and Costly Reliance on Emergency Locum Tenens Agencies.',
     solution:
-      'Designed and deployed an integrated RPO engine with centralised requisition management, rigorous licence/credential pre-clearance, and automated interview scheduling.',
+      'Designed and Deployed an Integrated RPO Engine with Centralised Requisition Management, Rigorous Licence/Credential Pre-Clearance, and Automated Interview Scheduling.',
     keyOutcomes: [
-      '215 vetted clinical & operational staff members successfully placed',
-      'Candidate offer acceptance rate surged by 30%',
-      'Substantial reduction in external temp-agency contingency spend',
+      '215 Vetted Clinical & Operational Staff Members Successfully Placed',
+      'Candidate Offer Acceptance Rate Surged by 30%',
+      'Substantial Reduction in External Temp-Agency Contingency Spend',
     ],
   },
   {
     id: 'consulting-apac',
     tag: 'INTERNATIONAL CONSULTING',
-    title: 'Expanding talent operations into new markets',
+    title: 'Expanding Talent Operations into New Markets',
     description:
-      'Supported a mid-sized enterprise in setting up its talent operations in the APAC region, enabling successful market entry and 100+ strategic hires.',
+      'Supported a Mid-Sized Enterprise in Setting up Its Talent Operations in the APAC Region, Enabling Successful Market Entry and 100+ Strategic Hires.',
     metrics: [
       {
         value: '100+',
@@ -104,55 +104,55 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         value: '2',
-        label: 'New markets',
+        label: 'New Markets',
       },
       {
-        value: '6 months',
-        label: 'Go-live',
+        value: '6 Months',
+        label: 'Go-Live',
       },
     ],
     clientOverview:
-      'Mid-sized global technology consulting enterprise establishing regional operations across Singapore and India.',
+      'Mid-Sized Global Technology Consulting Enterprise Establishing Regional Operations Across Singapore and India.',
     challenge:
-      'Navigating unfamiliar regional labour regulations, cross-border tax compliance, local compensation benchmarks, and rapid talent acquisition without a local entity established.',
+      'Navigating Unfamiliar Regional Labour Regulations, Cross-Border Tax Compliance, Local Compensation Benchmarks, and Rapid Talent Acquisition Without a Local Entity Established.',
     solution:
-      'Delivered an Employer of Record (EOR) advisory framework coupled with international sourcing pipelines and localised onboarding compliance packages.',
+      'Delivered an Employer of Record (EOR) Advisory Framework Coupled with International Sourcing Pipelines and Localised Onboarding Compliance Packages.',
     keyOutcomes: [
-      'Established full operational capability in 2 regional hubs in under 6 months',
-      '100+ local hires safely compliant with local employment and benefits statutes',
-      'Single point of operational contact with transparent billing and SLAs',
+      'Established Full Operational Capability in 2 Regional Hubs in Under 6 Months',
+      '100+ Local Hires Safely Compliant with Local Employment and Benefits Statutes',
+      'Single Point of Operational Contact with Transparent Billing and SLAs',
     ],
   },
   {
     id: 'talent-leadership',
     tag: 'TALENT ADVISORY',
-    title: 'Building a future-ready leadership pipeline',
+    title: 'Building a Future-Ready Leadership Pipeline',
     description:
-      'Partnered with a global organisation to design and implement a leadership hiring strategy, resulting in stronger bench strength and 2x internal promotions.',
+      'Partnered with a Global Organisation to Design and Implement a Leadership Hiring Strategy, Resulting in Stronger Bench Strength and 2x Internal Promotions.',
     metrics: [
       {
         value: '2x',
-        label: 'Internal promotions',
+        label: 'Internal Promotions',
       },
       {
         value: '35%',
-        label: 'Leadership pipeline growth',
+        label: 'Leadership Pipeline Growth',
       },
       {
-        value: '12 months',
-        label: 'Program duration',
+        value: '12 Months',
+        label: 'Program Duration',
       },
     ],
     clientOverview:
-      'Multinational financial and logistics enterprise preparing for executive succession and digital transformation initiatives.',
+      'Multinational Financial and Logistics Enterprise Preparing for Executive Succession and Digital Transformation Initiatives.',
     challenge:
-      'High reliance on external executive search for mid-to-senior tiers, causing cultural misalignment, lengthy ramp periods, and attrition among high-potential managers.',
+      'High Reliance on External Executive Search for Mid-to-Senior Tiers, Causing Cultural Misalignment, Lengthy Ramp Periods, and Attrition Among High-Potential Managers.',
     solution:
-      'Built an integrated executive competency map, a leadership assessment rubric and a targeted external succession pipeline for critical department heads.',
+      'Built an Integrated Executive Competency Map, a Leadership Assessment Rubric and a Targeted External Succession Pipeline for Critical Department Heads.',
     keyOutcomes: [
-      'Doubled (2x) the rate of internal senior promotions within 12 months',
-      'Expanded qualified successor pipeline bench strength by 35%',
-      'Reduced average leadership vacancy duration by 45%',
+      'Doubled (2x) the Rate of Internal Senior Promotions Within 12 Months',
+      'Expanded Qualified Successor Pipeline Bench Strength by 35%',
+      'Reduced Average Leadership Vacancy Duration by 45%',
     ],
   },
 ];
@@ -165,16 +165,16 @@ export const jobOpenings: JobOpening[] = [
     location: 'Bangalore, India',
     type: 'Fulltime',
     description:
-      'Build modern, scalable web applications and create exceptional user experiences for global clients.',
+      'Build Modern, Scalable Web Applications and Create Exceptional User Experiences for Global Clients.',
     responsibilities: [
-      'Architect and build resilient, accessible web interfaces using React, TypeScript, and modern CSS.',
-      'Collaborate with design and product leads to craft high-fidelity enterprise UI components.',
-      'Optimise web performance and Core Web Vitals across desktop and mobile viewports.',
+      'Architect and Build Resilient, Accessible Web Interfaces Using React, TypeScript, and Modern CSS.',
+      'Collaborate with Design and Product Leads to Craft High-Fidelity Enterprise UI Components.',
+      'Optimise Web Performance and Core Web Vitals Across Desktop and Mobile Viewports.',
     ],
     requirements: [
-      '5+ years of experience with modern React, TypeScript, and state management.',
-      'Strong eye for UI craft, micro-interactions, and component modularity.',
-      'Experience working with enterprise product teams or high-growth tech firms.',
+      '5+ Years of Experience with Modern React, TypeScript, and State Management.',
+      'Strong Eye for UI Craft, Micro-Interactions, and Component Modularity.',
+      'Experience Working with Enterprise Product Teams or High-Growth Tech Firms.',
     ],
   },
   {
@@ -183,16 +183,16 @@ export const jobOpenings: JobOpening[] = [
     department: 'Human Resources',
     location: 'Hyderabad, India',
     type: 'Fulltime',
-    description: 'Identify, engage, and hire top IT talent across various technologies and domains.',
+    description: 'Identify, Engage, and Hire Top IT Talent Across Various Technologies and Domains.',
     responsibilities: [
-      'Source, screen, and build deep talent networks across cloud, full stack and enterprise platforms.',
-      'Partner closely with client hiring managers and GCC directors to understand technical mandates.',
-      'Deliver white-glove candidate experience throughout the entire hiring journey.',
+      'Source, Screen, and Build Deep Talent Networks Across Cloud, Full Stack and Enterprise Platforms.',
+      'Partner Closely with Client Hiring Managers and GCC Directors to Understand Technical Mandates.',
+      'Deliver White-Glove Candidate Experience Throughout the Entire Hiring Journey.',
     ],
     requirements: [
-      '3+ years in IT recruiting with established candidate networks in India / APAC.',
-      'Strong technical comprehension across modern software stacks and engineering levels.',
-      'Excellent verbal and written communication skills.',
+      '3+ Years in IT Recruiting with Established Candidate Networks in India / APAC.',
+      'Strong Technical Comprehension Across Modern Software Stacks and Engineering Levels.',
+      'Excellent Verbal and Written Communication Skills.',
     ],
   },
   {
@@ -202,16 +202,16 @@ export const jobOpenings: JobOpening[] = [
     location: 'Bangalore, India',
     type: 'Fulltime',
     description:
-      'Manage client relationships, drive business growth, and ensure successful delivery of workforce solutions.',
+      'Manage Client Relationships, Drive Business Growth, and Ensure Successful Delivery of Workforce Solutions.',
     responsibilities: [
-      'Act as the primary strategic liaison for key enterprise client accounts.',
-      'Oversee fulfilment SLAs, contract renewals, and resource scale-up pipelines.',
-      'Conduct regular strategic reviews with enterprise talent leaders.',
+      'Act as the Primary Strategic Liaison for Key Enterprise Client Accounts.',
+      'Oversee Fulfilment SLAs, Contract Renewals, and Resource Scale-up Pipelines.',
+      'Conduct Regular Strategic Reviews with Enterprise Talent Leaders.',
     ],
     requirements: [
-      '4+ years in IT staffing account management or enterprise client relationship management.',
-      'Proven track record managing revenue quotas and delivery governance.',
-      'Strong negotiation and presentation capabilities.',
+      '4+ Years in IT Staffing Account Management or Enterprise Client Relationship Management.',
+      'Proven Track Record Managing Revenue Quotas and Delivery Governance.',
+      'Strong Negotiation and Presentation Capabilities.',
     ],
   },
   {
@@ -221,16 +221,16 @@ export const jobOpenings: JobOpening[] = [
     location: 'Remote / India',
     type: 'Fulltime',
     description:
-      'Deliver engaging technical training sessions and help professionals build future-ready skills.',
+      'Deliver Engaging Technical Training Sessions and Help Professionals Build Future-Ready Skills.',
     responsibilities: [
-      'Design curriculum and lead hands-on bootcamp sessions for corporate cohorts.',
-      'Deliver real-world scenario workshops across cloud, DevOps and full stack tracks.',
-      'Assess cohort progress, deliver code reviews, and provide mentor feedback.',
+      'Design Curriculum and Lead Hands-on Bootcamp Sessions for Corporate Cohorts.',
+      'Deliver Real-World Scenario Workshops Across Cloud, DevOps and Full Stack Tracks.',
+      'Assess Cohort Progress, Deliver Code Reviews, and Provide Mentor Feedback.',
     ],
     requirements: [
-      '3+ years of hands-on development experience plus demonstrable training/mentoring experience.',
-      'Deep expertise in modern JavaScript/TypeScript, cloud basics or Python ecosystems.',
-      'Engaging teaching style with high empathy for learner growth.',
+      '3+ Years of Hands-on Development Experience Plus Demonstrable Training/Mentoring Experience.',
+      'Deep Expertise in Modern JavaScript/TypeScript, Cloud Basics or Python Ecosystems.',
+      'Engaging Teaching Style with High Empathy for Learner Growth.',
     ],
   },
 ];

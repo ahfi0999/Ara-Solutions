@@ -17,178 +17,178 @@ export const about = {
       'ARA Solutions is a Hyderabad company that hires IT and non-IT talent for businesses and trains professionals for jobs, with placement support.',
   },
   h1: 'IT Staffing and Training Company in Hyderabad',
-  tagline: 'Built for ambition. Powered by people.',
-  lead: 'Hiring the right people. Growing the right careers.',
+  tagline: 'Built for Ambition. Powered by People.',
+  lead: 'Hiring the Right People. Growing the Right Careers.',
   intro:
-    'ARA Solutions is a Hyderabad-based staffing, training and placement company. We help businesses hire the right people, and we train people for the roles those businesses hire for.',
+    'ARA Solutions Is a Hyderabad-Based Staffing, Training and Placement Company. We Help Businesses Hire the Right People, and We Train People for the Roles Those Businesses Hire For.',
   story: [
-    'ARA Solutions is a Hyderabad-based staffing, training and placement company, founded in 2022. We help businesses hire the right people, and we train people and help them build careers in IT.',
-    'Our founders bring 30 years of combined experience in the IT industry. They know what employers look for, and that shapes everything we do.',
-    'We believe learning is the surest way to grow as technology keeps changing. We support our clients and learners at every step, from the first conversation to the first day on the job.',
+    'ARA Solutions Is a Hyderabad-Based Staffing, Training and Placement Company, Founded in 2022. We Help Businesses Hire the Right People, and We Train People and Help Them Build Careers in IT.',
+    'Our Founders Bring 30 Years of Combined Experience in the IT Industry. They Know What Employers Look for, and That Shapes Everything We Do.',
+    'We Believe Learning Is the Surest Way to Grow as Technology Keeps Changing. We Support Our Clients and Learners at Every Step, from the First Conversation to the First Day on the Job.',
   ],
   forBusinesses: {
-    title: 'For businesses: staffing and recruitment',
-    intro: 'We provide IT and non-IT talent through the model that suits you.',
+    title: 'For Businesses: Staffing and Recruitment',
+    intro: 'We Provide IT and Non-IT Talent Through the Model That Suits You.',
     services: [
       {
         slug: 'fulltime-staffing',
-        name: 'Fulltime staffing',
-        text: 'Permanent hires across technology, sales, HR, finance and operations.',
+        name: 'Fulltime Staffing',
+        text: 'Permanent Hires Across Technology, Sales, HR, Finance and Operations.',
       },
-      { slug: 'corp-to-corp', name: 'Contract staffing (C2C)', text: 'Skilled consultants for project work.' },
+      { slug: 'corp-to-corp', name: 'Contract Staffing (C2C)', text: 'Skilled Consultants for Project Work.' },
       {
         slug: 'rpo',
-        name: 'Recruitment process outsourcing (RPO)',
-        text: 'A dedicated recruitment team that works as an extension of yours.',
+        name: 'Recruitment Process Outsourcing (RPO)',
+        text: 'A Dedicated Recruitment Team That Works as an Extension of Yours.',
       },
       {
         slug: 'international-consulting',
-        name: 'International consulting',
-        text: 'Cross-border sourcing, screening and verification.',
+        name: 'International Consulting',
+        text: 'Cross-Border Sourcing, Screening and Verification.',
       },
     ],
   },
   forProfessionals: {
-    title: 'For individuals: training and placement',
-    text: 'We prepare people for the roles employers hire for. Individuals learn Salesforce, ServiceNow, Workday, AI and Data, Cybersecurity and Full Stack through live labs and real projects, with resume help, mock interviews and job referrals. Companies can also train their teams with our corporate training.',
+    title: 'For Individuals: Training and Placement',
+    text: 'We Prepare People for the Roles Employers Hire for. Individuals Learn Salesforce, ServiceNow, Workday, AI and Data, Cybersecurity and Full Stack Through Live Labs and Real Projects, with Resume Help, Mock Interviews and Job Referrals. Companies Can Also Train Their Teams with Our Corporate Training.',
   },
   oneRoof: [
     {
-      title: 'We know what employers ask for.',
-      text: 'We recruit every day, so our courses follow real hiring needs.',
+      title: 'We Know What Employers Ask For.',
+      text: 'We Recruit Every Day, so Our Courses Follow Real Hiring Needs.',
     },
     {
-      title: 'We know what candidates can do.',
-      text: 'We train people ourselves, so we know their real skills.',
+      title: 'We Know What Candidates Can Do.',
+      text: 'We Train People Ourselves, so We Know Their Real Skills.',
     },
     {
-      title: 'One team, one standard.',
-      text: 'Employers and learners speak to the same people, before and after the hire.',
+      title: 'One Team, One Standard.',
+      text: 'Employers and Learners Speak to the Same People, Before and After the Hire.',
     },
   ],
   howWeWork: [
     {
-      title: 'Listen first.',
-      text: 'We understand the role, the team and the goal before we suggest anything.',
+      title: 'Listen First.',
+      text: 'We Understand the Role, the Team and the Goal Before We Suggest Anything.',
     },
     {
-      title: 'Screen properly.',
-      text: 'Candidates are checked for skills and communication before we share their profile.',
+      title: 'Screen Properly.',
+      text: 'Candidates Are Checked for Skills and Communication Before We Share Their Profile.',
     },
-    { title: 'Train by doing.', text: 'Learners build real projects and practise interviews.' },
-    { title: 'Stay until it works.', text: 'We follow up through joining and after.' },
+    { title: 'Train by Doing.', text: 'Learners Build Real Projects and Practise Interviews.' },
+    { title: 'Stay Until It Works.', text: 'We Follow up Through Joining and After.' },
   ],
   /** The founders' combined experience, as the document words it (the other figures come from `stats`). */
-  experience: { value: '30 years', label: 'Combined founder experience in the IT industry' },
+  experience: { value: '30 Years', label: 'Combined Founder Experience in the IT Industry' },
   faqs: [
     {
-      q: 'Where is ARA Solutions based?',
-      a: 'We are based in Hyderabad, Telangana. We recruit for companies in India, the USA and the UK, and our training runs live online across India.',
+      q: 'Where Is ARA Solutions Based?',
+      a: 'We Are Based in Hyderabad, Telangana. We Recruit for Companies in India, the USA and the UK, and Our Training Runs Live Online Across India.',
     },
     {
-      q: 'Is ARA Solutions a staffing company or a training institute?',
-      a: 'Both. We recruit talent for businesses, and we train people and help place them in jobs. One team does both.',
+      q: 'Is ARA Solutions a Staffing Company or a Training Institute?',
+      a: 'Both. We Recruit Talent for Businesses, and We Train People and Help Place Them in Jobs. One Team Does Both.',
     },
     {
-      q: 'What kind of companies do you recruit for?',
-      a: 'We recruit for IT and non-IT roles for companies in India, the USA and the UK. See the staffing services page for the options.',
+      q: 'What Kind of Companies Do You Recruit For?',
+      a: 'We Recruit for IT and Non-IT Roles for Companies in India, the USA and the UK. See the Staffing Services Page for the Options.',
     },
     {
-      q: 'Do you offer training for companies?',
-      a: 'Yes. We provide corporate training that upskills your teams on the technologies they work with.',
+      q: 'Do You Offer Training for Companies?',
+      a: 'Yes. We Provide Corporate Training That Upskills Your Teams on the Technologies They Work With.',
     },
     {
-      q: 'Who can join your training programs?',
-      a: 'Freshers, working IT professionals and career changers. Each course page lists its prerequisites, and our advisors can help you choose.',
+      q: 'Who Can Join Your Training Programs?',
+      a: 'Freshers, Working IT Professionals and Career Changers. Each Course Page Lists Its Prerequisites, and Our Advisors Can Help You Choose.',
     },
     {
-      q: 'Do you guarantee a job after training?',
-      a: 'We give placement support: resume building, mock interviews and job referrals. Offers depend on your interview performance.',
+      q: 'Do You Guarantee a Job After Training?',
+      a: 'We Give Placement Support: Resume Building, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'How can I talk to someone at ARA Solutions?',
-      a: `Call or WhatsApp ${site.phone}, email ${site.email}, or request a callback.`,
+      q: 'How Can I Talk to Someone at ARA Solutions?',
+      a: `Call or WhatsApp ${site.phone}, Email ${site.email}, or Request a Callback.`,
     },
   ],
-  closing: 'Hiring, or building your career? Talk to us.',
+  closing: 'Hiring, or Building Your Career? Talk to Us.',
 };
 
 /** ARA's core capabilities, from the pitch deck (slide 2). */
 export const capabilities = [
-  { title: 'Global talent', text: 'Executive search and specialised staffing.' },
-  { title: 'Tech upskilling', text: 'High-impact, industry-ready workforce training.' },
-  { title: 'IT consulting', text: 'Custom enterprise digital solutions.' },
-  { title: 'Academic alliances', text: 'Strategic learning programs and development.' },
+  { title: 'Global Talent', text: 'Executive Search and Specialised Staffing.' },
+  { title: 'Tech Upskilling', text: 'High-Impact, Industry-Ready Workforce Training.' },
+  { title: 'IT Consulting', text: 'Custom Enterprise Digital Solutions.' },
+  { title: 'Academic Alliances', text: 'Strategic Learning Programs and Development.' },
 ] as const;
 
 /** How ARA's training works, and why it is "shaped by hiring". */
 export const trainingApproach = {
-  title: 'Training shaped by real hiring',
+  title: 'Training Shaped by Real Hiring',
   paragraphs: [
-    'Because we recruit for companies every day, we know what employers screen for. Our programs teach exactly that, in the technologies companies are hiring for now.',
-    'Every program is hands-on, built around real projects, and finishes with interview preparation and placement assistance, so learners leave ready for the job, not just the exam.',
+    'Because We Recruit for Companies Every Day, We Know What Employers Screen for. Our Programs Teach Exactly That, in the Technologies Companies Are Hiring for Now.',
+    'Every Program Is Hands-on, Built Around Real Projects, and Finishes with Interview Preparation and Placement Assistance, so Learners Leave Ready for the Job, Not Just the Exam.',
   ],
   points: [
-    'Hands-on labs in every module',
-    'Real projects and a capstone',
-    'Certification preparation where offered',
-    'Interview preparation',
-    'Placement assistance',
+    'Hands-on Labs in Every Module',
+    'Real Projects and a Capstone',
+    'Certification Preparation Where Offered',
+    'Interview Preparation',
+    'Placement Assistance',
   ],
 } as const;
 
 /** After joining: ARA's customer engagement journey, from the pitch deck (slide 9). */
 export const afterJoining = [
-  { title: 'Pre-hiring alignment', text: 'Agree on goals, roles and timelines.' },
-  { title: 'Active collaboration', text: 'Regular progress updates with your hiring team.' },
-  { title: 'Transition support', text: 'Offer, joining and onboarding support.' },
-  { title: 'Proactive engagement', text: 'Feedback after placement and early sight of your next hires.' },
-  { title: 'Continued commitment', text: 'Ongoing support as your workforce needs change.' },
+  { title: 'Pre-Hiring Alignment', text: 'Agree on Goals, Roles and Timelines.' },
+  { title: 'Active Collaboration', text: 'Regular Progress Updates with Your Hiring Team.' },
+  { title: 'Transition Support', text: 'Offer, Joining and Onboarding Support.' },
+  { title: 'Proactive Engagement', text: 'Feedback After Placement and Early Sight of Your Next Hires.' },
+  { title: 'Continued Commitment', text: 'Ongoing Support as Your Workforce Needs Change.' },
 ] as const;
 
 export const deliveryStructures = [
   {
-    title: 'Onsite delivery',
-    text: 'Recruitment and staffing support integrated directly with your team, local facilities and operational location.',
+    title: 'Onsite Delivery',
+    text: 'Recruitment and Staffing Support Integrated Directly with Your Team, Local Facilities and Operational Location.',
   },
   {
-    title: 'Hybrid / nearshore',
-    text: 'A combination of local coordination and remote talent sourcing for cost efficiency and geographic reach.',
+    title: 'Hybrid / Nearshore',
+    text: 'A Combination of Local Coordination and Remote Talent Sourcing for Cost Efficiency and Geographic Reach.',
   },
   {
-    title: 'Dedicated development team',
-    text: 'Curated technical teams assembled for specific project scopes, platforms and technology milestones.',
+    title: 'Dedicated Development Team',
+    text: 'Curated Technical Teams Assembled for Specific Project Scopes, Platforms and Technology Milestones.',
   },
 ];
 
 export const processBenefits = {
   intro:
-    'Every failed hire has a cost that rarely shows up on the recruitment invoice: lost project momentum, team frustration, and the time spent starting the search all over again. A disciplined process prevents that, keeps candidates engaged, and produces outcomes both sides can stand behind.',
+    'Every Failed Hire Has a Cost That Rarely Shows up on the Recruitment Invoice: Lost Project Momentum, Team Frustration, and the Time Spent Starting the Search All Over Again. A Disciplined Process Prevents That, Keeps Candidates Engaged, and Produces Outcomes Both Sides Can Stand Behind.',
   items: [
-    { title: 'Lower hiring costs', text: 'Reduce rework and replacement costs.' },
-    { title: 'Faster productivity', text: 'Get the right people on board sooner.' },
-    { title: 'Stronger teams', text: 'Higher retention and better outcomes.' },
+    { title: 'Lower Hiring Costs', text: 'Reduce Rework and Replacement Costs.' },
+    { title: 'Faster Productivity', text: 'Get the Right People on Board Sooner.' },
+    { title: 'Stronger Teams', text: 'Higher Retention and Better Outcomes.' },
   ],
-  standards: ['Focused search', 'Clear communication', 'Flexible engagement', 'Accountable delivery'],
+  standards: ['Focused Search', 'Clear Communication', 'Flexible Engagement', 'Accountable Delivery'],
 };
 
 export const careersCulture = {
   intro:
-    'We’re a people-first workforce and recruitment partner. The same accountability, transparency and growth we deliver to clients, we invest in our own recruiters, technical advisors, trainers and delivery leaders.',
+    'We’re a People-First Workforce and Recruitment Partner. The Same Accountability, Transparency and Growth We Deliver to Clients, We Invest in Our Own Recruiters, Technical Advisors, Trainers and Delivery Leaders.',
   values: [
     {
-      title: 'Work that matters',
-      text: 'Every placement changes a career trajectory and solves a critical business bottleneck. We take that responsibility seriously.',
+      title: 'Work That Matters',
+      text: 'Every Placement Changes a Career Trajectory and Solves a Critical Business Bottleneck. We Take That Responsibility Seriously.',
     },
     {
-      title: 'Room to grow',
-      text: 'We’re growing across domestic GCC hubs and international markets. Your contribution will be noticed, valued and rewarded.',
+      title: 'Room to Grow',
+      text: 'We’re Growing Across Domestic GCC Hubs and International Markets. Your Contribution Will Be Noticed, Valued and Rewarded.',
     },
     {
-      title: 'Real accountability',
-      text: 'We operate with genuine transparency, clear expectations and an open, collaborative team culture.',
+      title: 'Real Accountability',
+      text: 'We Operate with Genuine Transparency, Clear Expectations and an Open, Collaborative Team Culture.',
     },
   ],
   closing:
-    'Whether you’re an experienced recruiter, an account manager, a technology trainer, or someone looking to break into the workforce solutions industry: if you hold yourself to high standards, we want to talk to you.',
+    'Whether You’re an Experienced Recruiter, an Account Manager, a Technology Trainer, or Someone Looking to Break into the Workforce Solutions Industry: If You Hold Yourself to High Standards, We Want to Talk to You.',
 };

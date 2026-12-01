@@ -52,7 +52,7 @@ function ContactCard() {
     {
       icon: Mail,
       label: 'Email',
-      value: `${site.email} (subject line: “Privacy request”)`,
+      value: `${site.email} (Subject Line: “Privacy Request”)`,
       href: privacyRequestHref,
     },
     { icon: Phone, label: 'Phone', value: site.phone, href: site.phoneHref },
@@ -87,7 +87,7 @@ function ContactCard() {
         className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-white transition-colors hover:bg-brand-600"
       >
         <Mail aria-hidden className="size-4" />
-        Send a privacy request
+        Send a Privacy Request
       </a>
     </div>
   );
@@ -187,7 +187,7 @@ export default function PrivacyPage() {
             </dd>
           </div>
           <div className="flex gap-2">
-            <dt className="text-white/50">Last updated</dt>
+            <dt className="text-white/50">Last Updated</dt>
             <dd className="font-medium text-white">{privacy.updated}</dd>
           </div>
         </dl>
@@ -202,7 +202,7 @@ export default function PrivacyPage() {
 
             <div className="min-w-0 max-w-3xl">
               <div className="rounded-3xl border border-line bg-canvas p-6 sm:p-8">
-                <h2 className="text-lg font-semibold tracking-tight">Privacy at a glance</h2>
+                <h2 className="text-lg font-semibold tracking-tight">Privacy at a Glance</h2>
                 <ul className="mt-5 space-y-3 text-[16px] leading-relaxed text-muted">
                   {privacy.glance.map((item) => (
                     <li key={item} className="relative pl-6">

@@ -65,26 +65,26 @@ const workday: TrackHub = {
   },
   hero: {
     title: 'Workday Courses in Hyderabad with Placement Support',
-    accent: 'placement support',
+    accent: 'Placement Support',
     intro:
-      'Learn Workday HCM, Financials or Integrations with ARA Solutions in Hyderabad. Every Workday course includes live instructor-led classes, hands-on projects, certification guidance and placement support.',
+      'Learn Workday HCM, Financials or Integrations with ARA Solutions in Hyderabad. Every Workday Course Includes Live Instructor-Led Classes, Hands-on Projects, Certification Guidance and Placement Support.',
   },
   why: {
-    title: 'Why learn Workday?',
-    text: 'Workday runs HR and finance for many large global companies. IT services firms and capability centres in Hyderabad hire Workday consultants to configure how those companies hire, pay and manage people, keep their books and connect Workday to other systems.',
+    title: 'Why Learn Workday?',
+    text: 'Workday Runs HR and Finance for Many Large Global Companies. IT Services Firms and Capability Centres in Hyderabad Hire Workday Consultants to Configure How Those Companies Hire, Pay and Manage People, Keep Their Books and Connect Workday to Other Systems.',
   },
   compare: [
     {
       slug: 'workday-hcm',
-      bestFor: 'HR, payroll and HRIS professionals',
-      coding: 'No coding needed',
+      bestFor: 'HR, Payroll and HRIS Professionals',
+      coding: 'No Coding Needed',
       certifications: ['Workday Pro HCM Core', 'Workday Pro Security', 'Workday Pro HCM Reporting'],
       roles: ['Workday HCM Consultant', 'Workday HRIS Analyst', 'Workday Reporting Analyst'],
     },
     {
       slug: 'workday-finance',
-      bestFor: 'Finance and accounting professionals; CA, CMA and commerce graduates',
-      coding: 'No coding needed',
+      bestFor: 'Finance and Accounting Professionals; CA, CMA and Commerce Graduates',
+      coding: 'No Coding Needed',
       certifications: [
         'Workday Pro Record to Report',
         'Workday Pro Procure to Pay',
@@ -94,55 +94,55 @@ const workday: TrackHub = {
     },
     {
       slug: 'workday-integration',
-      bestFor: 'Developers, integration engineers and Workday functional consultants',
-      coding: 'Taught in the course (XML, XSLT, APIs)',
+      bestFor: 'Developers, Integration Engineers and Workday Functional Consultants',
+      coding: 'Taught in the Course (XML, XSLT, APIs)',
       certifications: ['Workday Pro Workday Orchestrate Developer'],
       roles: ['Workday Integration Consultant', 'Workday Technical Consultant', 'Workday Studio Developer'],
     },
   ],
   chooser: {
-    title: 'How to learn Workday: start from your background',
+    title: 'How to Learn Workday: Start from Your Background',
     intro:
-      'Every ARA Workday course starts from the Workday foundations, so you do not need Workday experience. Pick the course that builds on what you already know.',
+      'Every ARA Workday Course Starts from the Workday Foundations, so You Do Not Need Workday Experience. Pick the Course That Builds on What You Already Know.',
     rows: [
       {
-        label: 'HR, payroll or HRIS',
-        background: 'You have an HR, payroll or HRIS background',
+        label: 'HR, Payroll or HRIS',
+        background: 'You Have an HR, Payroll or HRIS Background',
         slug: 'workday-hcm',
       },
       {
-        label: 'Accounting or finance',
-        background: 'You have an accounting or finance background',
+        label: 'Accounting or Finance',
+        background: 'You Have an Accounting or Finance Background',
         slug: 'workday-finance',
       },
       {
-        label: 'Development or integration',
-        background: 'You have a development or integration background',
+        label: 'Development or Integration',
+        background: 'You Have a Development or Integration Background',
         slug: 'workday-integration',
       },
     ],
-    note: 'Freshers with an HR, commerce or technical degree can join the matching course too.',
+    note: 'Freshers with an HR, Commerce or Technical Degree Can Join the Matching Course Too.',
   },
   careers: {
-    title: 'Workday careers and salaries in India',
+    title: 'Workday Careers and Salaries in India',
     intro:
-      'Is Workday a good career? Workday consultants are hired by IT services firms and capability centres in Hyderabad, and integration skills are especially scarce. Typical annual salaries in India:',
+      'Is Workday a Good Career? Workday Consultants Are Hired by IT Services Firms and Capability Centres in Hyderabad, and Integration Skills Are Especially Scarce. Typical Annual Salaries in India:',
     salaries: [
-      { role: 'Workday HCM Consultant', experience: '2 to 10 years', pay: '₹4 L to ₹15.6 L' },
-      { role: 'Workday Integration Consultant (IT services)', experience: 'Varies', pay: '₹4.5 L to ₹20 L' },
+      { role: 'Workday HCM Consultant', experience: '2 to 10 Years', pay: '₹4 L to ₹15.6 L' },
+      { role: 'Workday Integration Consultant (IT Services)', experience: 'Varies', pay: '₹4.5 L to ₹20 L' },
     ],
     salaryNote:
-      'Annual salary ranges from AmbitionBox (accessed November 2026). Actual pay depends on the company, city, skills and experience.',
+      'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
     path: [
-      { stage: 'Start (0 to 2 years)', roles: 'Workday HRIS Analyst, Reporting Analyst, Finance Analyst' },
-      { stage: 'Grow (2 to 5 years)', roles: 'Workday HCM, Financials or Integration Consultant' },
-      { stage: 'Lead (5+ years)', roles: 'Senior Workday Consultant, Workday Architect' },
+      { stage: 'Start (0 to 2 Years)', roles: 'Workday HRIS Analyst, Reporting Analyst, Finance Analyst' },
+      { stage: 'Grow (2 to 5 Years)', roles: 'Workday HCM, Financials or Integration Consultant' },
+      { stage: 'Lead (5+ Years)', roles: 'Senior Workday Consultant, Workday Architect' },
     ],
   },
   certifications: {
-    title: 'Workday certification: what each course prepares you for',
+    title: 'Workday Certification: What Each Course Prepares You For',
     intro:
-      'Workday Pro certifications are open only to people working at Workday customers and partners, so no training institute can certify you directly. Our courses build the hands-on skills those employers test before hiring, and the certification paths listed here are the ones you can take once you join one.',
+      'Workday Pro Certifications Are Open Only to People Working at Workday Customers and Partners, so No Training Institute Can Certify You Directly. Our Courses Build the Hands-on Skills Those Employers Test Before Hiring, and the Certification Paths Listed Here Are the Ones You Can Take Once You Join One.',
     rows: [
       { name: 'Workday Pro HCM Core Certification', slug: 'workday-hcm' },
       { name: 'Workday Pro Security Certification', slug: 'workday-hcm' },
@@ -154,75 +154,75 @@ const workday: TrackHub = {
       // (enrolment from 3 Apr 2026); partners take the "Services" version of the same exam.
       { name: 'Workday Pro Workday Orchestrate Developer Certification', slug: 'workday-integration' },
     ],
-    note: 'Certification names from Workday’s Workday Pro programme (November 2026). Workday sets the eligibility and exam rules.',
+    note: 'Certification Names from Workday’s Workday Pro Programme (November 2026). Workday Sets the Eligibility and Exam Rules.',
   },
   benefits: {
-    title: 'Why learn Workday online with ARA Solutions',
+    title: 'Why Learn Workday Online with ARA Solutions',
     items: [
       {
-        title: 'Training shaped by real hiring',
-        text: 'ARA also runs an IT staffing business, so our Workday courses follow what client companies hire for.',
+        title: 'Training Shaped by Real Hiring',
+        text: 'ARA Also Runs an IT Staffing Business, so Our Workday Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live classes, every class recorded',
-        text: 'Instructor-led classes on Zoom, with every class recorded so you can revise or catch up.',
+        title: 'Live Classes, Every Class Recorded',
+        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
-        title: 'Projects and certification guidance',
-        text: 'Hands-on projects you can show employers, plus guidance on the Workday Pro certification paths.',
+        title: 'Projects and Certification Guidance',
+        text: 'Hands-on Projects You Can Show Employers, Plus Guidance on the Workday Pro Certification Paths.',
       },
       {
-        title: 'Placement support',
-        text: 'Resume and LinkedIn help, mock interviews and job referrals. Offers depend on your interview performance.',
+        title: 'Placement Support',
+        text: 'Resume and LinkedIn Help, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
       },
     ],
   },
   faqs: [
     {
-      q: 'Which Workday course should I choose?',
-      a: 'Choose by background: Workday HCM if you come from HR, payroll or HRIS; Workday Finance if you come from accounting or finance; Workday Integration if you come from development or other technical work. An advisor can help if you are unsure.',
+      q: 'Which Workday Course Should I Choose?',
+      a: 'Choose by Background: Workday HCM If You Come from HR, Payroll or HRIS; Workday Finance If You Come from Accounting or Finance; Workday Integration If You Come from Development or Other Technical Work. An Advisor Can Help If You Are Unsure.',
     },
     {
-      q: 'How do I learn Workday from scratch?',
-      a: 'Start with the course that matches your background, learn the Workday foundations, then practise configuration, reports and data loads through hands-on projects. All three ARA Workday courses start from the basics, so no Workday experience is needed.',
+      q: 'How Do I Learn Workday from Scratch?',
+      a: 'Start with the Course That Matches Your Background, Learn the Workday Foundations, Then Practise Configuration, Reports and Data Loads Through Hands-on Projects. All Three ARA Workday Courses Start from the Basics, so No Workday Experience Is Needed.',
     },
     {
-      q: 'Can a Workday certification course get me certified?',
-      a: 'Workday Pro certifications are open only to people working at Workday customers and partners, so no institute can certify you directly. Our courses build the skills those employers test, and you take the official exam once you join one of them.',
+      q: 'Can a Workday Certification Course Get Me Certified?',
+      a: 'Workday Pro Certifications Are Open Only to People Working at Workday Customers and Partners, so No Institute Can Certify You Directly. Our Courses Build the Skills Those Employers Test, and You Take the Official Exam Once You Join One of Them.',
     },
     {
-      q: 'Are the Workday classes live or recorded?',
-      a: 'Both. Classes are live and instructor-led on Zoom, and every class is recorded for revision. Our advisors are based in Hyderabad.',
+      q: 'Are the Workday Classes Live or Recorded?',
+      a: 'Both. Classes Are Live and Instructor-Led on Zoom, and Every Class Is Recorded for Revision. Our Advisors Are Based in Hyderabad.',
     },
     {
-      q: 'What are the Workday course fees?',
-      a: 'Fees depend on the course and the batch. Call or WhatsApp +91 90100 09225 for the current fees, EMI options and the next batch dates.',
+      q: 'What Are the Workday Course Fees?',
+      a: 'Fees Depend on the Course and the Batch. Call or WhatsApp +91 90100 09225 for the Current Fees, EMI Options and the Next Batch Dates.',
     },
     {
-      q: 'Do you offer a Workday course with placement support?',
-      a: 'Yes. Every Workday course includes resume and LinkedIn help, mock interviews and job referrals through ARA’s IT staffing clients and partner companies. Offers depend on your interview performance.',
+      q: 'Do You Offer a Workday Course with Placement Support?',
+      a: 'Yes. Every Workday Course Includes Resume and LinkedIn Help, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'Are there Workday jobs for freshers?',
-      a: 'Yes. Freshers with an HR, commerce or technical degree can join our courses. Entry-level Workday roles include HRIS analyst, reporting analyst and finance analyst, mostly at IT services firms and capability centres.',
+      q: 'Are There Workday Jobs for Freshers?',
+      a: 'Yes. Freshers with an HR, Commerce or Technical Degree Can Join Our Courses. Entry-Level Workday Roles Include HRIS Analyst, Reporting Analyst and Finance Analyst, Mostly at IT Services Firms and Capability Centres.',
     },
     {
-      q: 'Is Workday a good career?',
-      a: 'Workday consultants are hired by IT services firms and capability centres in Hyderabad, and integration skills are especially scarce. A typical path runs from analyst to consultant to senior consultant or architect.',
+      q: 'Is Workday a Good Career?',
+      a: 'Workday Consultants Are Hired by IT Services Firms and Capability Centres in Hyderabad, and Integration Skills Are Especially Scarce. A Typical Path Runs from Analyst to Consultant to Senior Consultant or Architect.',
     },
     {
-      q: 'What is the salary of a Workday consultant in India?',
-      a: 'AmbitionBox lists ₹4 L to ₹15.6 L a year for Workday HCM consultants with 2 to 10 years of experience, and ₹4.5 L to ₹20 L for Workday integration consultants at IT services firms (November 2026). Pay depends on the company, city, skills and experience.',
+      q: 'What Is the Salary of a Workday Consultant in India?',
+      a: 'AmbitionBox Lists ₹4 L to ₹15.6 L a Year for Workday HCM Consultants with 2 to 10 Years of Experience, and ₹4.5 L to ₹20 L for Workday Integration Consultants at IT Services Firms (November 2026). Pay Depends on the Company, City, Skills and Experience.',
     },
     {
-      q: 'Do I need coding for Workday?',
-      a: 'Not for Workday HCM or Workday Finance. Workday Integration uses XML, XSLT and APIs, which are taught in the course.',
+      q: 'Do I Need Coding for Workday?',
+      a: 'Not for Workday HCM or Workday Finance. Workday Integration Uses XML, XSLT and APIs, Which Are Taught in the Course.',
     },
   ],
   closing: {
-    title: 'Talk to a Workday course advisor',
+    title: 'Talk to a Workday Course Advisor',
     intro:
-      'Get a course recommendation for your background, the current fees and the next batch dates. Call, WhatsApp or request a callback.',
+      'Get a Course Recommendation for Your Background, the Current Fees and the Next Batch Dates. Call, WhatsApp or Request a Callback.',
   },
 };
 
@@ -235,19 +235,19 @@ const servicenow: TrackHub = {
   },
   hero: {
     title: 'ServiceNow Courses in Hyderabad, from Admin to AI',
-    accent: 'from admin to AI',
+    accent: 'from Admin to AI',
     intro:
-      'Choose from eight ServiceNow courses in Hyderabad at ARA Solutions: ServiceNow Admin, ITSM Development, Masters, HRSD, CSM, GRC, Forward Deployed Software Engineer (FDSE) and Business Analyst. Every course has live instructor-led classes, hands-on labs, real projects, certification guidance and placement support.',
+      'Choose from Eight ServiceNow Courses in Hyderabad at ARA Solutions: ServiceNow Admin, ITSM Development, Masters, HRSD, CSM, GRC, Forward Deployed Software Engineer (FDSE) and Business Analyst. Every Course Has Live Instructor-Led Classes, Hands-on Labs, Real Projects, Certification Guidance and Placement Support.',
   },
   why: {
-    title: 'Why learn ServiceNow?',
-    text: 'ServiceNow runs IT, HR, customer service and risk workflows for many large companies. IT services firms and capability centres in Hyderabad hire ServiceNow administrators, developers and consultants to set up and run those workflows, and ServiceNow Otto (formerly Now Assist) and AI agents have added new AI work on the platform.',
+    title: 'Why Learn ServiceNow?',
+    text: 'ServiceNow Runs IT, HR, Customer Service and Risk Workflows for Many Large Companies. IT Services Firms and Capability Centres in Hyderabad Hire ServiceNow Administrators, Developers and Consultants to Set up and Run Those Workflows, and ServiceNow Otto (Formerly Now Assist) and AI Agents Have Added New AI Work on the Platform.',
   },
   compare: [
     {
       slug: 'servicenow-admin-platform',
-      bestFor: 'Freshers and graduates; IT support and help desk staff',
-      coding: 'No coding needed',
+      bestFor: 'Freshers and Graduates; IT Support and Help Desk Staff',
+      coding: 'No Coding Needed',
       certifications: ['CSA'],
       roles: [
         'ServiceNow Administrator',
@@ -257,16 +257,16 @@ const servicenow: TrackHub = {
     },
     {
       slug: 'servicenow-itsm-development',
-      bestFor: 'ServiceNow administrators and software developers',
-      coding: 'Taught in the course (JavaScript, Glide APIs)',
+      bestFor: 'ServiceNow Administrators and Software Developers',
+      coding: 'Taught in the Course (JavaScript, Glide APIs)',
       certifications: ['CAD', 'CIS-ITSM'],
       roles: ['ServiceNow Developer', 'ServiceNow ITSM Developer', 'ServiceNow Integration Developer'],
     },
     {
       slug: 'servicenow',
       bestFor:
-        'Freshers, graduates and IT support staff who want admin, development, HRSD and AI in one course',
-      coding: 'Taught from the basics (JavaScript)',
+        'Freshers, Graduates and IT Support Staff Who Want Admin, Development, HRSD and AI in One Course',
+      coding: 'Taught from the Basics (JavaScript)',
       certifications: [
         'CSA',
         'CAD',
@@ -278,8 +278,8 @@ const servicenow: TrackHub = {
     },
     {
       slug: 'servicenow-hrsd',
-      bestFor: 'HR professionals and ServiceNow administrators',
-      coding: 'No coding needed',
+      bestFor: 'HR Professionals and ServiceNow Administrators',
+      coding: 'No Coding Needed',
       certifications: ['CIS-HR'],
       roles: [
         'ServiceNow HRSD Consultant',
@@ -289,104 +289,104 @@ const servicenow: TrackHub = {
     },
     {
       slug: 'servicenow-crm',
-      bestFor: 'Customer service and CRM professionals; ServiceNow administrators',
-      coding: 'No coding needed',
+      bestFor: 'Customer Service and CRM Professionals; ServiceNow Administrators',
+      coding: 'No Coding Needed',
       certifications: ['CIS-CSM'],
       roles: ['ServiceNow CSM Consultant', 'ServiceNow CSM Developer', 'ServiceNow CRM Analyst'],
     },
     {
       slug: 'servicenow-grc',
-      bestFor: 'Audit, risk and compliance professionals; ServiceNow administrators',
-      coding: 'No coding needed',
+      bestFor: 'Audit, Risk and Compliance Professionals; ServiceNow Administrators',
+      coding: 'No Coding Needed',
       certifications: ['CIS-RC'],
       roles: ['ServiceNow GRC Consultant', 'ServiceNow GRC Developer', 'ServiceNow IRM Analyst'],
     },
     {
       slug: 'servicenow-fdse',
-      bestFor: 'ServiceNow developers and software developers',
-      coding: 'Coding required; programming experience recommended',
+      bestFor: 'ServiceNow Developers and Software Developers',
+      coding: 'Coding Required; Programming Experience Recommended',
       certifications: ['CAD'],
       roles: ['Forward Deployed Software Engineer', 'ServiceNow AI Agent Developer', 'ServiceNow Developer'],
     },
     {
       slug: 'servicenow-ba',
-      bestFor: 'Business analysts, business graduates and service desk staff',
-      coding: 'No coding needed',
+      bestFor: 'Business Analysts, Business Graduates and Service Desk Staff',
+      coding: 'No Coding Needed',
       certifications: ['CSA'],
       roles: ['ServiceNow Business Analyst', 'ServiceNow Functional Consultant', 'ITSM Business Analyst'],
     },
   ],
   chooser: {
-    title: 'How to learn ServiceNow: start from your background',
+    title: 'How to Learn ServiceNow: Start from Your Background',
     intro:
-      'Pick the course that builds on what you already know. HRSD, CSM and GRC are easier with ServiceNow admin basics, so an advisor can tell you whether to take ServiceNow Admin first.',
+      'Pick the Course That Builds on What You Already Know. HRSD, CSM and GRC Are Easier with ServiceNow Admin Basics, so an Advisor Can Tell You Whether to Take ServiceNow Admin First.',
     rows: [
       {
         label: 'New to ServiceNow',
-        background: 'You are new to ServiceNow and want one focused course',
+        background: 'You Are New to ServiceNow and Want One Focused Course',
         slug: 'servicenow-admin-platform',
       },
       {
-        label: 'Everything in one course',
-        background: 'You want admin, development, HRSD and AI in one course',
+        label: 'Everything in One Course',
+        background: 'You Want Admin, Development, HRSD and AI in One Course',
         slug: 'servicenow',
       },
       {
-        label: 'Know admin, want to code',
-        background: 'You know ServiceNow admin and want to code',
+        label: 'Know Admin, Want to Code',
+        background: 'You Know ServiceNow Admin and Want to Code',
         slug: 'servicenow-itsm-development',
       },
-      { label: 'HR', background: 'You have an HR background', slug: 'servicenow-hrsd' },
+      { label: 'HR', background: 'You Have an HR Background', slug: 'servicenow-hrsd' },
       {
-        label: 'Customer service or CRM',
-        background: 'You work in customer service or CRM',
+        label: 'Customer Service or CRM',
+        background: 'You Work in Customer Service or CRM',
         slug: 'servicenow-crm',
       },
       {
-        label: 'Audit, risk or compliance',
-        background: 'You work in audit, risk or compliance',
+        label: 'Audit, Risk or Compliance',
+        background: 'You Work in Audit, Risk or Compliance',
         slug: 'servicenow-grc',
       },
       {
-        label: 'Developer, into AI agents',
-        background: 'You are a developer and want to build AI agents',
+        label: 'Developer, into AI Agents',
+        background: 'You Are a Developer and Want to Build AI Agents',
         slug: 'servicenow-fdse',
       },
       {
-        label: 'Analysis and requirements',
-        background: 'You prefer requirements and analysis to configuration',
+        label: 'Analysis and Requirements',
+        background: 'You Prefer Requirements and Analysis to Configuration',
         slug: 'servicenow-ba',
       },
     ],
-    note: 'Freshers and graduates can start with ServiceNow Admin, ServiceNow Masters or ServiceNow Business Analyst. No ServiceNow experience is needed for these three.',
+    note: 'Freshers and Graduates Can Start with ServiceNow Admin, ServiceNow Masters or ServiceNow Business Analyst. No ServiceNow Experience Is Needed for These Three.',
   },
   careers: {
-    title: 'ServiceNow careers and salaries in India',
+    title: 'ServiceNow Careers and Salaries in India',
     intro:
-      'Is ServiceNow a good career? Most ServiceNow careers start in administration or analysis, then grow into development, a module such as HRSD, CSM or GRC, or AI work on the platform. Typical annual salaries in India:',
+      'Is ServiceNow a Good Career? Most ServiceNow Careers Start in Administration or Analysis, Then Grow into Development, a Module Such as HRSD, CSM or GRC, or AI Work on the Platform. Typical Annual Salaries in India:',
     salaries: [
-      { role: 'ServiceNow Administrator', experience: '1 to 7 years', pay: '₹2.7 L to ₹10 L' },
-      { role: 'ServiceNow Developer', experience: '1 to 3 years', pay: '₹5.5 L to ₹13.6 L' },
-      { role: 'ServiceNow Developer (experienced)', experience: '3 to 6 years', pay: '₹7.8 L to ₹21.2 L' },
+      { role: 'ServiceNow Administrator', experience: '1 to 7 Years', pay: '₹2.7 L to ₹10 L' },
+      { role: 'ServiceNow Developer', experience: '1 to 3 Years', pay: '₹5.5 L to ₹13.6 L' },
+      { role: 'ServiceNow Developer (Experienced)', experience: '3 to 6 Years', pay: '₹7.8 L to ₹21.2 L' },
     ],
     salaryNote:
-      'Annual salary ranges from AmbitionBox (accessed November 2026). Actual pay depends on the company, city, skills and experience.',
+      'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
     path: [
       {
-        stage: 'Start (0 to 2 years)',
+        stage: 'Start (0 to 2 Years)',
         roles: 'ServiceNow Administrator, HRSD Administrator, ServiceNow Business Analyst',
       },
-      { stage: 'Grow (2 to 5 years)', roles: 'ServiceNow Developer; HRSD, CSM or GRC Developer' },
+      { stage: 'Grow (2 to 5 Years)', roles: 'ServiceNow Developer; HRSD, CSM or GRC Developer' },
       {
-        stage: 'Lead (5+ years)',
+        stage: 'Lead (5+ Years)',
         roles: 'ServiceNow Technical Consultant, AI Agent Developer, ServiceNow Architect',
       },
     ],
   },
   certifications: {
-    title: 'ServiceNow certification path: what each course prepares you for',
+    title: 'ServiceNow Certification Path: What Each Course Prepares You For',
     intro:
-      'Most people start with the Certified System Administrator (CSA) exam, which ServiceNow suggests before its Certified Implementation Specialist (CIS) exams. They then add the developer exam (CAD) or the CIS exam for their module. Our courses prepare you for these exams, and you book them yourself through ServiceNow University.',
+      'Most People Start with the Certified System Administrator (CSA) Exam, Which ServiceNow Suggests Before Its Certified Implementation Specialist (CIS) Exams. They Then Add the Developer Exam (CAD) or the CIS Exam for Their Module. Our Courses Prepare You for These Exams, and You Book Them Yourself Through ServiceNow University.',
     rows: [
       {
         name: 'ServiceNow Certified System Administrator (CSA)',
@@ -433,75 +433,75 @@ const servicenow: TrackHub = {
         next: true,
       },
     ],
-    note: 'Names from ServiceNow University and IIBA (November 2026). Each row shows the course that prepares you for the exam or leads on to it. ServiceNow sets the eligibility, prerequisites and fees: CIS-ITSM, for example, now also needs the CIS – Data Foundations (CMDB and CSDM) certification. ServiceNow has no full AI certification yet; its AI credentials are short executive micro-certifications.',
+    note: 'Names from ServiceNow University and IIBA (November 2026). Each Row Shows the Course That Prepares You for the Exam or Leads on to It. ServiceNow Sets the Eligibility, Prerequisites and Fees: CIS-ITSM, for Example, Now Also Needs the CIS – Data Foundations (CMDB and CSDM) Certification. ServiceNow Has No Full AI Certification yet; Its AI Credentials Are Short Executive Micro-Certifications.',
   },
   benefits: {
-    title: 'Why choose ARA as your ServiceNow training institute',
+    title: 'Why Choose ARA as Your ServiceNow Training Institute',
     items: [
       {
-        title: 'Training shaped by real hiring',
-        text: 'ARA also runs an IT staffing business, so our ServiceNow courses follow what client companies hire for.',
+        title: 'Training Shaped by Real Hiring',
+        text: 'ARA Also Runs an IT Staffing Business, so Our ServiceNow Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live classes, every class recorded',
-        text: 'Instructor-led classes on Zoom, with every class recorded so you can revise or catch up.',
+        title: 'Live Classes, Every Class Recorded',
+        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
-        title: 'Labs, projects and certification guidance',
-        text: 'Hands-on labs on a ServiceNow instance, projects you can show employers, and practice questions for the CSA, CAD and CIS exams.',
+        title: 'Labs, Projects and Certification Guidance',
+        text: 'Hands-on Labs on a ServiceNow Instance, Projects You Can Show Employers, and Practice Questions for the CSA, CAD and CIS Exams.',
       },
       {
-        title: 'Placement support',
-        text: 'Resume and LinkedIn help, mock interviews and job referrals. Offers depend on your interview performance.',
+        title: 'Placement Support',
+        text: 'Resume and LinkedIn Help, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
       },
     ],
   },
   faqs: [
     {
-      q: 'Which ServiceNow course is best for me?',
-      a: 'It depends on your background. Of our ServiceNow courses in Hyderabad, ServiceNow Admin and ServiceNow Masters suit people new to ServiceNow, and ITSM Development suits admins who want to code. HRSD, CSM and GRC suit HR, customer service and risk professionals, FDSE suits developers, and Business Analyst suits people who prefer requirements to configuration. An advisor can help you choose.',
+      q: 'Which ServiceNow Course Is Best for Me?',
+      a: 'It Depends on Your Background. Of Our ServiceNow Courses in Hyderabad, ServiceNow Admin and ServiceNow Masters Suit People New to ServiceNow, and ITSM Development Suits Admins Who Want to Code. HRSD, CSM and GRC Suit HR, Customer Service and Risk Professionals, FDSE Suits Developers, and Business Analyst Suits People Who Prefer Requirements to Configuration. An Advisor Can Help You Choose.',
     },
     {
-      q: 'How do I learn ServiceNow from scratch?',
-      a: 'Start with the platform basics: users and roles, tables and forms, ITSM processes and the service catalog. Then practise on a free Personal Developer Instance (PDI) from the ServiceNow Developer Program and build projects. ServiceNow Admin and ServiceNow Masters both start from scratch, so no ServiceNow experience is needed.',
+      q: 'How Do I Learn ServiceNow from Scratch?',
+      a: 'Start with the Platform Basics: Users and Roles, Tables and Forms, ITSM Processes and the Service Catalog. Then Practise on a Free Personal Developer Instance (PDI) from the ServiceNow Developer Program and Build Projects. ServiceNow Admin and ServiceNow Masters Both Start from Scratch, so No ServiceNow Experience Is Needed.',
     },
     {
-      q: 'Is there a ServiceNow course in Hyderabad for freshers?',
-      a: 'Yes. ServiceNow Admin, ServiceNow Masters and ServiceNow Business Analyst all suit freshers and graduates. Entry-level roles include ServiceNow administrator, platform support analyst and ServiceNow business analyst.',
+      q: 'Is There a ServiceNow Course in Hyderabad for Freshers?',
+      a: 'Yes. ServiceNow Admin, ServiceNow Masters and ServiceNow Business Analyst All Suit Freshers and Graduates. Entry-Level Roles Include ServiceNow Administrator, Platform Support Analyst and ServiceNow Business Analyst.',
     },
     {
-      q: 'What is the difference between ServiceNow ITSM, HRSD, CSM and GRC?',
-      a: 'They are ServiceNow products for different teams. ITSM handles IT incidents, requests and changes; HRSD handles employees’ HR requests; CSM (Customer Service Management) handles cases from external customers; and GRC (ServiceNow Integrated Risk Management) manages risks, policies, controls and audits. All four run on the same core platform.',
+      q: 'What Is the Difference Between ServiceNow ITSM, HRSD, CSM and GRC?',
+      a: 'They Are ServiceNow Products for Different Teams. ITSM Handles IT Incidents, Requests and Changes; HRSD Handles Employees’ HR Requests; CSM (Customer Service Management) Handles Cases from External Customers; and GRC (ServiceNow Integrated Risk Management) Manages Risks, Policies, Controls and Audits. All Four Run on the Same Core Platform.',
     },
     {
-      q: 'Which ServiceNow module is in demand?',
-      a: 'ITSM is ServiceNow’s core product and the one most companies start with, so most ServiceNow roles involve it. HRSD, CSM and GRC are specialisms for HR, customer service and risk work, and suit people with experience in those areas. Every ARA ServiceNow course builds on the same core platform.',
+      q: 'Which ServiceNow Module Is in Demand?',
+      a: 'ITSM Is ServiceNow’s Core Product and the One Most Companies Start with, so Most ServiceNow Roles Involve It. HRSD, CSM and GRC Are Specialisms for HR, Customer Service and Risk Work, and Suit People with Experience in Those Areas. Every ARA ServiceNow Course Builds on the Same Core Platform.',
     },
     {
-      q: 'Which ServiceNow certification should I take first?',
-      a: 'Usually the Certified System Administrator (CSA), which ServiceNow suggests before its Certified Implementation Specialist (CIS) exams. Developers then add CAD, and module specialists add the CIS exam for their area, such as CIS-HR, CIS-CSM or CIS-RC. CIS-ITSM now also needs the CIS – Data Foundations (CMDB and CSDM) certification.',
+      q: 'Which ServiceNow Certification Should I Take First?',
+      a: 'Usually the Certified System Administrator (CSA), Which ServiceNow Suggests Before Its Certified Implementation Specialist (CIS) Exams. Developers Then Add CAD, and Module Specialists Add the CIS Exam for Their Area, Such as CIS-HR, CIS-CSM or CIS-RC. CIS-ITSM Now Also Needs the CIS – Data Foundations (CMDB and CSDM) Certification.',
     },
     {
-      q: 'Is ServiceNow a good career?',
-      a: 'ServiceNow is used by many large companies, and IT services firms and capability centres in Hyderabad hire administrators, developers and consultants for it. A typical ServiceNow career path runs from administrator or analyst to developer or module specialist, then to technical consultant or architect. AmbitionBox lists ₹2.7 L to ₹10 L a year in India for ServiceNow administrators with 1 to 7 years of experience (November 2026).',
+      q: 'Is ServiceNow a Good Career?',
+      a: 'ServiceNow Is Used by Many Large Companies, and IT Services Firms and Capability Centres in Hyderabad Hire Administrators, Developers and Consultants for It. A Typical ServiceNow Career Path Runs from Administrator or Analyst to Developer or Module Specialist, Then to Technical Consultant or Architect. AmbitionBox Lists ₹2.7 L to ₹10 L a Year in India for ServiceNow Administrators with 1 to 7 Years of Experience (November 2026).',
     },
     {
-      q: 'What are the ServiceNow course fees in Hyderabad?',
-      a: 'Fees depend on the course and the batch. Call or WhatsApp +91 90100 09225 for the current fees, EMI options and the next batch dates.',
+      q: 'What Are the ServiceNow Course Fees in Hyderabad?',
+      a: 'Fees Depend on the Course and the Batch. Call or WhatsApp +91 90100 09225 for the Current Fees, EMI Options and the Next Batch Dates.',
     },
     {
-      q: 'Do the ServiceNow courses include placement support?',
-      a: 'Yes. Every ServiceNow course includes resume and LinkedIn help, mock interviews and job referrals through ARA’s IT staffing clients and partner companies. Offers depend on your interview performance.',
+      q: 'Do the ServiceNow Courses Include Placement Support?',
+      a: 'Yes. Every ServiceNow Course Includes Resume and LinkedIn Help, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'How do I choose a ServiceNow training institute in Hyderabad?',
-      a: 'Check that classes are live and recorded, that you practise on a real ServiceNow instance, that you build projects you can show employers, and exactly what the placement support includes. Ask for the full syllabus before you join: each ARA course page lists its modules, projects, certifications and roles.',
+      q: 'How Do I Choose a ServiceNow Training Institute in Hyderabad?',
+      a: 'Check That Classes Are Live and Recorded, That You Practise on a Real ServiceNow Instance, That You Build Projects You Can Show Employers, and Exactly What the Placement Support Includes. Ask for the Full Syllabus Before You Join: Each ARA Course Page Lists Its Modules, Projects, Certifications and Roles.',
     },
   ],
   closing: {
-    title: 'Talk to a ServiceNow course advisor',
+    title: 'Talk to a ServiceNow Course Advisor',
     intro:
-      'Get a course recommendation for your background, the current fees and the next batch dates. Call, WhatsApp or request a callback.',
+      'Get a Course Recommendation for Your Background, the Current Fees and the Next Batch Dates. Call, WhatsApp or Request a Callback.',
   },
 };
 
@@ -520,101 +520,101 @@ const salesforce: TrackHub = {
   },
   hero: {
     title: 'Salesforce Courses in Hyderabad, from Admin to Agentforce',
-    accent: 'from admin to Agentforce',
+    accent: 'from Admin to Agentforce',
     intro:
-      'Choose from four Salesforce courses in Hyderabad at ARA Solutions: Salesforce Admin, Salesforce Admin & Developer with Agentforce, Salesforce Forward Deployed Engineer (FDE) and Salesforce Business Analyst. Every course has live instructor-led classes, hands-on labs in your own Salesforce org, real projects, certification guidance and placement support.',
+      'Choose from Four Salesforce Courses in Hyderabad at ARA Solutions: Salesforce Admin, Salesforce Admin & Developer with Agentforce, Salesforce Forward Deployed Engineer (FDE) and Salesforce Business Analyst. Every Course Has Live Instructor-Led Classes, Hands-on Labs in Your Own Salesforce Org, Real Projects, Certification Guidance and Placement Support.',
   },
   why: {
-    title: 'Why learn Salesforce?',
-    text: 'Salesforce is one of the most widely used CRM platforms: companies of every size run sales, customer service and marketing on it. With Agentforce, Salesforce has added AI agents to the platform, creating new AI roles alongside administrator, developer and business analyst jobs.',
+    title: 'Why Learn Salesforce?',
+    text: 'Salesforce Is One of the Most Widely Used CRM Platforms: Companies of Every Size Run Sales, Customer Service and Marketing on It. With Agentforce, Salesforce Has Added AI Agents to the Platform, Creating New AI Roles Alongside Administrator, Developer and Business Analyst Jobs.',
   },
   compare: [
     {
       slug: 'salesforce-admin',
-      bestFor: 'Freshers and graduates; sales, support and operations staff',
-      coding: 'No coding needed',
+      bestFor: 'Freshers and Graduates; Sales, Support and Operations Staff',
+      coding: 'No Coding Needed',
       certifications: ['Platform Administrator', 'Platform App Builder'],
       roles: ['Salesforce Administrator', 'Salesforce Support Analyst', 'CRM Analyst'],
     },
     {
       slug: 'salesforce',
       bestFor:
-        'Freshers, graduates and career switchers who want admin, development and Agentforce in one course',
-      coding: 'Taught from the basics (Apex, LWC)',
+        'Freshers, Graduates and Career Switchers Who Want Admin, Development and Agentforce in One Course',
+      coding: 'Taught from the Basics (Apex, LWC)',
       certifications: ['Platform Administrator', 'Platform Developer', 'Agentforce Specialist'],
       roles: ['Salesforce Administrator', 'Salesforce Developer', 'Salesforce Admin/Developer'],
     },
     {
       slug: 'salesforce-fde',
-      bestFor: 'Salesforce developers, experienced admins and consultants, and software developers',
-      coding: 'Coding required; programming experience recommended',
+      bestFor: 'Salesforce Developers, Experienced Admins and Consultants, and Software Developers',
+      coding: 'Coding Required; Programming Experience Recommended',
       certifications: ['Agentforce Specialist'],
       roles: ['Forward Deployed Engineer', 'Agentforce Developer', 'Salesforce AI Engineer'],
     },
     {
       slug: 'salesforce-ba',
-      bestFor: 'Business and operations professionals; MBA, BBA and BCom graduates; Salesforce admins',
-      coding: 'No coding needed',
+      bestFor: 'Business and Operations Professionals; MBA, BBA and BCom Graduates; Salesforce Admins',
+      coding: 'No Coding Needed',
       certifications: ['Business Analyst'],
       roles: ['Salesforce Business Analyst', 'Salesforce Functional Consultant', 'CRM Business Analyst'],
     },
   ],
   chooser: {
-    title: 'How to learn Salesforce: start from your background',
+    title: 'How to Learn Salesforce: Start from Your Background',
     intro:
-      'Not sure which Salesforce course is best for you? Pick the one that builds on what you already know. Salesforce Admin, Admin & Developer with Agentforce and Business Analyst start from the basics; Salesforce FDE expects coding or Salesforce experience.',
+      'Not Sure Which Salesforce Course Is Best for You? Pick the One That Builds on What You Already Know. Salesforce Admin, Admin & Developer with Agentforce and Business Analyst Start from the Basics; Salesforce FDE Expects Coding or Salesforce Experience.',
     rows: [
       {
-        label: 'New, no coding',
-        background: 'You are new to Salesforce and want a no-coding start',
+        label: 'New, No Coding',
+        background: 'You Are New to Salesforce and Want a No-Coding Start',
         slug: 'salesforce-admin',
       },
       {
-        label: 'Admin and coding together',
-        background: 'You want admin, development and Agentforce in one course',
+        label: 'Admin and Coding Together',
+        background: 'You Want Admin, Development and Agentforce in One Course',
         slug: 'salesforce',
       },
       {
-        label: 'Developer, into AI agents',
-        background: 'You already code or work on Salesforce and want to build AI agents',
+        label: 'Developer, into AI Agents',
+        background: 'You Already Code or Work on Salesforce and Want to Build AI Agents',
         slug: 'salesforce-fde',
       },
       {
-        label: 'Business or operations role',
-        background: 'You come from a business, sales or operations role and prefer analysis to configuration',
+        label: 'Business or Operations Role',
+        background: 'You Come from a Business, Sales or Operations Role and Prefer Analysis to Configuration',
         slug: 'salesforce-ba',
       },
     ],
-    note: 'Freshers and graduates can start with Salesforce Admin, Salesforce Admin & Developer with Agentforce or Salesforce Business Analyst. No Salesforce experience is needed for these three.',
+    note: 'Freshers and Graduates Can Start with Salesforce Admin, Salesforce Admin & Developer with Agentforce or Salesforce Business Analyst. No Salesforce Experience Is Needed for These Three.',
   },
   careers: {
-    title: 'Salesforce careers and salaries in India',
+    title: 'Salesforce Careers and Salaries in India',
     intro:
-      'Is Salesforce a good career? Salesforce roles range from no-coding admin and analyst jobs to developer, AI and architect jobs, and IT services firms, product companies and capability centres hire for them. Typical annual salaries in India:',
+      'Is Salesforce a Good Career? Salesforce Roles Range from No-Coding Admin and Analyst Jobs to Developer, AI and Architect Jobs, and IT Services Firms, Product Companies and Capability Centres Hire for Them. Typical Annual Salaries in India:',
     salaries: [
-      { role: 'Salesforce Administrator', experience: '1 to 6 years', pay: '₹2.5 L to ₹12 L' },
-      { role: 'Senior Salesforce Administrator', experience: '3 to 9 years', pay: '₹5.1 L to ₹25 L' },
-      { role: 'Salesforce Engineer / Developer', experience: '1 to 6 years', pay: '₹3 L to ₹23.2 L' },
-      { role: 'Salesforce Architect', experience: '8 to 18 years', pay: '₹19.9 L to ₹63 L' },
+      { role: 'Salesforce Administrator', experience: '1 to 6 Years', pay: '₹2.5 L to ₹12 L' },
+      { role: 'Senior Salesforce Administrator', experience: '3 to 9 Years', pay: '₹5.1 L to ₹25 L' },
+      { role: 'Salesforce Engineer / Developer', experience: '1 to 6 Years', pay: '₹3 L to ₹23.2 L' },
+      { role: 'Salesforce Architect', experience: '8 to 18 Years', pay: '₹19.9 L to ₹63 L' },
     ],
     salaryNote:
-      'Annual salary ranges from AmbitionBox (accessed November 2026). Actual pay depends on the company, city, skills and experience.',
+      'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
     path: [
       {
-        stage: 'Start (0 to 2 years)',
+        stage: 'Start (0 to 2 Years)',
         roles: 'Salesforce Administrator, Junior Salesforce Developer, Salesforce Business Analyst',
       },
       {
-        stage: 'Grow (2 to 5 years)',
+        stage: 'Grow (2 to 5 Years)',
         roles: 'Salesforce Developer, Agentforce Developer, Salesforce Consultant',
       },
-      { stage: 'Lead (5+ years)', roles: 'Technical Lead, Forward Deployed Engineer, Salesforce Architect' },
+      { stage: 'Lead (5+ Years)', roles: 'Technical Lead, Forward Deployed Engineer, Salesforce Architect' },
     ],
   },
   certifications: {
-    title: 'Salesforce certification path: what each course prepares you for',
+    title: 'Salesforce Certification Path: What Each Course Prepares You For',
     intro:
-      'Most people start with Salesforce Certified Platform Administrator, then add Platform App Builder, Platform Developer, Agentforce Specialist or Business Analyst for the role they want. Our courses prepare you for these exams, and you register and pay for each one yourself through Salesforce’s Trailhead Academy.',
+      'Most People Start with Salesforce Certified Platform Administrator, Then Add Platform App Builder, Platform Developer, Agentforce Specialist or Business Analyst for the Role They Want. Our Courses Prepare You for These Exams, and You Register and Pay for Each One Yourself Through Salesforce’s Trailhead Academy.',
     // Salesforce exams have no short codes, so an exam that two courses prepare you for is listed once under each
     // course (as in the client's table); each card then shows every exam its course covers.
     rows: [
@@ -630,83 +630,83 @@ const salesforce: TrackHub = {
       { name: 'Salesforce Certified Business Analyst', slug: 'salesforce-ba' },
       { name: 'IIBA Entry Certificate in Business Analysis (ECBA)', slug: 'salesforce-ba', next: true },
     ],
-    note: 'Names from Salesforce Trailhead and IIBA (November 2026). Salesforce renamed Administrator to Platform Administrator and Platform Developer I to Platform Developer in July 2025, and Data Cloud Consultant is now Data 360 Consultant. Platform Administrator II and ECBA are next steps after the Admin and BA courses. Salesforce sets the exam rules and fees: Platform Administrator II needs Platform Administrator first.',
+    note: 'Names from Salesforce Trailhead and IIBA (November 2026). Salesforce Renamed Administrator to Platform Administrator and Platform Developer I to Platform Developer in July 2025, and Data Cloud Consultant Is Now Data 360 Consultant. Platform Administrator II and ECBA Are Next Steps After the Admin and BA Courses. Salesforce Sets the Exam Rules and Fees: Platform Administrator II Needs Platform Administrator First.',
   },
   benefits: {
-    title: 'Why choose ARA as your Salesforce training institute',
+    title: 'Why Choose ARA as Your Salesforce Training Institute',
     items: [
       {
-        title: 'Training shaped by real hiring',
-        text: 'ARA also runs an IT staffing business, so our Salesforce courses follow what client companies hire for.',
+        title: 'Training Shaped by Real Hiring',
+        text: 'ARA Also Runs an IT Staffing Business, so Our Salesforce Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live classes, every class recorded',
-        text: 'Instructor-led classes on Zoom, with every class recorded so you can revise or catch up.',
+        title: 'Live Classes, Every Class Recorded',
+        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
-        title: 'Labs, projects and certification guidance',
-        text: 'Hands-on labs in a free Salesforce Developer Edition org, projects you can show employers, and practice questions for the Salesforce exams.',
+        title: 'Labs, Projects and Certification Guidance',
+        text: 'Hands-on Labs in a Free Salesforce Developer Edition Org, Projects You Can Show Employers, and Practice Questions for the Salesforce Exams.',
       },
       {
-        title: 'Placement support',
-        text: 'Resume and LinkedIn help, mock interviews and job referrals. Offers depend on your interview performance.',
+        title: 'Placement Support',
+        text: 'Resume and LinkedIn Help, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
       },
     ],
   },
   faqs: [
     {
-      q: 'Which Salesforce course should I choose?',
-      a: 'It depends on your background. Of our Salesforce courses in Hyderabad, Salesforce Admin suits people new to Salesforce who want a no-coding start, and Salesforce Admin & Developer with Agentforce suits those who want admin, coding and AI in one course. Salesforce FDE suits developers and experienced Salesforce professionals moving into AI agents, and Salesforce Business Analyst suits people from business, sales or operations roles. An advisor can help you choose.',
+      q: 'Which Salesforce Course Should I Choose?',
+      a: 'It Depends on Your Background. Of Our Salesforce Courses in Hyderabad, Salesforce Admin Suits People New to Salesforce Who Want a No-Coding Start, and Salesforce Admin & Developer with Agentforce Suits Those Who Want Admin, Coding and AI in One Course. Salesforce FDE Suits Developers and Experienced Salesforce Professionals Moving into AI Agents, and Salesforce Business Analyst Suits People from Business, Sales or Operations Roles. An Advisor Can Help You Choose.',
     },
     {
-      q: 'Which Salesforce courses suit freshers?',
-      a: 'Salesforce Admin, Salesforce Admin & Developer with Agentforce and Salesforce Business Analyst all suit freshers and graduates. Entry-level roles include Salesforce administrator, junior Salesforce developer and Salesforce business analyst. Salesforce FDE is for people who already code or work on Salesforce.',
+      q: 'Which Salesforce Courses Suit Freshers?',
+      a: 'Salesforce Admin, Salesforce Admin & Developer with Agentforce and Salesforce Business Analyst All Suit Freshers and Graduates. Entry-Level Roles Include Salesforce Administrator, Junior Salesforce Developer and Salesforce Business Analyst. Salesforce FDE Is for People Who Already Code or Work on Salesforce.',
     },
     {
-      q: 'How do I learn Salesforce from scratch?',
-      a: 'Start with the platform basics: objects and fields, users and security, Flow automation and reports. Practise in a free Salesforce Developer Edition org and on Trailhead, then build projects you can show employers. Salesforce Admin and Salesforce Admin & Developer with Agentforce both start from scratch, so no Salesforce experience is needed.',
+      q: 'How Do I Learn Salesforce from Scratch?',
+      a: 'Start with the Platform Basics: Objects and Fields, Users and Security, Flow Automation and Reports. Practise in a Free Salesforce Developer Edition Org and on Trailhead, Then Build Projects You Can Show Employers. Salesforce Admin and Salesforce Admin & Developer with Agentforce Both Start from Scratch, so No Salesforce Experience Is Needed.',
     },
     {
-      q: 'Does Salesforce require coding?',
-      a: 'Not for every role. Salesforce Admin and Salesforce Business Analyst need no coding: admins work with clicks, Flow and reports. Developer roles use Apex and Lightning Web Components (LWC), which Salesforce Admin & Developer with Agentforce teaches from the basics. Salesforce FDE expects some programming experience.',
+      q: 'Does Salesforce Require Coding?',
+      a: 'Not for Every Role. Salesforce Admin and Salesforce Business Analyst Need No Coding: Admins Work with Clicks, Flow and Reports. Developer Roles Use Apex and Lightning Web Components (LWC), Which Salesforce Admin & Developer with Agentforce Teaches from the Basics. Salesforce FDE Expects Some Programming Experience.',
     },
     {
-      q: 'Admin, developer or business analyst: which Salesforce role suits me?',
-      a: 'Admins configure and run Salesforce with clicks. Developers build what clicks cannot, with Apex and LWC. Business analysts work out what should be built and why, then check that it works for users. Choose admin if you like setting things up, developer if you enjoy coding, and business analyst if you enjoy talking to people and analysing processes.',
+      q: 'Admin, Developer or Business Analyst: Which Salesforce Role Suits Me?',
+      a: 'Admins Configure and Run Salesforce with Clicks. Developers Build What Clicks Cannot, with Apex and LWC. Business Analysts Work Out What Should Be Built and Why, Then Check That It Works for Users. Choose Admin If You Like Setting Things up, Developer If You Enjoy Coding, and Business Analyst If You Enjoy Talking to People and Analysing Processes.',
     },
     {
-      q: 'What is Agentforce, and which courses teach it?',
-      a: 'Agentforce is Salesforce’s platform for AI agents that answer questions and take actions, such as updating records or creating cases, using a company’s Salesforce data. Salesforce Admin covers the basics, Salesforce Admin & Developer with Agentforce teaches you to build an agent, and Salesforce FDE goes deepest, with custom actions, grounding in Data 360 (formerly Data Cloud) and testing.',
+      q: 'What Is Agentforce, and Which Courses Teach It?',
+      a: 'Agentforce Is Salesforce’s Platform for AI Agents That Answer Questions and Take Actions, Such as Updating Records or Creating Cases, Using a Company’s Salesforce Data. Salesforce Admin Covers the Basics, Salesforce Admin & Developer with Agentforce Teaches You to Build an Agent, and Salesforce FDE Goes Deepest, with Custom Actions, Grounding in Data 360 (Formerly Data Cloud) and Testing.',
     },
     {
-      q: 'Which Salesforce certification should I get first?',
-      a: 'Usually Salesforce Certified Platform Administrator, called Salesforce Certified Administrator until July 2025. Developers then add Platform Developer (formerly Platform Developer I), app builders add Platform App Builder and AI specialists add Agentforce Specialist. Business analysts can start with Salesforce Certified Business Analyst. Of the exams on this page, only Platform Administrator II needs another certification first.',
+      q: 'Which Salesforce Certification Should I Get First?',
+      a: 'Usually Salesforce Certified Platform Administrator, Called Salesforce Certified Administrator Until July 2025. Developers Then Add Platform Developer (Formerly Platform Developer I), App Builders Add Platform App Builder and AI Specialists Add Agentforce Specialist. Business Analysts Can Start with Salesforce Certified Business Analyst. Of the Exams on This Page, Only Platform Administrator II Needs Another Certification First.',
     },
     {
-      q: 'Is Salesforce a good career?',
-      a: 'Salesforce skills are in steady demand at IT services firms, product companies and capability centres, and Agentforce has added new AI roles. A typical Salesforce career path runs from administrator, junior developer or business analyst to developer or consultant, then to technical lead or architect.',
+      q: 'Is Salesforce a Good Career?',
+      a: 'Salesforce Skills Are in Steady Demand at IT Services Firms, Product Companies and Capability Centres, and Agentforce Has Added New AI Roles. A Typical Salesforce Career Path Runs from Administrator, Junior Developer or Business Analyst to Developer or Consultant, Then to Technical Lead or Architect.',
     },
     {
-      q: 'What are the main Salesforce job roles and salaries?',
-      a: 'Common roles are Salesforce administrator, developer, business analyst, consultant and architect, plus newer AI roles such as Agentforce developer and forward deployed engineer. AmbitionBox lists ₹2.5 L to ₹12 L a year in India for Salesforce administrators with 1 to 6 years of experience, ₹3 L to ₹23.2 L for Salesforce engineers and developers with 1 to 6 years, and ₹19.9 L to ₹63 L for architects with 8 to 18 years (November 2026). Pay depends on the company, city, skills and experience.',
+      q: 'What Are the Main Salesforce Job Roles and Salaries?',
+      a: 'Common Roles Are Salesforce Administrator, Developer, Business Analyst, Consultant and Architect, Plus Newer AI Roles Such as Agentforce Developer and Forward Deployed Engineer. AmbitionBox Lists ₹2.5 L to ₹12 L a Year in India for Salesforce Administrators with 1 to 6 Years of Experience, ₹3 L to ₹23.2 L for Salesforce Engineers and Developers with 1 to 6 Years, and ₹19.9 L to ₹63 L for Architects with 8 to 18 Years (November 2026). Pay Depends on the Company, City, Skills and Experience.',
     },
     {
-      q: 'What are the Salesforce course fees in Hyderabad?',
-      a: 'Fees depend on the course and the batch. Call or WhatsApp +91 90100 09225 for the current fees, EMI options and the next batch dates.',
+      q: 'What Are the Salesforce Course Fees in Hyderabad?',
+      a: 'Fees Depend on the Course and the Batch. Call or WhatsApp +91 90100 09225 for the Current Fees, EMI Options and the Next Batch Dates.',
     },
     {
-      q: 'Do the Salesforce courses include placement support?',
-      a: 'Yes. Every Salesforce course includes resume and LinkedIn help, mock interviews and job referrals through ARA’s IT staffing clients and partner companies. Offers depend on your interview performance.',
+      q: 'Do the Salesforce Courses Include Placement Support?',
+      a: 'Yes. Every Salesforce Course Includes Resume and LinkedIn Help, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'How do I choose a Salesforce training institute in Hyderabad?',
-      a: 'Check that classes are live and recorded, that you practise in your own Salesforce org, that you build projects you can show employers, and exactly what the placement support includes. Check that the course uses Salesforce’s current certification names, as many changed in 2025. Each ARA course page lists its modules, projects, certifications and roles.',
+      q: 'How Do I Choose a Salesforce Training Institute in Hyderabad?',
+      a: 'Check That Classes Are Live and Recorded, That You Practise in Your Own Salesforce Org, That You Build Projects You Can Show Employers, and Exactly What the Placement Support Includes. Check That the Course Uses Salesforce’s Current Certification Names, as Many Changed in 2025. Each ARA Course Page Lists Its Modules, Projects, Certifications and Roles.',
     },
   ],
   closing: {
-    title: 'Talk to a Salesforce course advisor',
+    title: 'Talk to a Salesforce Course Advisor',
     intro:
-      'Get a course recommendation for your background, the current fees and the next batch dates. Call, WhatsApp or request a callback.',
+      'Get a Course Recommendation for Your Background, the Current Fees and the Next Batch Dates. Call, WhatsApp or Request a Callback.',
   },
 };
 
@@ -726,119 +726,119 @@ const aiData: TrackHub = {
   },
   hero: {
     title: 'AI and Data Courses in Hyderabad, from Analytics to AI Agents',
-    accent: 'from analytics to AI agents',
+    accent: 'from Analytics to AI Agents',
     intro:
-      'Choose from six AI and data courses in Hyderabad at ARA Solutions: AI & Machine Learning, Agentic AI Engineering, Data Science, Data Engineering, Data Analytics and AI Product Owner. Every course has live instructor-led classes, hands-on projects, certification guidance and placement support.',
+      'Choose from Six AI and Data Courses in Hyderabad at ARA Solutions: AI & Machine Learning, Agentic AI Engineering, Data Science, Data Engineering, Data Analytics and AI Product Owner. Every Course Has Live Instructor-Led Classes, Hands-on Projects, Certification Guidance and Placement Support.',
   },
   why: {
-    title: 'Why learn AI and data skills?',
-    text: 'AI and data skills are now expected across IT, from dashboards and analytics to machine learning, data pipelines and AI agents. IT services firms and global capability centres in Hyderabad hire data analysts, data engineers, data scientists and AI engineers, and newer roles focus on generative AI and AI agents.',
+    title: 'Why Learn AI and Data Skills?',
+    text: 'AI and Data Skills Are Now Expected Across IT, from Dashboards and Analytics to Machine Learning, Data Pipelines and AI Agents. IT Services Firms and Global Capability Centres in Hyderabad Hire Data Analysts, Data Engineers, Data Scientists and AI Engineers, and Newer Roles Focus on Generative AI and AI Agents.',
   },
   compare: [
     {
       slug: 'ai-ml',
-      bestFor: 'Graduates and freshers; software developers',
-      coding: 'Taught in the course (Python)',
+      bestFor: 'Graduates and Freshers; Software Developers',
+      coding: 'Taught in the Course (Python)',
       certifications: ['AWS Certified Machine Learning Engineer – Associate', 'AI-103'],
       roles: ['AI Engineer', 'Generative AI Developer', 'Machine Learning Engineer'],
     },
     {
       slug: 'data-science',
-      bestFor: 'Graduates in science, maths, engineering or commerce; data and business analysts',
-      coding: 'Taught in the course (Python)',
+      bestFor: 'Graduates in Science, Maths, Engineering or Commerce; Data and Business Analysts',
+      coding: 'Taught in the Course (Python)',
       certifications: ['AWS Certified Machine Learning Engineer – Associate', 'AI-300'],
       roles: ['Data Scientist', 'Junior Machine Learning Engineer', 'Data Analyst'],
     },
     {
       slug: 'data-engineering',
-      bestFor: 'Graduates with programming basics; SQL, ETL and BI developers',
-      coding: 'Taught in the course (SQL, Python)',
+      bestFor: 'Graduates with Programming Basics; SQL, ETL and BI Developers',
+      coding: 'Taught in the Course (SQL, Python)',
       certifications: ['Databricks Certified Data Engineer Associate'],
       roles: ['Data Engineer', 'Big Data Engineer', 'ETL Developer'],
     },
     {
       slug: 'data-analytics',
-      bestFor: 'Freshers from any degree; Excel and MIS professionals',
-      coding: 'Taught in the course (SQL, Python)',
+      bestFor: 'Freshers from Any Degree; Excel and MIS Professionals',
+      coding: 'Taught in the Course (SQL, Python)',
       certifications: ['PL-300', 'Salesforce Certified Tableau Data Analyst'],
       roles: ['Data Analyst', 'Business Intelligence Analyst', 'Power BI Developer'],
     },
     {
       slug: 'agentic-ai',
-      bestFor: 'Software developers; AI and ML engineers',
-      coding: 'Coding required (basic Python)',
+      bestFor: 'Software Developers; AI and ML Engineers',
+      coding: 'Coding Required (Basic Python)',
       certifications: ['AI-103'],
       roles: ['Agentic AI Engineer', 'AI Automation Engineer', 'AI Solutions Engineer'],
     },
     {
       slug: 'ai-product-owner',
-      bestFor: 'Business analysts and product owners; project managers',
-      coding: 'No coding needed',
+      bestFor: 'Business Analysts and Product Owners; Project Managers',
+      coding: 'No Coding Needed',
       certifications: ['PSPO I', 'PSPO-AI Essentials'],
       roles: ['AI Product Owner', 'AI Product Manager', 'AI Business Analyst'],
     },
   ],
   chooser: {
-    title: 'Which AI course is best for you? Start from your background',
+    title: 'Which AI Course Is Best for You? Start from Your Background',
     intro:
-      'Pick the course that builds on what you already know. Agentic AI Engineering builds on AI & Machine Learning, so an advisor can tell you whether to take AI & ML first.',
+      'Pick the Course That Builds on What You Already Know. Agentic AI Engineering Builds on AI & Machine Learning, so an Advisor Can Tell You Whether to Take AI & ML First.',
     rows: [
       {
-        label: 'No coding background',
-        background: 'You have no coding background and want a quick route into a data job',
+        label: 'No Coding Background',
+        background: 'You Have No Coding Background and Want a Quick Route into a Data Job',
         slug: 'data-analytics',
       },
       {
-        label: 'Predict with data',
-        background: 'You want to find patterns in data and predict what will happen',
+        label: 'Predict with Data',
+        background: 'You Want to Find Patterns in Data and Predict What Will Happen',
         slug: 'data-science',
       },
       {
-        label: 'Build data pipelines',
-        background: 'You like building systems and data pipelines',
+        label: 'Build Data Pipelines',
+        background: 'You Like Building Systems and Data Pipelines',
         slug: 'data-engineering',
       },
       {
-        label: 'Build AI apps',
-        background: 'You want to build AI apps with machine learning and LLMs',
+        label: 'Build AI Apps',
+        background: 'You Want to Build AI Apps with Machine Learning and LLMs',
         slug: 'ai-ml',
       },
       {
-        label: 'Know LLMs, want agents',
-        background: 'You already know Python and LLMs and want to build AI agents',
+        label: 'Know LLMs, Want Agents',
+        background: 'You Already Know Python and LLMs and Want to Build AI Agents',
         slug: 'agentic-ai',
       },
       {
-        label: 'Product, BA or project roles',
-        background: 'You come from product, business analysis or project roles',
+        label: 'Product, BA or Project Roles',
+        background: 'You Come from Product, Business Analysis or Project Roles',
         slug: 'ai-product-owner',
       },
     ],
-    note: 'Freshers and graduates can start with Data Analytics, Data Science, Data Engineering or AI & Machine Learning. Agentic AI Engineering needs basic Python, and AI Product Owner suits people with business or project experience.',
+    note: 'Freshers and Graduates Can Start with Data Analytics, Data Science, Data Engineering or AI & Machine Learning. Agentic AI Engineering Needs Basic Python, and AI Product Owner Suits People with Business or Project Experience.',
   },
   careers: {
-    title: 'AI and data careers and salaries in India',
+    title: 'AI and Data Careers and Salaries in India',
     intro:
-      'Is AI a good career? Most people start as a data analyst or a junior engineer, then grow into data science, data engineering or AI engineering. Newer roles focus on generative AI and AI agents. Typical annual salaries in India:',
+      'Is AI a Good Career? Most People Start as a Data Analyst or a Junior Engineer, Then Grow into Data Science, Data Engineering or AI Engineering. Newer Roles Focus on Generative AI and AI Agents. Typical Annual Salaries in India:',
     salaries: [
-      { role: 'Data Analyst', experience: '0 to 6 years', pay: '₹2 L to ₹13.9 L' },
-      { role: 'Data Scientist', experience: '1 to 8 years', pay: '₹3.8 L to ₹27.9 L' },
+      { role: 'Data Analyst', experience: '0 to 6 Years', pay: '₹2 L to ₹13.9 L' },
+      { role: 'Data Scientist', experience: '1 to 8 Years', pay: '₹3.8 L to ₹27.9 L' },
       { role: 'Data Engineer', experience: 'Varies', pay: '₹3.9 L to ₹22 L' },
       { role: 'ML Engineer', experience: 'Varies', pay: '₹3.6 L to ₹29 L' },
-      { role: 'AI Engineer', experience: '0 to 6 years', pay: '₹3.5 L to ₹33 L' },
+      { role: 'AI Engineer', experience: '0 to 6 Years', pay: '₹3.5 L to ₹33 L' },
     ],
     salaryNote:
-      'Annual salary ranges from AmbitionBox (accessed November 2026). Actual pay depends on the company, city, skills and experience.',
+      'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
     path: [
-      { stage: 'Start (0 to 2 years)', roles: 'Data Analyst, Junior Data Engineer, Junior Data Scientist' },
-      { stage: 'Grow (2 to 5 years)', roles: 'Data Scientist, Data Engineer, AI Engineer' },
-      { stage: 'Lead (5+ years)', roles: 'Senior AI Engineer, Data Architect, AI Product Manager' },
+      { stage: 'Start (0 to 2 Years)', roles: 'Data Analyst, Junior Data Engineer, Junior Data Scientist' },
+      { stage: 'Grow (2 to 5 Years)', roles: 'Data Scientist, Data Engineer, AI Engineer' },
+      { stage: 'Lead (5+ Years)', roles: 'Senior AI Engineer, Data Architect, AI Product Manager' },
     ],
   },
   certifications: {
-    title: 'AI and data certifications: what each course prepares you for',
+    title: 'AI and Data Certifications: What Each Course Prepares You For',
     intro:
-      'Microsoft, AWS, Databricks, Salesforce (for Tableau) and Scrum.org run the exams our courses prepare you for, and you book and pay for each exam yourself with the issuer. Cloud exams also test the provider’s own services, so plan some hands-on practice on AWS or Azure as well. Microsoft retired AI-102 and DP-100 in 2026, and our courses prepare you for the current AI-103 and AI-300 exams.',
+      'Microsoft, AWS, Databricks, Salesforce (for Tableau) and Scrum.org Run the Exams Our Courses Prepare You for, and You Book and Pay for Each Exam Yourself with the Issuer. Cloud Exams Also Test the Provider’s Own Services, so Plan Some Hands-on Practice on AWS or Azure as Well. Microsoft Retired AI-102 and DP-100 in 2026, and Our Courses Prepare You for the Current AI-103 and AI-300 Exams.',
     rows: [
       { name: 'AWS Certified Machine Learning Engineer – Associate', slug: 'ai-ml' },
       { name: 'Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)', slug: 'ai-ml' },
@@ -872,87 +872,87 @@ const aiData: TrackHub = {
         slug: 'ai-product-owner',
       },
     ],
-    note: 'Names from Microsoft Learn, AWS, Google Cloud, NVIDIA, Databricks, Salesforce Trailhead, Scrum.org and Scaled Agile (November 2026). Each card shows the course that prepares you for the exam or leads on to it. The issuers set the eligibility and exam rules: AWS and Google Cloud recommend hands-on experience before their professional exams, and AWS is moving the Machine Learning Engineer – Associate exam to a new version (MLA-C02), in beta from September 2026.',
+    note: 'Names from Microsoft Learn, AWS, Google Cloud, NVIDIA, Databricks, Salesforce Trailhead, Scrum.org and Scaled Agile (November 2026). Each Card Shows the Course That Prepares You for the Exam or Leads on to It. The Issuers Set the Eligibility and Exam Rules: AWS and Google Cloud Recommend Hands-on Experience Before Their Professional Exams, and AWS Is Moving the Machine Learning Engineer – Associate Exam to a New Version (MLA-C02), in Beta from September 2026.',
   },
   benefits: {
-    title: 'Why choose ARA as your AI training institute in Hyderabad',
+    title: 'Why Choose ARA as Your AI Training Institute in Hyderabad',
     items: [
       {
-        title: 'Training shaped by real hiring',
-        text: 'ARA also runs an IT staffing business, so our AI and data courses follow what client companies hire for.',
+        title: 'Training Shaped by Real Hiring',
+        text: 'ARA Also Runs an IT Staffing Business, so Our AI and Data Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live classes, every class recorded',
-        text: 'Instructor-led classes on Zoom, with every class recorded so you can revise or catch up.',
+        title: 'Live Classes, Every Class Recorded',
+        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
-        title: 'Projects and certification guidance',
-        text: 'Hands-on labs, projects you can show employers, and practice questions for the Microsoft, AWS, Databricks and Scrum.org exams.',
+        title: 'Projects and Certification Guidance',
+        text: 'Hands-on Labs, Projects You Can Show Employers, and Practice Questions for the Microsoft, AWS, Databricks and Scrum.org Exams.',
       },
       {
-        title: 'Placement support',
-        text: 'Resume and LinkedIn help, mock interviews and job referrals. Offers depend on your interview performance.',
+        title: 'Placement Support',
+        text: 'Resume and LinkedIn Help, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
       },
     ],
   },
   faqs: [
     {
-      q: 'Which AI course is best for getting a job?',
-      a: 'The one that matches your background and the role you want. Data Analytics is the quickest start and needs no coding experience. Data Science suits people who want to predict with data, and Data Engineering suits people who like building systems. AI & Machine Learning suits those who want to build AI apps, Agentic AI Engineering suits developers who already know LLMs, and AI Product Owner suits people from product, business analysis or project roles. An advisor can help you choose.',
+      q: 'Which AI Course Is Best for Getting a Job?',
+      a: 'The One That Matches Your Background and the Role You Want. Data Analytics Is the Quickest Start and Needs No Coding Experience. Data Science Suits People Who Want to Predict with Data, and Data Engineering Suits People Who Like Building Systems. AI & Machine Learning Suits Those Who Want to Build AI Apps, Agentic AI Engineering Suits Developers Who Already Know LLMs, and AI Product Owner Suits People from Product, Business Analysis or Project Roles. An Advisor Can Help You Choose.',
     },
     {
-      q: 'Are there AI courses in Hyderabad for freshers?',
-      a: 'Yes. Of our AI and data courses in Hyderabad, Data Analytics needs no coding experience, and AI & Machine Learning, Data Science and Data Engineering teach Python from the basics. School-level maths is enough to start. Agentic AI Engineering needs basic Python, and AI Product Owner suits people with some business or project experience.',
+      q: 'Are There AI Courses in Hyderabad for Freshers?',
+      a: 'Yes. Of Our AI and Data Courses in Hyderabad, Data Analytics Needs No Coding Experience, and AI & Machine Learning, Data Science and Data Engineering Teach Python from the Basics. School-Level Maths Is Enough to Start. Agentic AI Engineering Needs Basic Python, and AI Product Owner Suits People with Some Business or Project Experience.',
     },
     {
-      q: 'What is the difference between data analytics, data science and data engineering?',
-      a: 'Data analytics explains what happened, with reports and dashboards. Data science predicts what will happen, with statistics and machine learning. Data engineering builds the pipelines and platforms that both depend on. Each has its own course and its own first job: data analyst, junior data scientist or junior data engineer.',
+      q: 'What Is the Difference Between Data Analytics, Data Science and Data Engineering?',
+      a: 'Data Analytics Explains What Happened, with Reports and Dashboards. Data Science Predicts What Will Happen, with Statistics and Machine Learning. Data Engineering Builds the Pipelines and Platforms That Both Depend on. Each Has Its Own Course and Its Own First Job: Data Analyst, Junior Data Scientist or Junior Data Engineer.',
     },
     {
-      q: 'Should I choose an AI course or a data science course?',
-      a: 'Choose Data Science if you enjoy statistics and want to answer business questions with data. Choose AI & Machine Learning if you want to build applications with machine learning and large language models. Both of these AI and data science courses in Hyderabad start Python from the basics, and the skills overlap, so you can add the other later.',
+      q: 'Should I Choose an AI Course or a Data Science Course?',
+      a: 'Choose Data Science If You Enjoy Statistics and Want to Answer Business Questions with Data. Choose AI & Machine Learning If You Want to Build Applications with Machine Learning and Large Language Models. Both of These AI and Data Science Courses in Hyderabad Start Python from the Basics, and the Skills Overlap, so You Can Add the Other Later.',
     },
     {
-      q: 'In what order should I take the AI courses?',
-      a: 'AI & Machine Learning comes first: it teaches the machine learning, LLM and RAG foundations. Agentic AI Engineering builds on them to create AI agents that plan, use tools and work together. Data Analytics, Data Science and Data Engineering each stand alone, and AI Product Owner needs no coding.',
+      q: 'In What Order Should I Take the AI Courses?',
+      a: 'AI & Machine Learning Comes First: It Teaches the Machine Learning, LLM and RAG Foundations. Agentic AI Engineering Builds on Them to Create AI Agents That Plan, Use Tools and Work Together. Data Analytics, Data Science and Data Engineering Each Stand Alone, and AI Product Owner Needs No Coding.',
     },
     {
-      q: 'Is AI a good career?',
-      a: 'IT services firms and global capability centres in Hyderabad hire data analysts, data engineers, data scientists and AI engineers, and newer roles focus on generative AI and AI agents. A typical path runs from data analyst or junior engineer to data scientist, data engineer or AI engineer, then to senior AI engineer, data architect or AI product manager. AmbitionBox lists ₹3.5 L to ₹33 L a year in India for AI engineers with 0 to 6 years of experience (November 2026).',
+      q: 'Is AI a Good Career?',
+      a: 'IT Services Firms and Global Capability Centres in Hyderabad Hire Data Analysts, Data Engineers, Data Scientists and AI Engineers, and Newer Roles Focus on Generative AI and AI Agents. A Typical Path Runs from Data Analyst or Junior Engineer to Data Scientist, Data Engineer or AI Engineer, Then to Senior AI Engineer, Data Architect or AI Product Manager. AmbitionBox Lists ₹3.5 L to ₹33 L a Year in India for AI Engineers with 0 to 6 Years of Experience (November 2026).',
     },
     {
-      q: 'Which AI and data certifications are worth getting?',
-      a: 'The one that matches the job you want: Microsoft PL-300 for data analysts, Databricks Certified Data Engineer Associate for data engineers, AWS Certified Machine Learning Engineer – Associate or Microsoft AI-103 for ML and AI engineers, and Scrum.org PSPO I for product owners. Microsoft retired AI-102 and DP-100 in 2026, so check that a course prepares you for the current exams.',
+      q: 'Which AI and Data Certifications Are Worth Getting?',
+      a: 'The One That Matches the Job You Want: Microsoft PL-300 for Data Analysts, Databricks Certified Data Engineer Associate for Data Engineers, AWS Certified Machine Learning Engineer – Associate or Microsoft AI-103 for ML and AI Engineers, and Scrum.org PSPO I for Product Owners. Microsoft Retired AI-102 and DP-100 in 2026, so Check That a Course Prepares You for the Current Exams.',
     },
     {
-      q: 'Will AI replace data analyst and data scientist jobs?',
-      a: 'AI is changing data jobs: analysts and data scientists now use AI assistants to clean data, write queries and draft reports, and employers expect them to check that output. Our courses teach you to use AI tools in your work and to judge when their answers are wrong.',
+      q: 'Will AI Replace Data Analyst and Data Scientist Jobs?',
+      a: 'AI Is Changing Data Jobs: Analysts and Data Scientists Now Use AI Assistants to Clean Data, Write Queries and Draft Reports, and Employers Expect Them to Check That Output. Our Courses Teach You to Use AI Tools in Your Work and to Judge When Their Answers Are Wrong.',
     },
     {
-      q: 'Can I join without a computer science or IT degree?',
-      a: 'Yes. Graduates from science, commerce, maths and engineering join our AI and data courses. You need regular practice and school-level maths; the Python and statistics you need are taught.',
+      q: 'Can I Join Without a Computer Science or IT Degree?',
+      a: 'Yes. Graduates from Science, Commerce, Maths and Engineering Join Our AI and Data Courses. You Need Regular Practice and School-Level Maths; the Python and Statistics You Need Are Taught.',
     },
     {
-      q: 'Can working professionals join the AI and data courses?',
-      a: 'Yes. Classes are live on Zoom and every class is recorded, so you can catch up on one you miss. Ask an advisor about batch timings that suit working professionals.',
+      q: 'Can Working Professionals Join the AI and Data Courses?',
+      a: 'Yes. Classes Are Live on Zoom and Every Class Is Recorded, so You Can Catch up on One You Miss. Ask an Advisor About Batch Timings That Suit Working Professionals.',
     },
     {
-      q: 'What are the AI course fees in Hyderabad?',
-      a: 'Fees depend on the course and the batch. Call or WhatsApp +91 90100 09225 for the current fees, EMI options and the next batch dates.',
+      q: 'What Are the AI Course Fees in Hyderabad?',
+      a: 'Fees Depend on the Course and the Batch. Call or WhatsApp +91 90100 09225 for the Current Fees, EMI Options and the Next Batch Dates.',
     },
     {
-      q: 'Do the AI and data courses include placement support?',
-      a: 'Yes. Every course includes resume and LinkedIn help, mock interviews and job referrals through ARA’s IT staffing clients and partner companies. Offers depend on your interview performance.',
+      q: 'Do the AI and Data Courses Include Placement Support?',
+      a: 'Yes. Every Course Includes Resume and LinkedIn Help, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'How do I choose an AI training institute in Hyderabad?',
-      a: 'Check that classes are live and recorded, that you build and deploy projects you can show employers, that the course prepares you for current certification exams, and exactly what the placement support includes. Ask for the full syllabus before you join: each ARA course page lists its modules, tools, projects, certifications and roles.',
+      q: 'How Do I Choose an AI Training Institute in Hyderabad?',
+      a: 'Check That Classes Are Live and Recorded, That You Build and Deploy Projects You Can Show Employers, That the Course Prepares You for Current Certification Exams, and Exactly What the Placement Support Includes. Ask for the Full Syllabus Before You Join: Each ARA Course Page Lists Its Modules, Tools, Projects, Certifications and Roles.',
     },
   ],
   closing: {
-    title: 'Talk to an AI and data course advisor',
+    title: 'Talk to an AI and Data Course Advisor',
     intro:
-      'Get a course recommendation for your background, the current fees and the next batch dates. Call, WhatsApp or request a callback.',
+      'Get a Course Recommendation for Your Background, the Current Fees and the Next Batch Dates. Call, WhatsApp or Request a Callback.',
   },
 };
 
@@ -967,97 +967,97 @@ const fullStack: TrackHub = {
     title: 'Full Stack Developer Course in Hyderabad: MERN, Python or Java',
     accent: 'MERN, Python or Java',
     intro:
-      'Choose a full stack developer course in Hyderabad in the stack you want to work in: JavaScript (MERN), Python or Java, each with AI features built in. ARA Solutions also offers Business Analyst with GenAI for people who want to work on software projects without coding. Every course has live instructor-led classes, hands-on labs, three projects and a capstone, certification preparation and placement support.',
+      'Choose a Full Stack Developer Course in Hyderabad in the Stack You Want to Work In: JavaScript (MERN), Python or Java, Each with AI Features Built in. ARA Solutions Also Offers Business Analyst with GenAI for People Who Want to Work on Software Projects Without Coding. Every Course Has Live Instructor-Led Classes, Hands-on Labs, Three Projects and a Capstone, Certification Preparation and Placement Support.',
   },
   why: {
-    title: 'Why learn full stack development?',
-    text: 'Full stack developers build both what users see and the servers and databases behind it. Startups, product companies and IT services firms in Hyderabad hire them, and employers now also expect developers to add AI features to their apps and to use AI coding tools well.',
+    title: 'Why Learn Full Stack Development?',
+    text: 'Full Stack Developers Build Both What Users See and the Servers and Databases Behind It. Startups, Product Companies and IT Services Firms in Hyderabad Hire Them, and Employers Now Also Expect Developers to Add AI Features to Their Apps and to Use AI Coding Tools Well.',
   },
   compare: [
     {
       slug: 'python-full-stack',
-      bestFor: 'Freshers and graduates; data or AI learners who want to build web apps',
-      coding: 'Taught from the basics (Python and JavaScript)',
+      bestFor: 'Freshers and Graduates; Data or AI Learners Who Want to Build Web Apps',
+      coding: 'Taught from the Basics (Python and JavaScript)',
       certifications: ['PCAP', 'GitHub Foundations'],
       roles: ['Python Full Stack Developer', 'Python Developer', 'Django Developer'],
     },
     {
       slug: 'java-full-stack',
-      bestFor: 'Freshers and graduates; Java developers who want Spring Boot, React and AI',
-      coding: 'Taught from the basics (Java and JavaScript)',
+      bestFor: 'Freshers and Graduates; Java Developers Who Want Spring Boot, React and AI',
+      coding: 'Taught from the Basics (Java and JavaScript)',
       certifications: ['1Z0-830'],
       roles: ['Java Full Stack Developer', 'Java Developer', 'Spring Boot Developer'],
     },
     {
       slug: 'full-stack-ai',
-      bestFor: 'Freshers and graduates; front-end or back-end developers who want to go full stack',
-      coding: 'Taught from the basics (JavaScript)',
+      bestFor: 'Freshers and Graduates; Front-End or Back-End Developers Who Want to Go Full Stack',
+      coding: 'Taught from the Basics (JavaScript)',
       certifications: ['MongoDB Associate Developer'],
       roles: ['Full Stack Developer', 'MERN Stack Developer', 'Front-End (React) Developer'],
     },
     {
       slug: 'business-analyst-genai',
-      bestFor: 'Graduates from any field and working professionals who prefer analysis to coding',
-      coding: 'No coding needed',
+      bestFor: 'Graduates from Any Field and Working Professionals Who Prefer Analysis to Coding',
+      coding: 'No Coding Needed',
       certifications: ['ECBA'],
       roles: ['Business Analyst', 'IT Business Analyst', 'Product Analyst'],
     },
   ],
   chooser: {
-    title: 'Which full stack course is best for you?',
+    title: 'Which Full Stack Course Is Best for You?',
     intro:
-      'All three developer courses start from the basics, so you do not need coding experience. Pick the stack that fits the work you want to do, or Business Analyst with GenAI if you would rather not code.',
+      'All Three Developer Courses Start from the Basics, so You Do Not Need Coding Experience. Pick the Stack That Fits the Work You Want to Do, or Business Analyst with GenAI If You Would Rather Not Code.',
     rows: [
       {
-        label: 'Web apps and AI',
-        background: 'You want to build web apps and work towards AI',
+        label: 'Web Apps and AI',
+        background: 'You Want to Build Web Apps and Work Towards AI',
         slug: 'python-full-stack',
       },
       {
-        label: 'Enterprise systems',
-        background: 'You want to build large enterprise systems for banks and IT services firms',
+        label: 'Enterprise Systems',
+        background: 'You Want to Build Large Enterprise Systems for Banks and IT Services Firms',
         slug: 'java-full-stack',
       },
       {
-        label: 'One language, front to back',
-        background: 'You want one language, JavaScript, for the front end and the back end',
+        label: 'One Language, Front to Back',
+        background: 'You Want One Language, JavaScript, for the Front End and the Back End',
         slug: 'full-stack-ai',
       },
       {
-        label: 'Analysis, not coding',
-        background: 'You prefer analysis and working with people to coding',
+        label: 'Analysis, Not Coding',
+        background: 'You Prefer Analysis and Working with People to Coding',
         slug: 'business-analyst-genai',
       },
     ],
-    note: 'Freshers and graduates can start with any of the three developer courses. Business Analyst with GenAI suits graduates from any field.',
+    note: 'Freshers and Graduates Can Start with Any of the Three Developer Courses. Business Analyst with GenAI Suits Graduates from Any Field.',
   },
   careers: {
-    title: 'Full stack developer careers and salaries',
+    title: 'Full Stack Developer Careers and Salaries',
     intro:
-      'Is full stack development a good career? Startups, product companies and IT services firms hire full stack developers at every level, and developers who can add AI features and deploy their own apps stand out. Typical annual salaries from AmbitionBox, for India and for Hyderabad:',
+      'Is Full Stack Development a Good Career? Startups, Product Companies and IT Services Firms Hire Full Stack Developers at Every Level, and Developers Who Can Add AI Features and Deploy Their Own Apps Stand Out. Typical Annual Salaries from AmbitionBox, for India and for Hyderabad:',
     salaries: [
-      { role: 'Full Stack Developer', experience: '0 to 7 years', pay: '₹1.8 L to ₹15.4 L' },
+      { role: 'Full Stack Developer', experience: '0 to 7 Years', pay: '₹1.8 L to ₹15.4 L' },
       { role: 'Full Stack Developer (Hyderabad)', experience: 'Varies', pay: '₹2 L to ₹14.5 L' },
-      { role: 'Business Analyst', experience: '1+ years', pay: '₹3 L to ₹17 L' },
+      { role: 'Business Analyst', experience: '1+ Years', pay: '₹3 L to ₹17 L' },
     ],
     salaryNote:
-      'Annual salary ranges from AmbitionBox (accessed November 2026). Actual pay depends on the company, city, skills and experience.',
+      'Annual Salary Ranges from AmbitionBox (Accessed November 2026). Actual Pay Depends on the Company, City, Skills and Experience.',
     path: [
       {
-        stage: 'Start (0 to 2 years)',
+        stage: 'Start (0 to 2 Years)',
         roles: 'Junior Full Stack Developer, Java or Python Developer, Business Analyst',
       },
       {
-        stage: 'Grow (2 to 5 years)',
+        stage: 'Grow (2 to 5 Years)',
         roles: 'Full Stack Developer, Spring Boot or Django Developer, Senior BA',
       },
-      { stage: 'Lead (5+ years)', roles: 'Senior Engineer, Tech Lead, Solution Architect' },
+      { stage: 'Lead (5+ Years)', roles: 'Senior Engineer, Tech Lead, Solution Architect' },
     ],
   },
   certifications: {
-    title: 'Full stack certifications: what each course prepares you for',
+    title: 'Full Stack Certifications: What Each Course Prepares You For',
     intro:
-      'Each course prepares you for the exams below. You register and pay for each exam with the organisation that runs it: MongoDB, Python Institute, GitHub (through Microsoft Learn), Oracle, IIBA or Scrum.org. Each issuer sets its own rules, so check the current requirements on its site before you book.',
+      'Each Course Prepares You for the Exams Below. You Register and Pay for Each Exam with the Organisation That Runs It: MongoDB, Python Institute, GitHub (Through Microsoft Learn), Oracle, IIBA or Scrum.org. Each Issuer Sets Its Own Rules, so Check the Current Requirements on Its Site Before You Book.',
     rows: [
       { name: 'Python Institute Certified Associate Python Programmer (PCAP)', slug: 'python-full-stack' },
       { name: 'GitHub Foundations', slug: 'python-full-stack' },
@@ -1070,91 +1070,91 @@ const fullStack: TrackHub = {
         next: true,
       },
     ],
-    note: 'Names from each issuer’s site (November 2026). The Java course page also covers Oracle’s newer Java SE 25 Developer exam (1Z0-831). Later steps: AWS Certified Developer – Associate after any developer course (AWS recommends a year of hands-on AWS experience; its new version, DVA-C03, replaces DVA-C02 from 1 December 2026); Spring Certified Professional 2024 (2V0-72.22) after the Java course (Broadcom also requires one of its approved Spring courses); and IIBA CCBA once you have 3,750 hours (two to three years) of business analysis work. The MERN course also covers much of the HTML, CSS, JavaScript and React in Meta’s Front-End Developer Professional Certificate, which you earn by completing Meta’s courses on Coursera.',
+    note: 'Names from Each Issuer’s Site (November 2026). The Java Course Page Also Covers Oracle’s Newer Java SE 25 Developer Exam (1Z0-831). Later Steps: AWS Certified Developer – Associate After Any Developer Course (AWS Recommends a Year of Hands-on AWS Experience; Its New Version, DVA-C03, Replaces DVA-C02 from 1 December 2026); Spring Certified Professional 2024 (2V0-72.22) After the Java Course (Broadcom Also Requires One of Its Approved Spring Courses); and IIBA CCBA Once You Have 3,750 Hours (Two to Three Years) of Business Analysis Work. The MERN Course Also Covers Much of the HTML, CSS, JavaScript and React in Meta’s Front-End Developer Professional Certificate, Which You Earn by Completing Meta’s Courses on Coursera.',
   },
   benefits: {
-    title: 'Why choose ARA as your full stack training institute',
+    title: 'Why Choose ARA as Your Full Stack Training Institute',
     items: [
       {
-        title: 'Training shaped by real hiring',
-        text: 'ARA also runs an IT staffing business, so our full stack courses follow what client companies hire for.',
+        title: 'Training Shaped by Real Hiring',
+        text: 'ARA Also Runs an IT Staffing Business, so Our Full Stack Courses Follow What Client Companies Hire For.',
       },
       {
-        title: 'Live classes, every class recorded',
-        text: 'Instructor-led classes on Zoom, with every class recorded so you can revise or catch up.',
+        title: 'Live Classes, Every Class Recorded',
+        text: 'Instructor-Led Classes on Zoom, with Every Class Recorded so You Can Revise or Catch Up.',
       },
       {
-        title: 'Projects and certification preparation',
-        text: 'Hands-on labs, three projects and a capstone you can show employers, plus practice for the certifications above.',
+        title: 'Projects and Certification Preparation',
+        text: 'Hands-on Labs, Three Projects and a Capstone You Can Show Employers, Plus Practice for the Certifications Above.',
       },
       {
-        title: 'Placement support',
-        text: 'Resume and LinkedIn help, mock interviews and job referrals. Offers depend on your interview performance.',
+        title: 'Placement Support',
+        text: 'Resume and LinkedIn Help, Mock Interviews and Job Referrals. Offers Depend on Your Interview Performance.',
       },
     ],
   },
   faqs: [
     {
-      q: 'Which full stack course is best for me: MERN, Python or Java?',
-      a: 'Choose by the work you want to do. MERN uses JavaScript from front end to back end and suits startups and product companies. Python suits web apps that lean on AI and data. Java suits large enterprise systems at banks, insurers and IT services firms. If you prefer analysis to coding, choose Business Analyst with GenAI. An advisor can help you decide.',
+      q: 'Which Full Stack Course Is Best for Me: MERN, Python or Java?',
+      a: 'Choose by the Work You Want to Do. MERN Uses JavaScript from Front End to Back End and Suits Startups and Product Companies. Python Suits Web Apps That Lean on AI and Data. Java Suits Large Enterprise Systems at Banks, Insurers and IT Services Firms. If You Prefer Analysis to Coding, Choose Business Analyst with GenAI. An Advisor Can Help You Decide.',
     },
     {
-      q: 'Can I join a full stack developer course without coding experience?',
-      a: 'Yes. The MERN, Python and Java courses all start from the basics, so you need no coding background. Logical thinking and regular practice matter more. Business Analyst with GenAI needs no coding at all.',
+      q: 'Can I Join a Full Stack Developer Course Without Coding Experience?',
+      a: 'Yes. The MERN, Python and Java Courses All Start from the Basics, so You Need No Coding Background. Logical Thinking and Regular Practice Matter More. Business Analyst with GenAI Needs No Coding at All.',
     },
     {
-      q: 'How do I become a full stack developer?',
-      a: 'Learn the web basics (HTML, CSS and JavaScript), then one front-end framework such as React, one back-end language and framework, and a database. Build and deploy real projects, put them on GitHub and prepare for interviews. Each ARA full stack course follows this route in one stack, with AI features added.',
+      q: 'How Do I Become a Full Stack Developer?',
+      a: 'Learn the Web Basics (HTML, CSS and JavaScript), Then One Front-End Framework Such as React, One Back-End Language and Framework, and a Database. Build and Deploy Real Projects, Put Them on GitHub and Prepare for Interviews. Each ARA Full Stack Course Follows This Route in One Stack, with AI Features Added.',
     },
     {
-      q: 'Why do the full stack courses include AI?',
-      a: 'Employers now expect developers to build AI features, such as chat assistants and answers from documents, and to use AI coding tools while checking what they produce. Each course teaches both in its own stack.',
+      q: 'Why Do the Full Stack Courses Include AI?',
+      a: 'Employers Now Expect Developers to Build AI Features, Such as Chat Assistants and Answers from Documents, and to Use AI Coding Tools While Checking What They Produce. Each Course Teaches Both in Its Own Stack.',
     },
     {
-      q: 'Which certifications do the full stack courses lead to?',
-      a: 'MongoDB Associate Developer (MERN), Python Institute PCAP and GitHub Foundations (Python), Oracle Certified Professional: Java SE 21 Developer (Java), and IIBA ECBA and Scrum.org PSPO I (Business Analyst with GenAI). You register and pay for each exam with its issuer. AWS Certified Developer – Associate and Spring Certified Professional are later steps.',
+      q: 'Which Certifications Do the Full Stack Courses Lead To?',
+      a: 'MongoDB Associate Developer (MERN), Python Institute PCAP and GitHub Foundations (Python), Oracle Certified Professional: Java SE 21 Developer (Java), and IIBA ECBA and Scrum.org PSPO I (Business Analyst with GenAI). You Register and Pay for Each Exam with Its Issuer. AWS Certified Developer – Associate and Spring Certified Professional Are Later Steps.',
     },
     {
-      q: 'Python or Java full stack: which is better for freshers?',
-      a: 'Both suit freshers, and both courses start from the basics. Python is quicker to pick up and is also the main language of AI and data work. Java takes more practice but is widely used in large enterprise systems at banks, insurers and IT services firms. Choose by the kind of company you want to work for, or ask an advisor.',
+      q: 'Python or Java Full Stack: Which Is Better for Freshers?',
+      a: 'Both Suit Freshers, and Both Courses Start from the Basics. Python Is Quicker to Pick up and Is Also the Main Language of AI and Data Work. Java Takes More Practice but Is Widely Used in Large Enterprise Systems at Banks, Insurers and IT Services Firms. Choose by the Kind of Company You Want to Work for, or Ask an Advisor.',
     },
     {
-      q: 'Are there full stack developer jobs for freshers?',
-      a: 'Yes. Startups, product companies and IT services firms hire freshers as junior full stack, React, Java or Python developers. Deployed projects and a GitHub portfolio help a fresher stand out.',
+      q: 'Are There Full Stack Developer Jobs for Freshers?',
+      a: 'Yes. Startups, Product Companies and IT Services Firms Hire Freshers as Junior Full Stack, React, Java or Python Developers. Deployed Projects and a GitHub Portfolio Help a Fresher Stand Out.',
     },
     {
-      q: 'Is full stack development a good career?',
-      a: 'It can be. Full stack developers are hired at every level, from startups to large IT services firms, and can grow into senior engineer, tech lead or solution architect roles. Adding AI skills and deployment experience makes a stronger profile.',
+      q: 'Is Full Stack Development a Good Career?',
+      a: 'It Can Be. Full Stack Developers Are Hired at Every Level, from Startups to Large IT Services Firms, and Can Grow into Senior Engineer, Tech Lead or Solution Architect Roles. Adding AI Skills and Deployment Experience Makes a Stronger Profile.',
     },
     {
-      q: 'What is the salary of a full stack developer in Hyderabad?',
-      a: 'AmbitionBox lists ₹2 L to ₹14.5 L a year for full stack developers in Hyderabad, and ₹1.8 L to ₹15.4 L in India for 0 to 7 years of experience (November 2026). Pay depends on the company, skills and experience.',
+      q: 'What Is the Salary of a Full Stack Developer in Hyderabad?',
+      a: 'AmbitionBox Lists ₹2 L to ₹14.5 L a Year for Full Stack Developers in Hyderabad, and ₹1.8 L to ₹15.4 L in India for 0 to 7 Years of Experience (November 2026). Pay Depends on the Company, Skills and Experience.',
     },
     {
-      q: 'Why is Business Analyst with GenAI part of the Full Stack with AI track?',
-      a: 'It suits people who want to work on software projects without coding. Business analysts work alongside full stack developers, turning business needs into requirements and user stories that developers build.',
+      q: 'Why Is Business Analyst with GenAI Part of the Full Stack with AI Track?',
+      a: 'It Suits People Who Want to Work on Software Projects Without Coding. Business Analysts Work Alongside Full Stack Developers, Turning Business Needs into Requirements and User Stories That Developers Build.',
     },
     {
-      q: 'How many projects do the full stack courses include?',
-      a: 'Each course includes three real-world projects and a capstone. In the developer courses you deploy your apps, so employers can try them and see your code on GitHub.',
+      q: 'How Many Projects Do the Full Stack Courses Include?',
+      a: 'Each Course Includes Three Real-World Projects and a Capstone. In the Developer Courses You Deploy Your Apps, so Employers Can Try Them and See Your Code on GitHub.',
     },
     {
-      q: 'What are the full stack developer course fees in Hyderabad?',
-      a: 'Fees depend on the course and the batch. Call or WhatsApp +91 90100 09225 for the current fees, EMI options and the next batch dates. Advisors can also suggest batch timings that suit working professionals.',
+      q: 'What Are the Full Stack Developer Course Fees in Hyderabad?',
+      a: 'Fees Depend on the Course and the Batch. Call or WhatsApp +91 90100 09225 for the Current Fees, EMI Options and the Next Batch Dates. Advisors Can Also Suggest Batch Timings That Suit Working Professionals.',
     },
     {
-      q: 'Is there a full stack developer course in Hyderabad with placement support?',
-      a: 'Yes. Every course in this track includes resume and LinkedIn help, mock interviews and job referrals through ARA’s IT staffing clients and partner companies. Offers depend on your interview performance.',
+      q: 'Is There a Full Stack Developer Course in Hyderabad with Placement Support?',
+      a: 'Yes. Every Course in This Track Includes Resume and LinkedIn Help, Mock Interviews and Job Referrals Through ARA’s IT Staffing Clients and Partner Companies. Offers Depend on Your Interview Performance.',
     },
     {
-      q: 'How do I choose a full stack training institute in Hyderabad?',
-      a: 'Check that classes are live and recorded, that you build and deploy projects you can show employers, which certifications the course prepares you for, and exactly what the placement support includes. Ask for the full syllabus before you join: each ARA course page lists its modules, projects, certifications and roles.',
+      q: 'How Do I Choose a Full Stack Training Institute in Hyderabad?',
+      a: 'Check That Classes Are Live and Recorded, That You Build and Deploy Projects You Can Show Employers, Which Certifications the Course Prepares You for, and Exactly What the Placement Support Includes. Ask for the Full Syllabus Before You Join: Each ARA Course Page Lists Its Modules, Projects, Certifications and Roles.',
     },
   ],
   closing: {
-    title: 'Talk to a full stack course advisor',
+    title: 'Talk to a Full Stack Course Advisor',
     intro:
-      'Get a course recommendation for your goals, the current fees and the next batch dates. Call, WhatsApp or request a callback.',
+      'Get a Course Recommendation for Your Goals, the Current Fees and the Next Batch Dates. Call, WhatsApp or Request a Callback.',
   },
 };
 

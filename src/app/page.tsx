@@ -44,31 +44,31 @@ export default function HomePage() {
       {/* ── For businesses ── */}
       <AudienceBand
         id="for-businesses"
-        label="For businesses"
-        title="Hire the right people, faster"
+        label="For Businesses"
+        title="Hire the Right People, Faster"
         text={
           <>
-            Staffing for IT and non-IT roles:{' '}
+            Staffing for IT and Non-IT Roles:{' '}
             <Link href="/services/corp-to-corp/" className={INLINE_LINK}>
-              contract
+              Contract
             </Link>
             ,{' '}
             <Link href="/services/fulltime-staffing/" className={INLINE_LINK}>
-              permanent
+              Permanent
             </Link>
             ,{' '}
             <Link href="/services/rpo/" className={INLINE_LINK}>
-              outsourced
+              Outsourced
             </Link>{' '}
             and{' '}
             <Link href="/services/international-consulting/" className={INLINE_LINK}>
-              international
+              International
             </Link>
             .
           </>
         }
         href="/services/"
-        cta="Explore staffing services"
+        cta="Explore Staffing Services"
         icon={Building2}
       />
       <ServicesOverview />
@@ -78,11 +78,11 @@ export default function HomePage() {
       {/* ── For individuals ── */}
       <AudienceBand
         id="for-professionals"
-        label="For individuals"
-        title="Build the career companies hire for"
-        text="Six career tracks with real projects, interview preparation and placement assistance."
+        label="For Individuals"
+        title="Build the Career Companies Hire For"
+        text="Six Career Tracks with Real Projects, Interview Preparation and Placement Assistance."
         href="/training-placement/"
-        cta="Explore all programs"
+        cta="Explore All Programs"
         icon={GraduationCap}
       />
       <ProgramShowcase />

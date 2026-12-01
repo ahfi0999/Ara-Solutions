@@ -44,9 +44,9 @@ const SPOTLIGHT_EVERY_MS = 2800;
 /** A short coding label and its colours for the centre card. */
 function codingTag(coding: string) {
   if (/^no coding/i.test(coding))
-    return { text: 'No coding needed', className: 'bg-emerald-50 text-emerald-700' };
-  if (/required/i.test(coding)) return { text: 'Coding required', className: 'bg-amber-50 text-amber-800' };
-  return { text: 'Coding taught', className: 'bg-sky-50 text-sky-700' };
+    return { text: 'No Coding Needed', className: 'bg-emerald-50 text-emerald-700' };
+  if (/required/i.test(coding)) return { text: 'Coding Required', className: 'bg-amber-50 text-amber-800' };
+  return { text: 'Coding Taught', className: 'bg-sky-50 text-sky-700' };
 }
 
 /**
@@ -217,7 +217,7 @@ export function CourseMap({ name, logo, courses }: { name: string; logo?: string
                 </span>
                 {exams.length > 0 && (
                   <span className="mt-1 text-[10.5px] leading-snug text-muted xl:text-[11px]">
-                    Exam prep: {exams.join(' · ')}
+                    Exam Prep: {exams.join(' · ')}
                   </span>
                 )}
                 <span
@@ -533,7 +533,7 @@ export type FlowRow = {
   role: string;
 };
 
-const FLOW_STEPS = ['Your background', 'Your course', 'Exam to aim for', 'Your first role'];
+const FLOW_STEPS = ['Your Background', 'Your Course', 'Exam to Aim For', 'Your First Role'];
 const FLOW_COLUMNS = 'lg:grid-cols-[1fr_3.5rem_1.15fr_3.5rem_1fr_3.5rem_1fr]';
 
 /**
@@ -861,7 +861,7 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
               <span
                 className={cn('relative mt-0.5 block text-[12px]', selected ? 'text-white/60' : 'text-faint')}
               >
-                {course.exams.length} {course.exams.length === 1 ? 'exam' : 'exams'}
+                {course.exams.length} {course.exams.length === 1 ? 'Exam' : 'Exams'}
               </span>
             </motion.button>
           );
@@ -920,12 +920,12 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
                 variants={PANEL_ITEM}
                 className="relative mt-5 max-w-2xl text-[16px] leading-relaxed text-muted"
               >
-                <span className="font-medium text-ink">Best for: </span>
+                <span className="font-medium text-ink">Best For: </span>
                 {course.bestFor}
               </motion.p>
 
               <motion.p variants={PANEL_ITEM} className="mt-8 text-[13px] font-medium text-faint">
-                Exams it prepares you for
+                Exams It Prepares You For
               </motion.p>
               <motion.ul
                 variants={PANEL_LIST}
@@ -1004,7 +1004,7 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
               </motion.ul>
 
               <motion.p variants={PANEL_ITEM} className="mt-8 text-[13px] font-medium text-faint">
-                Top roles
+                Top Roles
               </motion.p>
               <motion.ul variants={PANEL_LIST} className="mt-3 flex flex-wrap gap-2">
                 {course.roles.map((role) => (
@@ -1021,7 +1021,7 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
 
               <motion.div variants={PANEL_ITEM} className="mt-9">
                 <ButtonLink href={`/training-placement/${course.slug}/`} arrow>
-                  View the {course.label} course
+                  View the {course.label} Course
                 </ButtonLink>
               </motion.div>
             </motion.div>

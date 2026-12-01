@@ -22,26 +22,26 @@ function optionsFor(pathname: string): OpenOptions {
     const program = slug ? getProgram(slug) : undefined;
     return program
       ? {
-          title: `Questions about the ${program.shortName} course?`,
+          title: `Questions About the ${program.shortName} Course?`,
           intro:
-            'Leave your details and an advisor will call you back about the syllabus, batches and placement support.',
+            'Leave Your Details and an Advisor Will Call You Back About the Syllabus, Batches and Placement Support.',
           interest: program.slug,
         }
       : {
-          title: 'Need help choosing a course?',
-          intro: 'Leave your details and an advisor will call you back to help you pick the right course.',
+          title: 'Need Help Choosing a Course?',
+          intro: 'Leave Your Details and an Advisor Will Call You Back to Help You Pick the Right Course.',
         };
   }
   if (section === 'services') {
     return {
-      title: 'Hiring? Tell us what you need',
-      intro: 'Leave your details and our staffing team will call you back.',
+      title: 'Hiring? Tell Us What You Need',
+      intro: 'Leave Your Details and Our Staffing Team Will Call You Back.',
       interest: (slug && getService(slug)?.slug) || undefined,
     };
   }
   return {
-    title: 'Can we help?',
-    intro: 'Leave your details and we will call you back, for hiring or for training.',
+    title: 'Can We Help?',
+    intro: 'Leave Your Details and We Will Call You Back, for Hiring or for Training.',
   };
 }
 

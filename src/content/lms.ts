@@ -9,37 +9,37 @@
 export const lmsFeatures = [
   {
     key: 'live',
-    title: 'Live classes on Zoom',
-    short: 'Live Zoom classes',
-    text: 'Live classes are scheduled for your batch, with your trainer.',
+    title: 'Live Classes on Zoom',
+    short: 'Live Zoom Classes',
+    text: 'Live Classes Are Scheduled for Your Batch, with Your Trainer.',
   },
   {
     key: 'recorded',
-    title: 'Every class recorded',
-    short: 'Every class recorded',
-    text: 'Missed a class? Each live class is recorded and added to your course to watch later.',
+    title: 'Every Class Recorded',
+    short: 'Every Class Recorded',
+    text: 'Missed a Class? Each Live Class Is Recorded and Added to Your Course to Watch Later.',
   },
   {
     key: 'progress',
-    title: 'Track your progress',
-    short: 'Progress tracking',
-    text: 'See how far you are through each program, lesson by lesson.',
+    title: 'Track Your Progress',
+    short: 'Progress Tracking',
+    text: 'See How Far You Are Through Each Program, Lesson by Lesson.',
   },
   {
     key: 'ai',
-    title: 'AI study helper',
-    short: 'AI study helper',
-    text: 'Ask questions while you study, right inside the platform.',
+    title: 'AI Study Helper',
+    short: 'AI Study Helper',
+    text: 'Ask Questions While You Study, Right Inside the Platform.',
   },
   {
     key: 'updates',
-    title: 'Trainer updates',
-    short: 'Trainer updates',
-    text: 'Announcements from your trainer for your batch, in one place.',
+    title: 'Trainer Updates',
+    short: 'Trainer Updates',
+    text: 'Announcements from Your Trainer for Your Batch, in One Place.',
   },
 ] as const;
 
 export type LmsFeatureKey = (typeof lmsFeatures)[number]['key'];
 
 export const lmsIntro =
-  'Every program runs on our own learning platform: join live classes, catch up on recordings and track your progress in one place.';
+  'Every Program Runs on Our Own Learning Platform: Join Live Classes, Catch up on Recordings and Track Your Progress in One Place.';
