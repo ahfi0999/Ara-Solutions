@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react';
 import { Container, SectionHeading } from '@/components/ui/Section';
 import { LinkedText } from '@/components/ui/LinkedText';
+import { FaqClassroom } from '@/components/home/FaqClassroom';
 
 /** Accessible FAQ built on native <details>, so it works without JavaScript. */
 export function FaqList({ items }: { items: readonly { q: string; a: string }[] }) {
@@ -23,27 +24,45 @@ export function FaqList({ items }: { items: readonly { q: string; a: string }[] 
   );
 }
 
+/** FAQ section. `classroom`: the questions beside a chalkboard where a teacher shows each answer (FaqClassroom). */
 export function Faq({
   items,
   title,
+  classroom = false,
 }: {
   items: readonly { q: string; a: string }[];
   title?: React.ReactNode;
+  classroom?: boolean;
 }) {
+  const heading = (
+    <SectionHeading
+      eyebrow="FAQ"
+      title={
+        title ?? (
+          <>
+            Questions, <em>Answered.</em>
+          </>
+        )
+      }
+      intro="Can't Find What You're Looking for? Call or WhatsApp Us and We'll Help."
+    />
+  );
+  if (classroom) {
+    return (
+      <section id="faq" className="py-20 sm:py-28">
+        <Container>
+          {heading}
+          <div className="mt-12">
+            <FaqClassroom items={items} />
+          </div>
+        </Container>
+      </section>
+    );
+  }
   return (
     <section id="faq" className="py-20 sm:py-28">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHeading
-          eyebrow="FAQ"
-          title={
-            title ?? (
-              <>
-                Questions, <em>Answered.</em>
-              </>
-            )
-          }
-          intro="Can't Find What You're Looking for? Call or WhatsApp Us and We'll Help."
-        />
+        {heading}
         <FaqList items={items} />
       </Container>
     </section>

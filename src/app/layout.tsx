@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif, Kalam } from 'next/font/google';
 import { site } from '@/content/site';
 import { homeSeo } from '@/content/seo';
 import { EnquiryProvider } from '@/components/enquiry/EnquiryProvider';
@@ -22,6 +22,14 @@ const instrument = Instrument_Serif({
   style: ['normal', 'italic'],
   variable: '--font-instrument',
   display: 'swap',
+});
+// Handwriting for the FAQ chalkboard. Not preloaded: the browser fetches it only on pages that use it.
+const kalam = Kalam({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-kalam',
+  display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -94,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${instrument.variable} ${kalam.variable}`}
     >
       <body className="font-sans">
         <script
