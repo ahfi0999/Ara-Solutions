@@ -1,9 +1,11 @@
 import { ASSISTANT_PROMPT } from '@/content/assistant';
+import { saveChatTurn } from '@/lib/chat-log';
 
 /**
  * "Ask ARA" chat endpoint. Works with any OpenAI-compatible Chat Completions API
  * (Groq, OpenAI, Anthropic, ...). Configure with AI_BASE_URL, AI_API_KEY and AI_MODEL
- * (see .env.example). The key stays on the server and is never sent to the browser.
+ * (see .env.example). The key stays on the server and is never sent to the browser. Each question and its
+ * answer are saved to the Chats tab of the Google Sheet once the answer is complete (see lib/chat-log).
  */
 
 // Always run on request (never cached at build time): it depends on secret environment settings.
@@ -18,7 +20,8 @@ const config = () => ({
   apiKey: process.env.AI_API_KEY || '',
   model: process.env.AI_MODEL || '',
 });
-const isConfigured = ({ baseUrl, apiKey, model }: ReturnType<typeof config>) => Boolean(baseUrl && apiKey && model);
+const isConfigured = ({ baseUrl, apiKey, model }: ReturnType<typeof config>) =>
+  Boolean(baseUrl && apiKey && model);
 
 // Best-effort, in-memory rate limit (per server instance) to stop abuse running up API costs.
 const hits = new Map<string, number[]>();
@@ -50,7 +53,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { messages?: unknown };
+  let body: { messages?: unknown; chatId?: unknown; page?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -66,6 +69,10 @@ export async function POST(request: Request) {
   if (messages.length === 0 || messages.at(-1)?.role !== 'user') {
     return Response.json({ error: 'Please Type a Question.' }, { status: 400 });
   }
+  // For the saved chat: which conversation this is (made by the browser) and the page it was asked on.
+  const chatId = typeof body.chatId === 'string' && /^[\w-]{8,64}$/.test(body.chatId) ? body.chatId : '';
+  const page = typeof body.page === 'string' && body.page.startsWith('/') ? body.page.slice(0, 300) : '';
+  const question = messages[messages.length - 1].content;
 
   let upstream: Response;
   try {
@@ -94,28 +101,43 @@ export async function POST(request: Request) {
     return Response.json({ error: 'The Assistant Is Unavailable Right Now.' }, { status: 502 });
   }
 
-  // Convert the provider's server-sent events into a plain text stream for the browser.
+  // Convert the provider's server-sent events into a plain text stream for the browser, keeping the answer.
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = '';
+  let answer = '';
+  const readLine = (line: string, controller: TransformStreamDefaultController<Uint8Array>) => {
+    const data = line.trim();
+    if (!data.startsWith('data:')) return;
+    const payload = data.slice(5).trim();
+    if (payload === '[DONE]') return;
+    try {
+      const text = JSON.parse(payload).choices?.[0]?.delta?.content;
+      if (text) {
+        answer += text;
+        controller.enqueue(encoder.encode(text));
+      }
+    } catch {
+      // Ignore keep-alive or partial lines.
+    }
+  };
   const stream = upstream.body.pipeThrough(
-    new TransformStream({
-      transform(chunk: Uint8Array, controller) {
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
         buffer += decoder.decode(chunk, { stream: true });
         const lines = buffer.split('\n');
         buffer = lines.pop() ?? '';
-        for (const line of lines) {
-          const data = line.trim();
-          if (!data.startsWith('data:')) continue;
-          const payload = data.slice(5).trim();
-          if (payload === '[DONE]') continue;
-          try {
-            const text = JSON.parse(payload).choices?.[0]?.delta?.content;
-            if (text) controller.enqueue(encoder.encode(text));
-          } catch {
-            // Ignore keep-alive or partial lines.
-          }
-        }
+        for (const line of lines) readLine(line, controller);
+      },
+      // The answer is complete: save the question and answer before the stream closes (a server may be paused
+      // once its response ends). A failed save is logged and never affects the visitor's chat.
+      async flush(controller) {
+        buffer += decoder.decode();
+        if (buffer) readLine(buffer, controller);
+        if (!answer.trim()) return;
+        await saveChatTurn({ chatId, page, question, answer }).catch((error: Error) =>
+          console.error('[ask-ara] could not save the chat:', error.message),
+        );
       },
     }),
   );

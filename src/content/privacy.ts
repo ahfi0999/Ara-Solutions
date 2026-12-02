@@ -9,7 +9,8 @@ import { site } from './site';
  * Facts the client still has to supply are left out rather than guessed (see the document's "Confirm before
  * publishing" list): registered office address and CIN, the grievance contact's name, response times, retention
  * periods, office hours, and whether advertising tags are used. Add them here when they arrive.
- * Ask ARA's provider (Groq) is taken from the site's settings; check it if the provider changes.
+ * Ask ARA's provider (Groq) is taken from the site's settings; check it if the provider changes. Ask ARA
+ * chats are saved to the Google Sheet and kept for CHAT_KEEP_MONTHS (lib/chat-log): change both together.
  *
  * Text supports **bold** and [links](https://example.com); table cells too.
  */
@@ -37,7 +38,7 @@ const privacyEmail = `[${site.email}](${site.emailHref}?subject=Privacy%20Reques
 export const privacyRequestHref = `${site.emailHref}?subject=Privacy%20Request`;
 
 export const privacy: Privacy = {
-  updated: '27 November 2026',
+  updated: '2 December 2026',
   intro:
     'This Notice Explains What Personal Information ARA Solutions Collects, Why We Collect It, Who Sees It, How Long We Keep It, and What You Can Do About It. It Applies to arasolutions.in and to the Training, Placement and Staffing Work We Do Through It, on the Phone, on WhatsApp and by Email.',
   glance: [
@@ -121,9 +122,9 @@ export const privacy: Privacy = {
               'Our Counsellors and Recruiters Handling Your Enquiry',
             ],
             [
-              '**Ask ARA Assistant:** The Questions You Type',
-              'To Produce an Answer',
-              'Our AI Provider, Groq. We Do Not Store These Conversations on Our Servers',
+              '**Ask ARA Assistant:** The Questions You Type, the Answers, the Page You Asked from and, If You Choose to Share It, Your Phone Number',
+              'To Produce an Answer, Call You Back If You Ask Us To, and Improve Our Answers',
+              'Our AI Provider, Groq, Which Writes the Answers, and Our Counsellors and Recruiters, Who Read Saved Chats',
             ],
             [
               '**Candidates:** CV, Contact Details, Experience, Qualifications, Skills, LinkedIn Profile If You Share It, and Notes from Our Conversations with You',
@@ -157,7 +158,7 @@ export const privacy: Privacy = {
         },
         {
           kind: 'text',
-          text: '**Ask ARA.** Ask ARA Is an AI Assistant. What You Type Is Passed to Our AI Provider so It Can Write a Reply. We Do Not Keep the Conversation on Our Servers. Because the Provider Handles It Under Its Own Terms, Please Do Not Type Personal Details, Such as Your Phone Number or CV, into the Chat. Use the Enquiry Form for That.',
+          text: '**Ask ARA.** Ask ARA Is an AI Assistant. What You Type Is Passed to Our AI Provider so It Can Write a Reply. We Save Each Chat (Your Questions, the Answers and the Page You Asked from) in Our Google Sheet so Our Team Can Follow up and Improve Ask ARA, and We Delete It After 6 Months. If You Would Like a Call Back, You Can Share Your Phone Number in the Chat. Please Do Not Type Other Personal Details, Such as Your CV, Bank Details or ID Numbers.',
         },
       ],
     },
@@ -220,7 +221,7 @@ export const privacy: Privacy = {
             'Replying to Your Enquiry and Contacting You by Phone, WhatsApp or Email About It;',
             'Running Training and Placement, and Delivering Staffing, Recruitment and Consulting Services;',
             'Considering Candidates for Roles and Putting Them Forward;',
-            'Answering Your Questions in Ask ARA;',
+            'Answering Your Questions in Ask ARA, and Calling You Back When You Ask Us To;',
             'Measuring and Improving the Website and Our Marketing;',
             'Keeping Our Systems Secure and Preventing Spam and Abuse;',
             'Meeting Our Legal Obligations and Protecting Our Legal Rights.',
@@ -318,7 +319,10 @@ export const privacy: Privacy = {
               'Only as Long as We Need Them to Keep the Site Secure and Fix Problems',
             ],
             ['Analytics Data', 'As Set in Our Google Analytics Account'],
-            ['Ask ARA Conversations', 'Not Stored by Us. Held by the AI Provider Under Its Own Terms'],
+            [
+              'Ask ARA Chats',
+              'Up to 6 Months, Then Deleted. Our AI Provider Also Handles Them Under Its Own Terms',
+            ],
             ['Records We Must Keep by Law, Such as Accounts', 'For the Period the Law Requires'],
           ],
         },
