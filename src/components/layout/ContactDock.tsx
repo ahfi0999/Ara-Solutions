@@ -241,7 +241,7 @@ function ChatPanel({
           </button>
         </form>
         <p className="mt-2 text-center text-[11px] text-faint">
-          AI Can Make Mistakes. Please Do Not Type Personal Details.{' '}
+          AI Can Make Mistakes. Chats Are Saved so Our Team Can Help You Better.{' '}
           <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
             Privacy Notice
           </a>
@@ -274,6 +274,8 @@ export function ContactDock() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [draft, setDraft] = useState('');
+  // Groups this visit's questions in the saved chat log (see lib/chat-log). Made on the first question.
+  const chatId = useRef('');
 
   // Only show the assistant when an AI provider is configured on the server.
   useEffect(() => {
@@ -301,6 +303,12 @@ export function ContactDock() {
 
   const send = async (text: string) => {
     const history: Message[] = [...messages, { role: 'user', content: text }];
+    if (!chatId.current) {
+      chatId.current =
+        typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
     setMessages(history);
     setOpen(true);
     setPending(true);
@@ -309,7 +317,7 @@ export function ContactDock() {
       const response = await fetch('/api/chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, chatId: chatId.current, page: pathname }),
       });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
