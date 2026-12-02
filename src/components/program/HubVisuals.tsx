@@ -15,12 +15,12 @@ import {
   Terminal,
   TrendingUp,
 } from 'lucide-react';
-import { AnimatePresence, motion, useAnimate, useInView } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { EASE, revealTo, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
 import { ButtonLink } from '@/components/ui/Button';
 import { LinkedText } from '@/components/ui/LinkedText';
 import { cn } from '@/lib/cn';
-import { KidFigure, type WalkerMode } from '@/components/motion/KidFigure';
+import { PathWalker } from '@/components/motion/PathWalker';
 
 /*
  * Animated pieces of the track overview pages (e.g. /training-placement/servicenow-courses/). Each one plays once
@@ -305,7 +305,8 @@ export function PathSteps({ steps }: { steps: { stage: string; roles: string }[]
           transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
         />
       </span>
-      <PathWalker />
+      {/* Our candidate walks the line on wide screens and hops onto each number (hidden on phones, no line). */}
+      <PathWalker className="absolute left-[16%] right-[16%] top-7 hidden h-0.5 md:block" />
       {steps.map((step, index) => (
         <motion.li
           key={step.stage}
@@ -346,94 +347,6 @@ export function PathSteps({ steps }: { steps: { stage: string; roles: string }[]
         </motion.li>
       ))}
     </ol>
-  );
-}
-
-/**
- * A small figure that walks the career path on wide screens. It hops onto each step number and changes as it
- * goes: a backpack at 1 (start), a laptop bag at 2 (grow), a crown and a wave at 3 (lead), then starts again.
- * Drawn in code, no image. With reduced motion it stands still on step 3; on phones (no line) it is hidden.
- */
-function PathWalker() {
-  const reduce = useReducedMotionSafe();
-  const [scope, animate] = useAnimate<HTMLSpanElement>();
-  // Starts each time the path scrolls into view (down or back up) and stops once it is off screen.
-  const seen = useReplayInView(scope, { margin: '0px 0px -12% 0px' });
-  const [stage, setStage] = useState(0);
-  const [mode, setMode] = useState<WalkerMode>('still');
-
-  useEffect(() => {
-    if (!seen || reduce) return;
-    let live = true;
-    const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-    (async () => {
-      animate('.walker-body', { x: 0, y: -28 }, { duration: 0 });
-      await pause(1900); // let the line draw first
-      while (live) {
-        setStage(0);
-        animate('.walker-track', { x: '0%' }, { duration: 0 });
-        await animate('.walker-body', { opacity: 1 }, { duration: 0.4 });
-        for (const [to, next] of [
-          ['50%', 1],
-          ['100%', 2],
-        ] as const) {
-          await pause(800);
-          if (!live) return;
-          // Hop down off the number, walk to the next one, hop up onto it.
-          await animate(
-            '.walker-body',
-            { x: [0, 20, 40], y: [-28, -34, 0] },
-            {
-              duration: 0.45,
-              ease: ['easeOut', 'easeIn'],
-            },
-          );
-          setMode('walking');
-          await Promise.all([
-            animate('.walker-track', { x: to }, { duration: 2.4, ease: 'linear' }),
-            animate('.walker-body', { x: -40 }, { duration: 2.4, ease: 'linear' }),
-          ]);
-          setMode('still');
-          await animate(
-            '.walker-body',
-            { x: [-40, -20, 0], y: [0, -36, -28] },
-            {
-              duration: 0.45,
-              ease: ['easeOut', 'easeIn'],
-            },
-          );
-          setStage(next);
-        }
-        setMode('waving');
-        await pause(2000);
-        setMode('still');
-        await animate('.walker-body', { opacity: 0 }, { duration: 0.4 });
-        await pause(700);
-      }
-    })();
-    return () => {
-      live = false;
-    };
-  }, [seen, reduce, animate]);
-
-  return (
-    <span
-      ref={scope}
-      aria-hidden
-      className="pointer-events-none absolute left-[16%] right-[16%] top-7 z-20 hidden h-0.5 md:block"
-    >
-      <span
-        className="walker-track absolute inset-x-0 top-0 block h-0"
-        style={reduce ? { transform: 'translateX(100%)' } : undefined}
-      >
-        <span
-          className="walker-body absolute bottom-0 left-0 -ml-3 block"
-          style={reduce ? { transform: 'translateY(-28px)' } : { opacity: 0 }}
-        >
-          <KidFigure stage={reduce ? 2 : stage} mode={reduce ? 'still' : mode} />
-        </span>
-      </span>
-    </span>
   );
 }
 
