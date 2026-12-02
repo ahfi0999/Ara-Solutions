@@ -7,11 +7,11 @@ export type PageSeo = { title: string; description: string };
 
 const pages: Record<string, PageSeo> = {
   '/': {
-    // Title and description from the client (Nov 2026). The description is the client's full sentence (207
-    // characters) on purpose: Google shows about the first 160 and cuts the rest.
+    // Title from the client (Nov 2026), description from the client ("about ARA", 2 Dec 2026). The description
+    // is the client's full text on purpose: Google shows about the first 160 characters and cuts the rest.
     title: 'Staffing, Training & Placement in Hyderabad',
     description:
-      'ARA Solutions Connects Growing Businesses with the Right Talent While Helping Aspiring Professionals Build in-Demand Technology Skills Through Practical Training, Hands-on Learning, and Placement Assistance.',
+      'ARA Solutions Connects Growing Businesses with the Right Talent and Helps Aspiring Professionals Build in-Demand Technology Skills. Our Hands-on Training Covers ServiceNow, Salesforce, Workday, AI and Data, Full Stack Development and Cybersecurity, with Real Projects, Exam Preparation, Resume Support, Mock Interviews and Placement Assistance.',
   },
   '/services/': {
     title: 'IT & Non-IT Staffing Services in Hyderabad',

@@ -93,10 +93,20 @@ export function TrainingPillars() {
   );
 }
 
-/** Training figures: real numbers only (from ARA's original website and the program list). */
-const CAREER_FIGURES: Stat[] = [
-  ...stats.filter((stat) => /placed|experience/i.test(stat.label)),
-  { value: allPrograms.length, suffix: '', label: 'Career-Focused Courses' },
+/**
+ * Training figures: real numbers only (from ARA's original website and the program list), each with the
+ * client's line under it (2 Dec 2026).
+ */
+const statFor = (pattern: RegExp) => stats.find((stat) => pattern.test(stat.label))!;
+const CAREER_FIGURES: (Stat & { note: string })[] = [
+  { ...statFor(/experience/i), note: 'Behind Every ARA Course and Every Placement' },
+  { ...statFor(/placed/i), note: 'Across ServiceNow, Salesforce, Workday, AI & Data and Full Stack' },
+  {
+    value: allPrograms.length,
+    suffix: '',
+    label: 'Career-Focused Courses',
+    note: 'Six Tracks: ServiceNow, Salesforce, Workday, AI & Data, Full Stack and Cybersecurity',
+  },
 ];
 
 /** Results for both audiences, side by side: hiring case studies and careers built. */
@@ -169,7 +179,10 @@ export function ResultsSplit() {
                     <span className="shrink-0 text-[2rem] font-semibold tracking-tight sm:w-56 sm:text-4xl">
                       {figure.text ?? <CountUp value={figure.value} suffix={figure.suffix} />}
                     </span>
-                    <span className="font-medium">{figure.label}</span>
+                    <span>
+                      <span className="block font-medium">{figure.label}</span>
+                      <span className="mt-0.5 block text-[14px] text-white/70">{figure.note}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
