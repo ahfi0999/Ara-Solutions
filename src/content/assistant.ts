@@ -12,7 +12,7 @@ import { lmsFeatures } from './lms';
  */
 const COMPANY_NOTES = `
 - ARA Solutions is a recruitment, technology training and IT consulting company based in ${site.address.city},
-  ${site.address.region}. Founded in 2022 by industry veterans, with 2 decades in the IT industry, 1,000+ professionals
+  ${site.address.region}. Founded in 2022 by industry veterans, with 3 decades in the IT industry, 1,000+ professionals
   placed and 10,000+ screened talent profiles. Clients in India, the USA and the UK, with recruitment across Europe.
   Tagline: "${site.tagline}".
 - Core capabilities: ${capabilities.map((item) => `${item.title} (${item.text.replace(/\.$/, '')})`).join('; ')}.

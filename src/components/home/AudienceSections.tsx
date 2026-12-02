@@ -85,7 +85,7 @@ export function TrainingPillars() {
             Explore All Programs
           </ButtonLink>
           <p className="text-white/60">
-            Built on 2 Decades in the IT Industry and 1,000+ Professionals Placed.
+            Built on 3 Decades in the IT Industry and 1,000+ Professionals Placed.
           </p>
         </div>
       </Container>

@@ -69,7 +69,7 @@ export const journey = [
   },
   {
     title: 'Placement Assistance',
-    text: 'Our Team Helps Connect You with Hiring Opportunities, Drawing on 2 Decades in the IT Industry.',
+    text: 'Our Team Helps Connect You with Hiring Opportunities, Drawing on 3 Decades in the IT Industry.',
   },
 ] as const;
 
@@ -249,7 +249,7 @@ export const trainingPillars = [
   },
   {
     title: 'Placement Assistance',
-    text: 'Our Team Connects You with Hiring Opportunities, Drawing on 2 Decades in the IT Industry.',
+    text: 'Our Team Connects You with Hiring Opportunities, Drawing on 3 Decades in the IT Industry.',
   },
   {
     title: 'Our Own Learning Platform',
