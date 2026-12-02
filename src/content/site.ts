@@ -64,6 +64,35 @@ export const stats: readonly Stat[] = [
   { value: 48, suffix: ' Hrs', label: 'To a Targeted Shortlist' },
 ];
 
+/**
+ * The homepage hero's strip: three figures for staffing and three for training, side by side. The training side
+ * has no figures from the client yet, so it names what every program includes (claims the site already makes).
+ * "1,000+ Professionals Placed" waits until the client says whether it counts staffing or training placements.
+ */
+export type StatGroup = { key: 'staffing' | 'training'; title: string; stats: readonly Stat[] };
+
+export const heroStatGroups: readonly StatGroup[] = [
+  {
+    key: 'staffing',
+    title: 'Staffing',
+    stats: [
+      { value: 10000, suffix: '+', label: 'Screened Talent Profiles' },
+      { value: 48, suffix: ' Hrs', label: 'To a Targeted Shortlist' },
+      { value: 20, suffix: '+', text: '2 Decades', label: "Our Founders' IT Experience" },
+    ],
+  },
+  {
+    key: 'training',
+    title: 'Training & Placement',
+    stats: [
+      // A non-breaking hyphen (‑), so a narrow screen never splits it as "In-" / "Class".
+      { value: 0, suffix: '', text: 'Live Classes', label: 'Online or In‑Class in Hyderabad' },
+      { value: 0, suffix: '', text: 'Real Projects', label: 'Hands-on in Every Program' },
+      { value: 0, suffix: '', text: 'Placement', label: 'Assistance and Mock Interviews' },
+    ],
+  },
+];
+
 /** A phone line: the number as shown, its tel: link and its WhatsApp number. */
 export type ContactLine = { phone: string; phoneHref: string; whatsapp: string };
 
