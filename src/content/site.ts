@@ -45,7 +45,7 @@ export const site = {
 } as const;
 
 /**
- * Headline numbers: years from the client (the founders' 2 decades in the IT industry, Nov 2026; ARA itself was
+ * Headline numbers: years from the client (the founders' 3 decades in the IT industry, Dec 2026, up from 2 in Nov; ARA itself was
  * founded in 2022, so the label says whose experience it is), placements from ARA's
  * original website, screened profiles and shortlist time from ARA's pitch deck.
  */
@@ -58,7 +58,7 @@ export type Stat = {
 };
 
 export const stats: readonly Stat[] = [
-  { value: 20, suffix: '+', text: '2 Decades', label: "Our Founders' IT Experience" },
+  { value: 30, suffix: '+', text: '3 Decades', label: "Our Founders' IT Experience" },
   { value: 10000, suffix: '+', label: 'Screened Talent Profiles' },
   { value: 1000, suffix: '+', label: 'Professionals Placed' },
   { value: 48, suffix: ' Hrs', label: 'To a Targeted Shortlist' },
@@ -78,7 +78,7 @@ export const heroStatGroups: readonly StatGroup[] = [
     stats: [
       { value: 10000, suffix: '+', label: 'Screened Talent Profiles' },
       { value: 48, suffix: ' Hrs', label: 'To a Targeted Shortlist' },
-      { value: 20, suffix: '+', text: '2 Decades', label: "Our Founders' IT Experience" },
+      { value: 30, suffix: '+', text: '3 Decades', label: "Our Founders' IT Experience" },
     ],
   },
   {

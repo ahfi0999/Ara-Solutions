@@ -37,7 +37,7 @@ export default async function Image() {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 16 }}>
-        {['2 Decades in IT', '1,000+ Professionals Placed', 'Placement Assistance'].map((item) => (
+        {['3 Decades in IT', '1,000+ Professionals Placed', 'Placement Assistance'].map((item) => (
           <div
             key={item}
             style={{
