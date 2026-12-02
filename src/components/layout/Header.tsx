@@ -76,14 +76,17 @@ function NavItemIcon({ item, dark = false }: { item: NavItem; dark?: boolean }) 
   );
 }
 
-/** The red line under the menu names; it slides to whichever menu is open, hovered or current. */
-function NavUnderline() {
+/**
+ * The see-through red pill behind the menu names; it slides to whichever menu is open, hovered or current. The
+ * names sit above it (they are `relative` and come after it).
+ */
+function NavPill() {
   return (
     <motion.span
-      layoutId="nav-underline"
-      data-nav-underline
+      layoutId="nav-pill"
+      data-nav-pill
       aria-hidden
-      className="pointer-events-none absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-brand"
+      className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(135deg,rgb(229_35_45/0.55),rgb(200_26_35/0.38))] shadow-[0_6px_18px_-8px_rgb(229_35_45/0.9),inset_0_1px_0_rgb(255_255_255/0.12)] ring-1 ring-inset ring-brand/70"
       transition={{ type: 'spring', stiffness: 520, damping: 42 }}
     />
   );
@@ -273,14 +276,14 @@ function Dropdown({
   group,
   open,
   active,
-  underline,
+  pill,
   onOpen,
   onClose,
 }: {
   group: NavGroup;
   open: boolean;
   active: boolean;
-  underline: boolean;
+  pill: boolean;
   onOpen: () => void;
   onClose: () => void;
 }) {
@@ -300,11 +303,11 @@ function Dropdown({
       {group.href ? (
         // The label opens the overview page; the arrow opens the dropdown (touch screens, keyboard).
         <div className="relative flex items-center">
-          {underline && <NavUnderline />}
+          {pill && <NavPill />}
           <Link
             href={group.href}
             className={cn(
-              'rounded-full py-2 pl-3.5 pr-0.5 text-[15px] transition-colors',
+              'relative rounded-full py-2 pl-3.5 pr-0.5 text-[15px] transition-colors',
               active || open ? 'text-white' : 'text-white/70 hover:text-white',
             )}
           >
@@ -317,7 +320,7 @@ function Dropdown({
             aria-label={`Show ${group.label} menu`}
             onClick={() => (open ? onClose() : onOpen())}
             className={cn(
-              'mr-1 flex size-7 items-center justify-center rounded-full transition-colors',
+              'relative mr-1 flex size-7 items-center justify-center rounded-full transition-colors',
               active || open ? 'text-white' : 'text-white/70 hover:text-white',
             )}
           >
@@ -326,14 +329,14 @@ function Dropdown({
         </div>
       ) : (
         <div className="relative">
-          {underline && <NavUnderline />}
+          {pill && <NavPill />}
           <button
             type="button"
             aria-expanded={open}
             aria-controls={id}
             onClick={() => (open ? onClose() : onOpen())}
             className={cn(
-              'flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] transition-colors',
+              'relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] transition-colors',
               active || open ? 'text-white' : 'text-white/70 hover:text-white',
             )}
           >
@@ -407,11 +410,11 @@ export function Header() {
     if (!menuOpen) setOpenTrack(undefined);
   }, [menuOpen]);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
-  // The red underline sits under the open menu, else the hovered link, else the section you are in.
+  // The pill sits behind the open menu, else the hovered link, else the section you are in.
   const currentEntry = navigation.find((entry) =>
     isGroup(entry) ? pathname.startsWith(entry.match) : pathname === normalise(entry.href),
   );
-  const underlineAt = openGroup ?? hoveredLink ?? currentEntry?.label ?? null;
+  const pillAt = openGroup ?? hoveredLink ?? currentEntry?.label ?? null;
   const [hidden, setHidden] = useState(false);
   const headerHidden = hidden && !menuOpen && !openGroup;
 
@@ -508,7 +511,7 @@ export function Header() {
                 group={entry}
                 open={openGroup === entry.label}
                 active={pathname.startsWith(entry.match)}
-                underline={underlineAt === entry.label}
+                pill={pillAt === entry.label}
                 onOpen={() => setOpenGroup(entry.label)}
                 onClose={() => setOpenGroup((current) => (current === entry.label ? null : current))}
               />
@@ -519,12 +522,12 @@ export function Header() {
                 onMouseEnter={() => setHoveredLink(entry.label)}
                 onMouseLeave={() => setHoveredLink(null)}
               >
-                {underlineAt === entry.label && <NavUnderline />}
+                {pillAt === entry.label && <NavPill />}
                 <Link
                   href={entry.href}
                   aria-current={pathname === normalise(entry.href) ? 'page' : undefined}
                   className={cn(
-                    'rounded-full px-3.5 py-2 text-[15px] transition-colors',
+                    'relative block rounded-full px-3.5 py-2 text-[15px] transition-colors',
                     pathname === normalise(entry.href) ? 'text-white' : 'text-white/70 hover:text-white',
                   )}
                 >
