@@ -77,6 +77,7 @@ export function Journey({
       <Container className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
+            align="left"
             eyebrow={eyebrow}
             title={
               <>

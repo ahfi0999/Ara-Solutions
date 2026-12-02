@@ -1,44 +1,60 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { HeadingReveal } from '@/components/motion/HeadingReveal';
+import { headingLabel, waveAccents } from './WaveAccent';
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn('mx-auto w-full max-w-page px-5 sm:px-8', className)}>{children}</div>;
 }
 
-/** Small uppercase label above section titles. */
+/**
+ * Small uppercase label above section titles, after a short line (and between two lines when `centred`). Inside a
+ * section heading the lines draw out from the label as the heading appears (`.eyebrow-line` in globals.css).
+ */
 export function Eyebrow({
   children,
   tone = 'light',
+  centred = false,
   className,
 }: {
   children: ReactNode;
   tone?: 'light' | 'dark';
+  centred?: boolean;
   className?: string;
 }) {
+  const line = cn(
+    'eyebrow-line h-px shrink-0',
+    centred ? 'w-10' : 'w-6',
+    tone === 'dark' ? 'bg-brand-300/70' : 'bg-brand/70',
+  );
   return (
     <p
       className={cn(
-        'inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.18em]',
+        'inline-flex items-center font-mono text-[12px] font-medium uppercase tracking-[0.18em]',
+        centred ? 'gap-3' : 'gap-2',
         tone === 'dark' ? 'text-brand-300' : 'text-brand',
+        centred && 'justify-center',
         className,
       )}
     >
-      <span aria-hidden className={cn('h-px w-6', tone === 'dark' ? 'bg-brand-300/70' : 'bg-brand/70')} />
+      <span aria-hidden className={cn(line, 'origin-right')} />
       {children}
+      {centred && <span aria-hidden className={cn(line, 'origin-left')} />}
     </p>
   );
 }
 
 /**
  * Section heading. Wrap words in <em> inside `title` to set them in the italic serif accent,
- * e.g. title={<>Learn the skills <em>companies hire for</em></>}.
+ * e.g. title={<>Learn the skills <em>companies hire for</em></>}. Centred by default, with the intro justified
+ * (from tablet width up); use `align="left"` where the heading shares a row with a button or sits in a column
+ * beside other content.
  */
 export function SectionHeading({
   eyebrow,
   title,
   intro,
-  align = 'left',
+  align = 'center',
   tone = 'light',
   className,
   as: Tag = 'h2',
@@ -52,13 +68,12 @@ export function SectionHeading({
   as?: 'h1' | 'h2';
 }) {
   const dark = tone === 'dark';
+  const centred = align === 'center';
   return (
-    <HeadingReveal
-      className={cn(align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}
-    >
+    <HeadingReveal className={cn(centred ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}>
       {[
         eyebrow ? (
-          <Eyebrow key="eyebrow" tone={tone} className={align === 'center' ? 'justify-center' : undefined}>
+          <Eyebrow key="eyebrow" tone={tone} centred={centred}>
             {eyebrow}
           </Eyebrow>
         ) : null,
@@ -68,15 +83,21 @@ export function SectionHeading({
             'mt-4 text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl',
             '[&_em]:font-serif [&_em]:font-normal [&_em]:italic [&_em]:tracking-[-0.01em]',
             dark ? 'text-white [&_em]:text-brand-300' : 'text-text [&_em]:text-brand',
+            // The italic accent's letters wave while the heading is on screen (see WaveAccent).
+            'accent-wave',
           )}
+          aria-label={headingLabel(title)}
         >
-          {title}
+          {waveAccents(title)}
         </Tag>,
         intro ? (
           <p
             key="intro"
             className={cn(
-              'mt-5 text-pretty text-base leading-relaxed sm:text-lg',
+              // Justified from tablet width up (the last line follows the heading). On phones the lines are too short
+              // to justify without wide gaps, so the intro follows the heading there.
+              'mt-5 text-pretty text-base leading-relaxed sm:text-justify sm:text-lg',
+              centred && 'sm:[text-align-last:center]',
               dark ? 'text-white/65' : 'text-muted',
             )}
           >

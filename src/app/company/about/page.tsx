@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowUpRight,
   Check,
   Ear,
   GraduationCap,
@@ -38,6 +37,8 @@ import { Testimonials } from '@/components/home/Testimonials';
 import { Figure } from '@/components/motion/primitives';
 import { Faq } from '@/components/home/Faq';
 import { ClosingCta } from '@/components/home/ClosingCta';
+import { CardButton } from '@/components/ui/CardButton';
+import { CardNumber } from '@/components/motion/CardNumber';
 
 export const metadata: Metadata = {
   title: { absolute: about.seo.title },
@@ -53,7 +54,6 @@ export const metadata: Metadata = {
 
 const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const trackWord = NUMBER_WORDS[tracks.length] ?? String(tracks.length);
-const courseCount = `${allPrograms.length} Courses in ${trackWord} Tracks`;
 
 /** The page's figures: the founders' experience as the document words it, then ARA's other headline numbers. */
 const FIGURES = [
@@ -136,6 +136,7 @@ export default function AboutPage() {
       <section className="py-20 sm:py-28">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <SectionHeading
+            align="left"
             eyebrow="Who we are"
             title={
               <>
@@ -184,10 +185,7 @@ export default function AboutPage() {
                         <span className="block font-semibold tracking-tight">{service.name}</span>{' '}
                         <span className="mt-0.5 block text-[15px] text-white/60">{service.text}</span>
                       </span>
-                      <ArrowUpRight
-                        aria-hidden
-                        className="mt-0.5 size-5 shrink-0 text-white/40 transition-colors group-hover:text-white"
-                      />
+                      <CardButton seed={service.slug}>View Service</CardButton>
                     </Link>
                   </li>
                 ))}
@@ -223,7 +221,7 @@ export default function AboutPage() {
               </ul>
               <div className="mt-auto pt-8">
                 <ButtonLink href="/training-placement/" variant="light" arrow>
-                  See All {courseCount}
+                  See All Courses
                 </ButtonLink>
               </div>
             </WhatWeDoCard>
@@ -278,12 +276,11 @@ export default function AboutPage() {
               return (
                 <Reveal as="li" key={step.title} delay={index * 0.06} className="h-full">
                   <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-paper p-7 shadow-soft">
-                    <span
-                      aria-hidden
-                      className="absolute -right-2 -top-4 font-mono text-[88px] font-semibold leading-none text-ink/[0.05]"
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                    <CardNumber
+                      n={index + 1}
+                      tone="light"
+                      className="pointer-events-none absolute -right-2 -top-4 font-mono text-[88px] font-semibold text-ink/[0.05]"
+                    />
                     <span className="relative flex size-11 items-center justify-center rounded-xl bg-ink text-white">
                       <Icon aria-hidden className="size-5" />
                     </span>
@@ -410,6 +407,7 @@ export default function AboutPage() {
       <section className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <SectionHeading
+            align="left"
             eyebrow="Why it matters"
             title={
               <>
@@ -558,6 +556,7 @@ export default function AboutPage() {
         <Container>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
+              align="left"
               eyebrow="For individuals: training outcomes"
               title={
                 <>
@@ -596,7 +595,9 @@ export default function AboutPage() {
 
       {/* 9. Questions people ask */}
       <div className="border-t border-line">
+        {/* The pinboard FAQ, as on the Services pages. */}
         <Faq
+          scene="pinboard"
           items={about.faqs}
           title={
             <>
@@ -644,7 +645,7 @@ function PartIntro({
     <section id={id} className="relative overflow-hidden bg-ink py-16 text-white sm:py-24">
       <div aria-hidden className="grid-lines absolute inset-0" />
       <Container className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <SectionHeading tone="dark" eyebrow={eyebrow} title={title} intro={intro} />
+        <SectionHeading align="left" tone="dark" eyebrow={eyebrow} title={title} intro={intro} />
         <div className="flex shrink-0 flex-wrap gap-3">{children}</div>
       </Container>
     </section>

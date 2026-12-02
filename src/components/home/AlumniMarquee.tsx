@@ -13,7 +13,9 @@ const ALUMNI = alumniCompanies.map((company) => ({
 
 /**
  * "Where our alumni work": one rolling band of logos (pauses on hover), in the same style as the
- * home page's client section. Used on the Training & Placement pages.
+ * home page's client section, with the spotlight: each logo turns from grey to colour as it rolls through the
+ * middle. The title's lines draw out from it as the strip scrolls into view (`.title-line` in globals.css).
+ * Used on the Training & Placement pages.
  */
 export function AlumniMarquee({
   title = 'Where Our Alumni Work',
@@ -29,12 +31,12 @@ export function AlumniMarquee({
           id="alumni-title"
           className="flex items-center gap-4 text-center font-mono text-[12px] uppercase tracking-[0.2em] text-muted"
         >
-          <span aria-hidden className="h-px flex-1 bg-text/15" />
+          <span aria-hidden className="title-line h-px flex-1 origin-right bg-text/15" />
           {title}
-          <span aria-hidden className="h-px flex-1 bg-text/15" />
+          <span aria-hidden className="title-line h-px flex-1 origin-left bg-text/15" />
         </h2>
         <div className="mt-8">
-          <LogoMarquee items={ALUMNI} duration={60} label={title} />
+          <LogoMarquee items={ALUMNI} duration={60} label={title} spotlight />
         </div>
       </Container>
     </section>

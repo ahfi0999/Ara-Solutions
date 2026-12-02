@@ -37,10 +37,11 @@ export const tracks: Track[] = [
       { kind: 'program', slug: 'servicenow-itsm-development', label: 'ServiceNow ITSM Development' },
       { kind: 'program', slug: 'servicenow', label: 'ServiceNow Masters' },
       { kind: 'program', slug: 'servicenow-hrsd', label: 'ServiceNow HRSD' },
-      { kind: 'program', slug: 'servicenow-crm', label: 'ServiceNow CSM', isNew: true },
       { kind: 'program', slug: 'servicenow-grc', label: 'ServiceNow GRC' },
       { kind: 'program', slug: 'servicenow-fdse', label: 'ServiceNow AI Agents (FDSE)' },
       { kind: 'program', slug: 'servicenow-ba', label: 'ServiceNow BA' },
+      // New courses go last in each track (client, 2 Dec 2026).
+      { kind: 'program', slug: 'servicenow-crm', label: 'ServiceNow CSM', isNew: true },
     ],
     page: true,
   },
@@ -52,8 +53,9 @@ export const tracks: Track[] = [
     courses: [
       { kind: 'program', slug: 'salesforce-admin', label: 'Salesforce Admin' },
       { kind: 'program', slug: 'salesforce', label: 'Salesforce Admin & Developer' },
-      { kind: 'program', slug: 'salesforce-fde', label: 'Agentforce (Salesforce FDE)', isNew: true },
       { kind: 'program', slug: 'salesforce-ba', label: 'Salesforce BA' },
+      // New courses go last in each track (client, 2 Dec 2026).
+      { kind: 'program', slug: 'salesforce-fde', label: 'Agentforce (Salesforce FDE)', isNew: true },
     ],
     page: true,
   },
@@ -72,7 +74,7 @@ export const tracks: Track[] = [
     slug: 'security',
     name: 'Cybersecurity',
     intro: '',
-    courses: [{ kind: 'program', slug: 'cybersecurity', label: 'Cybersecurity' }],
+    courses: [{ kind: 'program', slug: 'cybersecurity', label: 'Cybersecurity', isNew: true }],
     page: false,
   },
   {
@@ -85,8 +87,9 @@ export const tracks: Track[] = [
       { kind: 'program', slug: 'data-science', label: 'Data Science' },
       { kind: 'program', slug: 'data-engineering', label: 'Data Engineering' },
       { kind: 'program', slug: 'data-analytics', label: 'Data Analytics' },
-      { kind: 'program', slug: 'agentic-ai', label: 'Agentic AI Engineering' },
       { kind: 'program', slug: 'ai-product-owner', label: 'AI Product Owner' },
+      // New courses go last in each track (client, 2 Dec 2026).
+      { kind: 'program', slug: 'agentic-ai', label: 'Agentic AI Engineering', isNew: true },
     ],
     page: true,
   },
@@ -104,7 +107,7 @@ export const tracks: Track[] = [
         label: 'MERN Full Stack with AI',
         text: 'React + Node.js + Databases',
       },
-      { kind: 'program', slug: 'business-analyst-genai', label: 'Business Analyst with GenAI' },
+      { kind: 'program', slug: 'business-analyst-genai', label: 'Business Analyst with GenAI', isNew: true },
     ],
     page: true,
   },

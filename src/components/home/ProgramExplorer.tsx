@@ -5,7 +5,6 @@ import { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import {
   ArrowRight,
-  ArrowUpRight,
   BrainCircuit,
   Briefcase,
   Cloud,
@@ -25,6 +24,7 @@ import { cn } from '@/lib/cn';
 import { BANNER_BG } from '@/components/visuals/ProgramBanner';
 import { EASE } from '@/components/motion/primitives';
 import { ProgramCard } from './ProgramShowcase';
+import { CardButton } from '@/components/ui/CardButton';
 
 const ALL = 'all';
 
@@ -71,10 +71,22 @@ const BODY_TINT: Record<Program['accent'], { bg: string; dots: string; icon: str
     dots: 'text-emerald-500/25',
     icon: 'text-emerald-500/[0.13]',
   },
-  violet: { bg: 'from-violet-100/80 via-violet-50/50', dots: 'text-violet-500/25', icon: 'text-violet-500/[0.13]' },
+  violet: {
+    bg: 'from-violet-100/80 via-violet-50/50',
+    dots: 'text-violet-500/25',
+    icon: 'text-violet-500/[0.13]',
+  },
   rose: { bg: 'from-rose-100/80 via-rose-50/50', dots: 'text-rose-500/25', icon: 'text-rose-500/[0.13]' },
-  amber: { bg: 'from-amber-100/80 via-amber-50/50', dots: 'text-amber-500/25', icon: 'text-amber-500/[0.15]' },
-  indigo: { bg: 'from-indigo-100/80 via-indigo-50/50', dots: 'text-indigo-500/25', icon: 'text-indigo-500/[0.13]' },
+  amber: {
+    bg: 'from-amber-100/80 via-amber-50/50',
+    dots: 'text-amber-500/25',
+    icon: 'text-amber-500/[0.15]',
+  },
+  indigo: {
+    bg: 'from-indigo-100/80 via-indigo-50/50',
+    dots: 'text-indigo-500/25',
+    icon: 'text-indigo-500/[0.13]',
+  },
 };
 
 /** Text a visitor might search for: names, track, tools, roles and module titles. */
@@ -308,22 +320,21 @@ export function ProgramExplorer({
                       <li key={program.slug}>
                         <Link
                           href={`/training-placement/${program.slug}/`}
-                          className="group/course flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-[15px] transition-colors hover:bg-paper/90 focus-visible:bg-paper/90"
+                          className="group group/course flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-[15px] transition-colors hover:bg-paper/90 focus-visible:bg-paper/90"
                         >
                           <span className="flex min-w-0 items-center gap-2">
                             <span className="font-medium text-text transition-colors group-hover/course:text-brand">
                               {label ?? program.shortName}
                             </span>
                             {isNew && (
-                              <span className="shrink-0 rounded-full bg-brand px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">
+                              <span className="new-blink shrink-0 rounded-full bg-brand px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">
                                 New
                               </span>
                             )}
                           </span>
-                          <ArrowUpRight
-                            aria-hidden
-                            className="size-4 shrink-0 text-faint transition-colors group-hover/course:text-brand"
-                          />
+                          <CardButton seed={program.slug} tone="light">
+                            View Course
+                          </CardButton>
                         </Link>
                       </li>
                     ))}
@@ -336,7 +347,7 @@ export function ProgramExplorer({
                     >
                       {courses.length === 1
                         ? `See the ${track.name} Course`
-                        : `See All ${courses.length} ${track.name} Courses`}
+                        : `See All ${track.name} Courses`}
                       <ArrowRight
                         aria-hidden
                         className="size-4 transition-transform group-hover/more:translate-x-0.5"
@@ -393,7 +404,7 @@ export function ProgramExplorer({
             href={activeTrack?.page ? trackHref(activeTrack) : '/training-placement/'}
             className="group inline-flex h-12 items-center gap-2 rounded-full border border-line bg-paper px-6 font-medium transition-colors hover:border-text/30"
           >
-            View All {filtered.length} {activeTrack ? `${activeTrack.name} ` : ''}Courses
+            View All {activeTrack ? `${activeTrack.name} ` : ''}Courses
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

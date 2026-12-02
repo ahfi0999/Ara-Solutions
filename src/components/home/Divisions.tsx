@@ -40,7 +40,6 @@ export function Divisions() {
     <section className="py-20 sm:py-28">
       <Container>
         <SectionHeading
-          align="center"
           eyebrow="What we do"
           title={
             <>

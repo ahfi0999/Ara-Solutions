@@ -47,6 +47,7 @@ export function LmsPlatform() {
         >
           <div>
             <SectionHeading
+              align="left"
               eyebrow="Learning platform"
               title={
                 <>

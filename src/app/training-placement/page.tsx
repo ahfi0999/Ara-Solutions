@@ -302,7 +302,7 @@ export default function TrainingPlacementPage() {
           <SectionHeading eyebrow="Careers" title={page.careers.title} intro={page.careers.intro} />
           <SalaryTable caption={page.careers.title} salaries={page.careers.salaries} />
           <p className="mt-4 text-sm text-faint">{page.careers.salaryNote}</p>
-          <h3 className="mt-14 text-xl font-semibold tracking-tight">{page.careers.pathTitle}</h3>
+          <h3 className="mt-14 text-center text-xl font-semibold tracking-tight">{page.careers.pathTitle}</h3>
           <PathSteps steps={page.careers.path} />
         </Container>
       </section>

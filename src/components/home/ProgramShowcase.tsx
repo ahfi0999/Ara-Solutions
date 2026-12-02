@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { allPrograms, type Program } from '@/content/programs';
 import { accent } from '@/lib/accent';
 import { cn } from '@/lib/cn';
@@ -10,6 +10,7 @@ import { Container, SectionHeading } from '@/components/ui/Section';
 import { Spotlight, Tilt, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
 import { ProgramExplorer } from './ProgramExplorer';
 import { ProgramBanner } from '@/components/visuals/ProgramBanner';
+import { CardButton } from '@/components/ui/CardButton';
 
 /** Program card: coloured glow per program, cursor spotlight and a gentle 3D tilt. */
 /** `isNew`: show a "New" badge (courses the client marked new). */
@@ -53,21 +54,19 @@ export function ProgramCard({ program, isNew = false }: { program: Program; isNe
             pressed={pressed && !reduce}
           />
 
-          <div className="absolute inset-x-6 top-5 flex items-center justify-between">
-            <span className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/75">
-                <span className={cn('size-1.5 rounded-full', a.dot)} />
-                {program.family}
+          <div className="absolute inset-x-6 top-5 flex items-center justify-between gap-3">
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="inline-flex min-w-0 items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/75">
+                <span className={cn('size-1.5 shrink-0 rounded-full', a.dot)} />
+                <span className="truncate">{program.family}</span>
               </span>
               {isNew && (
-                <span className="rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+                <span className="new-blink rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
                   New
                 </span>
               )}
             </span>
-            <span className="flex size-9 items-center justify-center rounded-full border border-white/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-ink">
-              <ArrowUpRight aria-hidden className="size-4.5" />
-            </span>
+            <CardButton seed={program.slug}>View Course</CardButton>
           </div>
 
           <h3 className="relative text-xl font-semibold leading-snug tracking-tight sm:text-[1.35rem]">
@@ -95,6 +94,7 @@ function Heading() {
   return (
     <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
       <SectionHeading
+        align="left"
         eyebrow="Training & Placement"
         title={
           <>
