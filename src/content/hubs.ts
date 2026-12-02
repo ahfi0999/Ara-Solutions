@@ -436,7 +436,7 @@ const servicenow: TrackHub = {
     note: 'Names from ServiceNow University and IIBA (November 2026). Each Row Shows the Course That Prepares You for the Exam or Leads on to It. ServiceNow Sets the Eligibility, Prerequisites and Fees: CIS-ITSM, for Example, Now Also Needs the CIS – Data Foundations (CMDB and CSDM) Certification. ServiceNow Has No Full AI Certification yet; Its AI Credentials Are Short Executive Micro-Certifications.',
   },
   benefits: {
-    title: 'Why Choose ARA as Your ServiceNow Training Institute',
+    title: 'Why Choose ARA as Your ServiceNow Career Partner',
     items: [
       {
         title: 'Training Shaped by Real Hiring',
@@ -633,7 +633,7 @@ const salesforce: TrackHub = {
     note: 'Names from Salesforce Trailhead and IIBA (November 2026). Salesforce Renamed Administrator to Platform Administrator and Platform Developer I to Platform Developer in July 2025, and Data Cloud Consultant Is Now Data 360 Consultant. Platform Administrator II and ECBA Are Next Steps After the Admin and BA Courses. Salesforce Sets the Exam Rules and Fees: Platform Administrator II Needs Platform Administrator First.',
   },
   benefits: {
-    title: 'Why Choose ARA as Your Salesforce Training Institute',
+    title: 'Why Choose ARA as Your Salesforce Career Partner',
     items: [
       {
         title: 'Training Shaped by Real Hiring',
@@ -875,7 +875,7 @@ const aiData: TrackHub = {
     note: 'Names from Microsoft Learn, AWS, Google Cloud, NVIDIA, Databricks, Salesforce Trailhead, Scrum.org and Scaled Agile (November 2026). Each Card Shows the Course That Prepares You for the Exam or Leads on to It. The Issuers Set the Eligibility and Exam Rules: AWS and Google Cloud Recommend Hands-on Experience Before Their Professional Exams, and AWS Is Moving the Machine Learning Engineer – Associate Exam to a New Version (MLA-C02), in Beta from September 2026.',
   },
   benefits: {
-    title: 'Why Choose ARA as Your AI Training Institute in Hyderabad',
+    title: 'Why Choose ARA as Your AI Career Partner in Hyderabad',
     items: [
       {
         title: 'Training Shaped by Real Hiring',
@@ -1073,7 +1073,7 @@ const fullStack: TrackHub = {
     note: 'Names from Each Issuer’s Site (November 2026). The Java Course Page Also Covers Oracle’s Newer Java SE 25 Developer Exam (1Z0-831). Later Steps: AWS Certified Developer – Associate After Any Developer Course (AWS Recommends a Year of Hands-on AWS Experience; Its New Version, DVA-C03, Replaces DVA-C02 from 1 December 2026); Spring Certified Professional 2024 (2V0-72.22) After the Java Course (Broadcom Also Requires One of Its Approved Spring Courses); and IIBA CCBA Once You Have 3,750 Hours (Two to Three Years) of Business Analysis Work. The MERN Course Also Covers Much of the HTML, CSS, JavaScript and React in Meta’s Front-End Developer Professional Certificate, Which You Earn by Completing Meta’s Courses on Coursera.',
   },
   benefits: {
-    title: 'Why Choose ARA as Your Full Stack Training Institute',
+    title: 'Why Choose ARA as Your Full Stack Career Partner',
     items: [
       {
         title: 'Training Shaped by Real Hiring',

@@ -42,6 +42,7 @@ export function Faq({
   const board = scene ?? (classroom ? 'chalkboard' : undefined);
   const heading = (
     <SectionHeading
+      align={board ? 'center' : 'left'}
       eyebrow="FAQ"
       title={
         title ?? (

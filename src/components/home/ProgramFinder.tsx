@@ -118,6 +118,7 @@ export function ProgramFinder() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <SectionHeading
+            align="left"
             eyebrow="Program finder"
             title={
               <>

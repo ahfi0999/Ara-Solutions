@@ -14,6 +14,7 @@ export function ServicesOverview() {
       <Container className="relative">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
+            align="left"
             tone="dark"
             eyebrow="Staffing services"
             title={

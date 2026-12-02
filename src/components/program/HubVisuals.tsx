@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import {
-  ArrowUpRight,
   BadgeCheck,
   BriefcaseBusiness,
   Check,
@@ -21,6 +20,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { LinkedText } from '@/components/ui/LinkedText';
 import { cn } from '@/lib/cn';
 import { PathWalker } from '@/components/motion/PathWalker';
+import { CardButton } from '@/components/ui/CardButton';
 
 /*
  * Animated pieces of the track overview pages (e.g. /training-placement/servicenow-courses/). Each one plays once
@@ -171,7 +171,7 @@ export function CourseMap({ name, logo, courses }: { name: string; logo?: string
                     >
                       {node.label}
                       {node.isNew && (
-                        <span className="rounded-full bg-brand px-1.5 text-[10px] font-semibold text-white">
+                        <span className="new-blink rounded-full bg-brand px-1.5 text-[10px] font-semibold text-white">
                           New
                         </span>
                       )}
@@ -362,7 +362,9 @@ function FlowRowItem({ reduce, children }: { reduce: boolean; children: ReactNod
         FLOW_COLUMNS,
       )}
       initial={reduce ? false : 'hidden'}
-      animate={reduce ? undefined : shown ? 'show' : 'hidden'}
+      // `reduce` is only known after the first render, which starts the steps hidden; with reduced motion they are
+      // then shown rather than left hidden.
+      animate={reduce || shown ? 'show' : 'hidden'}
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.16 } } }}
     >
       {children}
@@ -414,13 +416,12 @@ export function CareerFlow({ rows, note }: { rows: FlowRow[]; note: string }) {
             <FlowStep step={1} dark>
               <Link
                 href={`/training-placement/${row.slug}/`}
-                className="flex items-start justify-between gap-3 text-[15px] font-semibold leading-snug tracking-tight after:absolute after:inset-0"
+                className="flex flex-col items-start gap-3 text-[15px] font-semibold leading-snug tracking-tight after:absolute after:inset-0"
               >
                 {row.name}
-                <ArrowUpRight
-                  aria-hidden
-                  className="mt-0.5 size-4 shrink-0 text-brand transition-[translate,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
-                />
+                <CardButton seed={row.slug} tone="light">
+                  View Course
+                </CardButton>
               </Link>
             </FlowStep>
             <FlowLink reduce={reduce} />
@@ -681,7 +682,7 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
                   {course.label}
                 </span>
                 {course.isNew ? (
-                  <span className="shrink-0 rounded-full bg-brand px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">
+                  <span className="new-blink shrink-0 rounded-full bg-brand px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">
                     New
                   </span>
                 ) : (

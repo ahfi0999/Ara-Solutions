@@ -87,7 +87,7 @@ export const about = {
   faqs: [
     {
       q: 'Where Is ARA Solutions Based?',
-      a: 'We Are Based in Hyderabad, Telangana. We Recruit for Companies in India, the USA and the UK, and Our Training Runs Live Online Across India.',
+      a: 'We Are Based in Hyderabad, Telangana. We Recruit for Companies in India, the USA and the UK, and Our Training Runs Online and In-Class at Our Hyderabad Office, with Every Class Recorded.',
     },
     {
       q: 'Is ARA Solutions a Staffing Company or a Training Institute?',

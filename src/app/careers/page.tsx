@@ -61,6 +61,7 @@ export default function CareersPage() {
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionHeading
+              align="left"
               eyebrow="Open positions"
               title={
                 <>

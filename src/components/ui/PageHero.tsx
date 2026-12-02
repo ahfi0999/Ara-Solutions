@@ -25,11 +25,15 @@ export function PageHero({
       <DarkHeroBackdrop />
       <Container>
         {breadcrumb && <div className="fade-up mb-8 [@media(max-height:800px)]:mb-5">{breadcrumb}</div>}
-        <div className={aside ? 'grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] [&>*]:min-w-0' : undefined}>
+        <div
+          className={aside ? 'grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] [&>*]:min-w-0' : undefined}
+        >
           <div>
-            <SectionHeading as="h1" tone="dark" eyebrow={eyebrow} title={title} intro={intro} />
+            <SectionHeading align="left" as="h1" tone="dark" eyebrow={eyebrow} title={title} intro={intro} />
             {children && (
-              <div className="fade-up mt-9 [animation-delay:350ms] [@media(max-height:800px)]:mt-6">{children}</div>
+              <div className="fade-up mt-9 [animation-delay:350ms] [@media(max-height:800px)]:mt-6">
+                {children}
+              </div>
             )}
           </div>
           {aside && <div className="hidden lg:block">{aside}</div>}

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {
-  ArrowRight,
   Award,
   BookOpen,
   BriefcaseBusiness,
@@ -23,6 +22,7 @@ import { Spotlight } from '@/components/motion/primitives';
 import { BlockHeading, Item, ModuleRail, PathTrack, RailDot } from '@/components/program/CourseMotion';
 import { LinkedText } from '@/components/ui/LinkedText';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
+import { CardButton } from '@/components/ui/CardButton';
 
 function Block({
   id,
@@ -260,7 +260,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           </Reveal>
         </Block>
 
-        <Block id="tools" eyebrow="Tools & technologies" title="What You'll Work With">
+        <Block id="tools" eyebrow="Tools & technologies" title="Tools You'll Get Hands-On With">
           <ul className="flex flex-wrap gap-2.5">
             {program.tools.map((tool, index) => (
               <Item
@@ -276,7 +276,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           </ul>
           {program.skills && (
             <>
-              <h3 className="mt-10 text-xl font-semibold tracking-tight">Skills You Will Gain</h3>
+              <h3 className="mt-10 text-xl font-semibold tracking-tight">Skills You'll Master</h3>
               <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {program.skills.map((skill, index) => (
                   <Item index={index} key={skill} className="flex gap-3 text-[15px] leading-relaxed">
@@ -289,7 +289,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
           )}
         </Block>
 
-        <Block id="projects" eyebrow="Projects" title="Build Things You Can Show Employers">
+        <Block id="projects" eyebrow="Projects" title="Real-World Projects for Your Portfolio">
           <div className="grid gap-4 md:grid-cols-3">
             {program.projects.map((project, index) => (
               <Reveal key={project.title} delay={index * 0.06} className="h-full">
@@ -350,15 +350,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
         </Block>
 
         {program.certifications && (
-          <Block
-            id="certifications"
-            eyebrow="Certifications"
-            title={
-              program.certificationIntro
-                ? 'Certifications This Course Prepares You For'
-                : 'Prepare for Official Certifications'
-            }
-          >
+          <Block id="certifications" eyebrow="Certifications" title="Certifications You'll Be Ready to Take">
             {program.certificationIntro && (
               <p className="mb-6 max-w-3xl text-[15px] leading-relaxed text-muted">
                 {program.certificationIntro}
@@ -514,10 +506,9 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                           )}
                         </span>
                       </span>
-                      <ArrowRight
-                        aria-hidden
-                        className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink"
-                      />
+                      <CardButton seed={row.slug} tone="light">
+                        View Course
+                      </CardButton>
                     </Link>
                   </Item>
                 );

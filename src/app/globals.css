@@ -459,6 +459,116 @@
   animation: shimmer 8s linear infinite;
 }
 
+/* Section headings: the italic accent's letters lift one after another, like a wave passing through the words.
+   The first wave comes as the heading finishes rising in, then one every 5 seconds while it is on screen
+   (HeadingReveal marks it with data-shown; off screen it stops). Still with reduced motion. */
+.wave-letter {
+  display: inline-block;
+}
+[data-shown] .accent-wave .wave-letter {
+  animation: letter-wave 5s ease-in-out infinite;
+  animation-delay: calc(0.7s + var(--i) * 55ms);
+}
+@keyframes letter-wave {
+  0%,
+  14%,
+  100% {
+    transform: translateY(0);
+  }
+  5% {
+    transform: translateY(-0.2em);
+  }
+  9% {
+    transform: translateY(0.03em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-letter {
+    animation: none !important;
+  }
+}
+
+/* Section headings: the eyebrow's lines draw out from the label as the heading rises in, and fold back when it
+   leaves the screen, so they draw again on the way back. Only inside an animated heading (data-reveal); anywhere
+   else, and with reduced motion, the lines simply show. */
+[data-reveal] .eyebrow-line {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+[data-reveal][data-shown] .eyebrow-line {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .eyebrow-line {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* "Where our alumni work": the title's lines draw out from the title as the strip scrolls up into view, tied to
+   the scroll. Browsers without scroll-linked animations, and reduced motion, simply show the lines. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .title-line {
+      animation: title-line-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes title-line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The red "New" badge on new courses blinks: it fades almost out and back every 1.4 seconds, with a soft red ring
+   as it comes back. Still with reduced motion. */
+.new-blink {
+  animation: new-blink 1.4s ease-in-out infinite;
+}
+@keyframes new-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgb(229 35 45 / 0.5);
+  }
+  50% {
+    opacity: 0.3;
+    box-shadow: 0 0 0 5px rgb(229 35 45 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-blink {
+    animation: none;
+  }
+}
+
+/* Cards' big corner numbers (CardNumber): after the digits spin in, a soft red glow passes from 01 to the last card
+   and starts again every 5 seconds while the cards are on screen. Still with reduced motion. */
+.card-number[data-shown] .card-number-glow {
+  animation: card-number-relay 5s ease-in-out infinite;
+  animation-delay: calc(1.8s + var(--n) * 0.45s);
+}
+@keyframes card-number-relay {
+  0%,
+  22%,
+  100% {
+    opacity: 0;
+  }
+  9% {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-number-glow {
+    animation: none !important;
+  }
+}
+
 /* Light sweep across primary buttons on hover. */
 .btn-shine {
   position: relative;
@@ -476,6 +586,43 @@
 }
 .btn-shine:hover::after {
   transform: translateX(120%);
+}
+
+/* Cards' "View Course" / "View Service" button (CardButton): a soft light sweeps across it every 4.5 seconds while it
+   is on screen (data-seen), each card at its own offset (--sweep-delay); a faint red sweep on light buttons. Still
+   with reduced motion. */
+.card-cta {
+  overflow: hidden;
+  isolation: isolate;
+}
+.card-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.3) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.card-cta-light::after {
+  background: linear-gradient(110deg, transparent 30%, rgb(229 35 45 / 0.16) 50%, transparent 70%);
+}
+.card-cta[data-seen]::after {
+  animation: cta-sweep 4.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  animation-delay: var(--sweep-delay, 0s);
+}
+@keyframes cta-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  28%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-cta::after {
+    animation: none !important;
+  }
 }
 
 /* Rotating gradient border for highlighted cards. */

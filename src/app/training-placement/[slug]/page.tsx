@@ -223,6 +223,7 @@ export default async function ProgramPage({ params }: Props) {
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
+              align="left"
               eyebrow="Explore more"
               title={
                 <>

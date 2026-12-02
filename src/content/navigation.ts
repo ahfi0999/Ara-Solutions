@@ -122,6 +122,7 @@ const trainingCategories: NavCategory[] = tracks.map((track) => {
           description: course.text ?? program.highlights[0],
           icon: PROGRAM_ICONS.find((slug) => slug === program.slug) ?? 'program',
           tone: tones[program.accent],
+          isNew: course.isNew,
         },
       ];
     }),

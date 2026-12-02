@@ -1364,6 +1364,7 @@ export function HiringFlow({
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
+            align="left"
             eyebrow={eyebrow}
             title={
               <>

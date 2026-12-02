@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Check, ChevronRight } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { engagementComparison, roleCoverage, services, type Service } from '@/content/services';
 import { cn } from '@/lib/cn';
 import { Container, SectionHeading } from '@/components/ui/Section';
@@ -9,6 +9,7 @@ import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { ButtonLink } from '@/components/ui/Button';
 import { DarkHeroBackdrop } from '@/components/motion/DarkHeroBackdrop';
 import { HeroPhoto } from '@/components/motion/HeroPhoto';
+import { CardButton } from '@/components/ui/CardButton';
 
 export function ServiceHero({ service }: { service: Service }) {
   return (
@@ -90,7 +91,7 @@ export function ServiceStory({ service }: { service: Service }) {
     <section className="py-20 sm:py-28">
       <Container className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
-          <SectionHeading eyebrow={story.eyebrow} title={story.title} />
+          <SectionHeading align="left" eyebrow={story.eyebrow} title={story.title} />
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
             {story.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
@@ -342,13 +343,9 @@ export function ServiceCards({ exclude, dark = false }: { exclude?: string; dark
                   <span className="text-lg font-semibold leading-snug tracking-tight">
                     {service.shortName}
                   </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className={cn(
-                      'size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5',
-                      dark ? 'text-white/50' : 'text-faint',
-                    )}
-                  />
+                  <CardButton seed={service.slug} tone={dark ? 'dark' : 'light'}>
+                    View Service
+                  </CardButton>
                 </span>
                 <span
                   className={cn('mt-3 text-[15px] leading-relaxed', dark ? 'text-white/60' : 'text-muted')}

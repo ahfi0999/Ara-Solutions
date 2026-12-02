@@ -92,6 +92,25 @@ function NavPill() {
   );
 }
 
+/**
+ * A course name with the blinking "New" badge right after its last word, kept on that word's line, so the badge
+ * ends the name even when the name wraps.
+ */
+function NameThenNew({ name }: { name: string }) {
+  const cut = name.lastIndexOf(' ') + 1;
+  return (
+    <>
+      {name.slice(0, cut)}
+      <span className="whitespace-nowrap">
+        {name.slice(cut)}
+        <span className="new-blink ml-1.5 inline-block rounded-full bg-brand px-1.5 py-px align-middle text-[10px] font-semibold uppercase leading-normal tracking-wide text-white">
+          New
+        </span>
+      </span>
+    </>
+  );
+}
+
 /** One link in a dropdown: icon, name and a short line; courses marked new get a "New" badge. */
 function MenuLink({ item, compact = false }: { item: NavItem; compact?: boolean }) {
   return (
@@ -113,20 +132,13 @@ function MenuLink({ item, compact = false }: { item: NavItem; compact?: boolean 
         <NavItemIcon item={item} />
       )}
       <span className="min-w-0">
-        <span className="flex items-center gap-2">
-          <span
-            className={cn(
-              'font-semibold leading-tight text-ink transition-colors group-hover/item:text-brand',
-              compact ? 'text-[14px]' : 'text-[15px]',
-            )}
-          >
-            {item.label}
-          </span>
-          {item.isNew && (
-            <span className="shrink-0 rounded-full bg-brand px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-white">
-              New
-            </span>
+        <span
+          className={cn(
+            'block font-semibold leading-tight text-ink transition-colors group-hover/item:text-brand',
+            compact ? 'text-[14px]' : 'text-[15px]',
           )}
+        >
+          {item.isNew ? <NameThenNew name={item.label} /> : item.label}
         </span>
         {item.description && (
           <span
@@ -235,7 +247,7 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-semibold leading-tight">{group.footer.label}</span>
                   <span className="mt-0.5 block truncate text-[12px] text-muted group-hover/all:text-white/70">
-                    {group.categories.length} Tracks
+                    All Tracks
                   </span>
                 </span>
                 <ArrowRight aria-hidden className="size-4 shrink-0 text-brand group-hover/all:text-white" />
@@ -256,14 +268,14 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
             </li>
           ))}
         </ul>
-        {/* At the bottom: the track's own page ("See all 8 ServiceNow courses"); a single-course track has none
+        {/* At the bottom: the track's own page ("See All ServiceNow Courses"); a single-course track has none
             ("View All Courses" is on the left). */}
         {current.items.length > 1 && (
           <Link
             href={current.href}
             className="mt-2 flex items-center justify-between rounded-xl bg-canvas px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white"
           >
-            See All {current.items.length} {current.label} Courses
+            See All {current.label} Courses
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         )}
@@ -638,7 +650,7 @@ export function Header() {
                                       <NavItemIcon item={item} dark />
                                       <span className="min-w-0 flex-1">{item.label}</span>
                                       {item.isNew && (
-                                        <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold uppercase text-white">
+                                        <span className="new-blink shrink-0 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold uppercase text-white">
                                           New
                                         </span>
                                       )}
@@ -651,7 +663,7 @@ export function Header() {
                                       href={category.href}
                                       className="mx-1 mt-2 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:border-white/40"
                                     >
-                                      See All {category.items.length} {category.label} Courses
+                                      See All {category.label} Courses
                                       <ArrowRight aria-hidden className="size-4" />
                                     </Link>
                                   </li>

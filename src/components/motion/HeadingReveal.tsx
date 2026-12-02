@@ -4,7 +4,11 @@ import { motion } from 'motion/react';
 import { useRef, type ReactNode } from 'react';
 import { EASE, revealTo, useReducedMotionSafe, useReplayInView } from './primitives';
 
-/** Section heading block: eyebrow, title and intro rise out of a mask one after another. */
+/**
+ * Section heading block: eyebrow, title and intro rise out of a mask one after another. `data-shown` marks it while
+ * it is on screen, which draws the eyebrow's lines (`.eyebrow-line`) and sets the title's italic accent waving
+ * (`.accent-wave`), both in globals.css.
+ */
 export function HeadingReveal({ children, className }: { children: ReactNode[]; className?: string }) {
   const reduce = useReducedMotionSafe();
   const ref = useRef<HTMLDivElement>(null);
@@ -12,7 +16,7 @@ export function HeadingReveal({ children, className }: { children: ReactNode[]; 
   if (reduce) return <div className={className}>{children}</div>;
   const start = { y: '60%', opacity: 0, filter: 'blur(6px)' };
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} data-reveal="" data-shown={shown || undefined}>
       {children.filter(Boolean).map((child, index) => (
         <div key={index} className="overflow-hidden pb-1">
           <motion.div

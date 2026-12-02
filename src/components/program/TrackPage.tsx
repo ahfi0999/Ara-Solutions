@@ -29,6 +29,8 @@ import { Reveal, Spotlight } from '@/components/motion/primitives';
 import { CareerFlow, CourseExplorer, CourseMap, PathSteps, SalaryBar } from '@/components/program/HubVisuals';
 import { cn } from '@/lib/cn';
 import { accent } from '@/lib/accent';
+import { CardButton } from '@/components/ui/CardButton';
+import { CardNumber } from '@/components/motion/CardNumber';
 
 /**
  * A training track (e.g. ServiceNow): every course with its own page as the usual program card, in the
@@ -47,7 +49,7 @@ export function TrackPage({ track }: { track: Track }) {
       {hub && <HubJsonLd track={track} hub={hub} />}
       <PageHero
         eyebrow="Training track"
-        title={hub ? <AccentTitle text={hub.hero.title} accent={hub.hero.accent} /> : `${track.name} Courses`}
+        title={hub ? accentTitle(hub.hero.title, hub.hero.accent) : `${track.name} Courses`}
         intro={hub?.hero.intro ?? track.intro}
         aside={
           hub && (
@@ -171,7 +173,7 @@ export function TrackPage({ track }: { track: Track }) {
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-xl font-semibold tracking-tight">{course.name}</h3>
                       {course.isNew && (
-                        <span className="shrink-0 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
+                        <span className="new-blink shrink-0 rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
                           New
                         </span>
                       )}
@@ -214,8 +216,11 @@ export function TrackPage({ track }: { track: Track }) {
   );
 }
 
-/** A heading with one phrase set in the italic accent, e.g. "… live <em>online training</em> …". */
-function AccentTitle({ text, accent }: { text: string; accent: string }) {
+/**
+ * A heading with one phrase set in the italic accent, e.g. "… live <em>online training</em> …". A plain function
+ * (not a component), so the heading sees the <em> and can make its letters wave.
+ */
+function accentTitle(text: string, accent: string) {
   const at = text.indexOf(accent);
   if (at < 0) return <>{text}</>;
   return (
@@ -366,7 +371,9 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
           <SalaryTable caption={hub.careers.title} salaries={hub.careers.salaries} />
           <p className="mt-4 text-sm text-faint">{hub.careers.salaryNote}</p>
 
-          <h3 className="mt-14 text-xl font-semibold tracking-tight">Your {track.name} Career Path</h3>
+          <h3 className="mt-14 text-center text-xl font-semibold tracking-tight">
+            Your {track.name} Career Path
+          </h3>
           <PathSteps steps={hub.careers.path} />
         </Container>
       </section>
@@ -480,7 +487,9 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
 
       <AlumniMarquee className="border-y border-line bg-paper" />
       <Journey eyebrow="Training & Placement" />
+      {/* The chalkboard FAQ, as on the Training & Placement page and the course pages. */}
       <Faq
+        classroom
         items={hub.faqs}
         title={
           <>
@@ -562,12 +571,10 @@ export function WhyAra({ title, items }: { title: string; items: { title: string
                   color="rgb(255 255 255 / 0.09)"
                   className="group h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-[border-color,background-color,translate] duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07] sm:p-7"
                 >
-                  <span
-                    aria-hidden
+                  <CardNumber
+                    n={index + 1}
                     className="pointer-events-none absolute right-5 top-3 font-mono text-6xl font-semibold text-white/[0.06] transition-colors duration-300 group-hover:text-brand-300/20"
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+                  />
                   <span
                     aria-hidden
                     className="relative flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-300 to-brand text-white shadow-[0_8px_28px_rgb(229_35_45/0.45)] transition-[rotate,scale] duration-300 group-hover:rotate-[-6deg] group-hover:scale-110"
@@ -659,10 +666,10 @@ function OtherTracks({ current }: { current: Track }) {
                       )}
                     </span>
                   </span>
-                  <ArrowRight
-                    aria-hidden
-                    className="relative size-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-1 group-hover:text-white"
-                  />
+                  {/* A track with no count links straight to its one course. */}
+                  <CardButton seed={item.name}>
+                    {item.count && item.count > 1 ? 'View Courses' : 'View Course'}
+                  </CardButton>
                 </Link>
               </Reveal>
             );
