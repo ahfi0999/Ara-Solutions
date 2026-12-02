@@ -19,6 +19,7 @@ import { PartyPopper } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { EASE, revealTo, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
 import { Confetti } from '@/components/motion/Confetti';
+import { PathWalker } from '@/components/motion/PathWalker';
 import type { WalkerMode } from '@/components/motion/KidFigure';
 import { CANDIDATE_FORMS, CandidateFigure, FormSparkle } from '@/components/motion/CandidateFigure';
 
@@ -334,7 +335,9 @@ export function PathTrack({ steps, dotClass }: { steps: number; dotClass: string
   const shown = useReplayInView(ref, VIEW);
   const centres = Array.from({ length: steps }, (_, index) => ((index + 0.5) / steps) * 100);
   return (
-    <div ref={ref} aria-hidden className="relative mb-4 hidden h-4 sm:block">
+    // The top margin (it takes the place of the wrapper's own) leaves room for the candidate standing on the
+    // first dot, clear of the heading above.
+    <div ref={ref} aria-hidden className="relative mb-4 mt-14 hidden h-4 sm:block">
       <span
         className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-line"
         style={{ left: `${centres[0]}%`, right: `${100 - centres[centres.length - 1]}%` }}
@@ -364,6 +367,14 @@ export function PathTrack({ steps, dotClass }: { steps: number; dotClass: string
           }}
         />
       ))}
+      {/* Our candidate walks the line and hops onto each dot (wide screens only, like the line). */}
+      <PathWalker
+        steps={steps}
+        perch={8}
+        hop={16}
+        className="absolute top-1/2 h-0.5 -translate-y-1/2"
+        style={{ left: `${centres[0]}%`, right: `${100 - centres[centres.length - 1]}%` }}
+      />
     </div>
   );
 }
