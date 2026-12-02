@@ -101,7 +101,7 @@ function Heading() {
             Build Your <em>Technology Career</em>
           </>
         }
-        intro={`${allPrograms.length} Career-Focused Courses with Hands-on Projects, Interview Preparation and Placement Assistance.`}
+        intro={`Learn ServiceNow, Salesforce, Workday, AI, Full Stack and Cybersecurity Through ${allPrograms.length} Courses with Hands-on Projects, Interview Preparation and Placement Assistance.`}
       />
       <Link
         href="/training-placement/"

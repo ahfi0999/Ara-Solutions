@@ -7,9 +7,12 @@ export const site = {
   /** Registered company name, as on the Google Business Profile. */
   legalName: 'ARA Solutions Pvt Ltd',
   tagline: 'IT Always The Right Choice',
-  /** The client's own one-line description of ARA: the home hero's line under the headline, and Google's company data. */
+  /**
+   * The client's own description of ARA ("about ARA", 2 Dec 2026): the home hero's line under the headline,
+   * the default page description, and Google's company data.
+   */
   description:
-    'ARA Solutions Connects Growing Businesses with the Right Talent While Helping Aspiring Professionals Build in-Demand Technology Skills Through Practical Training, Hands-on Learning, and Placement Assistance.',
+    'ARA Solutions Connects Growing Businesses with the Right Talent and Helps Aspiring Professionals Build in-Demand Technology Skills. Our Hands-on Training Covers ServiceNow, Salesforce, Workday, AI and Data, Full Stack Development and Cybersecurity, with Real Projects, Exam Preparation, Resume Support, Mock Interviews and Placement Assistance.',
   url: 'https://arasolutions.in',
   /** The one phone and WhatsApp number for the whole site (client, 26 Nov 2026: one number site-wide). */
   phone: '+91 90100 09225',
