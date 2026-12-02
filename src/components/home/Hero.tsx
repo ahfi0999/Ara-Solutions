@@ -2,7 +2,8 @@
 
 import { motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
-import { site, stats } from '@/content/site';
+import { BriefcaseBusiness, GraduationCap } from 'lucide-react';
+import { heroStatGroups, site } from '@/content/site';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Section';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
@@ -15,6 +16,23 @@ import { cn } from '@/lib/cn';
 // The headline, intro, buttons and figures are on screen from the very first paint and only rise into place
 // (CSS, no fade from invisible), so slow phones show them at once and Google counts the page as loaded straight away.
 const rise = (delay: number) => ({ animationDelay: `${delay}s` });
+
+/**
+ * The two stat boxes in the logo's colours, as a light tint over the dark hero: staffing in the logo blue (a
+ * little brighter than the navy, so it shows on the navy background), training in the logo red.
+ */
+const STAT_TONES = {
+  staffing: {
+    Icon: BriefcaseBusiness,
+    box: 'border-[rgb(120_132_255/0.4)] bg-[linear-gradient(135deg,rgb(64_76_220/0.34),rgb(31_38_128/0.14))] shadow-[0_14px_34px_-18px_rgb(64_76_220/0.7)]',
+    icon: 'text-[#a9b1ff]',
+  },
+  training: {
+    Icon: GraduationCap,
+    box: 'border-brand/60 bg-[linear-gradient(135deg,rgb(229_35_45/0.46),rgb(214_30_40/0.34))] shadow-[0_14px_34px_-18px_rgb(229_35_45/0.75)]',
+    icon: 'text-[#ffb3b7]',
+  },
+} as const;
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -80,7 +98,10 @@ export function Hero() {
             {site.description}
           </p>
 
-          <div className="rise-in mt-9 flex flex-wrap gap-3 [@media(max-height:760px)]:mt-6" style={rise(0.5)}>
+          <div
+            className="rise-in mt-9 flex flex-wrap gap-3 [@media(max-height:760px)]:mt-6"
+            style={rise(0.5)}
+          >
             <Magnetic>
               <EnquiryButton size="lg" arrow interest="hiring" title="Tell Us About the Talent You Need">
                 Hire Talent
@@ -105,27 +126,35 @@ export function Hero() {
       </Container>
 
       <Container className="mt-16 sm:mt-20">
-        <dl
-          className="rise-in grid grid-cols-2 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur lg:grid-cols-4"
-          style={rise(0.6)}
-        >
-          {stats.map((stat, index) => (
-            <div
-              key={stat.label}
-              className={cn(
-                'flex flex-col gap-1 border-white/10 px-5 py-5 sm:px-8 sm:py-6',
-                index % 2 === 0 && 'border-r',
-                index < 2 && 'border-b lg:border-b-0',
-                index === 1 && 'lg:border-r',
-              )}
-            >
-              <dd className="order-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-                {stat.text ?? <CountUp value={stat.value} suffix={stat.suffix} />}
-              </dd>
-              <dt className="order-2 text-sm text-white/55">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
+        {/* Staffing and training as two separate boxes, side by side (stacked on phones and tablets). */}
+        <div data-hero-stats className="rise-in grid gap-3 lg:grid-cols-2 lg:gap-4" style={rise(0.6)}>
+          {heroStatGroups.map((group) => {
+            const tone = STAT_TONES[group.key];
+            return (
+              <div
+                key={group.key}
+                className={cn('rounded-2xl border px-5 py-4 backdrop-blur sm:px-7 sm:py-5', tone.box)}
+              >
+                <p className="flex items-center gap-2 text-[13px] font-medium text-white/75">
+                  <tone.Icon aria-hidden className={cn('size-4', tone.icon)} />
+                  {group.title}
+                </p>
+                <dl className="mt-2.5 grid grid-cols-3 gap-x-4 sm:gap-x-6">
+                  {group.stats.map((stat) => (
+                    <div key={stat.label} className="flex min-w-0 flex-col gap-1">
+                      <dd className="order-1 text-lg font-semibold leading-tight tracking-tight sm:text-2xl lg:text-xl xl:text-[26px]">
+                        {stat.text ?? <CountUp value={stat.value} suffix={stat.suffix} />}
+                      </dd>
+                      <dt className="order-2 text-[12px] leading-snug text-white/55 sm:text-[13px]">
+                        {stat.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            );
+          })}
+        </div>
       </Container>
     </section>
   );
