@@ -823,3 +823,82 @@
     opacity: 1;
   }
 }
+
+/* Student stories (About page): rows of small cards scrolling sideways, the second row the other way. They keep
+   moving under the cursor (client, 3 Dec 2026); keyboard focus and the Pause button stop them. With reduced motion the rows stand still and swipe instead. */
+.stories-row {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.stories-track {
+  display: flex;
+  width: max-content;
+  animation: stories-slide var(--dur, 60s) linear infinite;
+}
+.stories-row-rev .stories-track {
+  animation-direction: reverse;
+}
+.stories-row:focus-within .stories-track,
+[data-paused] .stories-track {
+  animation-play-state: paused;
+}
+.stories-set {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding-right: 16px;
+}
+@keyframes stories-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stories-row {
+    overflow-x: auto;
+    mask-image: none;
+    scroll-snap-type: x proximity;
+    padding-inline: 20px;
+  }
+  .stories-track {
+    animation: none;
+  }
+  .stories-set[aria-hidden],
+  .stories-pause {
+    display: none;
+  }
+}
+
+/* Student stories: the rows slide in from the sides as they scroll into view (off with reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stories-row {
+      animation: stories-row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .stories-row-rev {
+      animation-name: stories-row-in-rev;
+    }
+  }
+}
+@keyframes stories-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stories-row-in-rev {
+  from {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
