@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { GraduationCap, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { site, trainingLine, whatsappLink } from '@/content/site';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { site, whatsappLink } from '@/content/site';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container } from '@/components/ui/Section';
 import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
@@ -12,13 +12,8 @@ export const metadata: Metadata = {
 };
 
 const CHANNELS = [
-  { icon: Phone, label: 'Staffing & Services', value: site.phone, href: site.phoneHref },
-  {
-    icon: GraduationCap,
-    label: 'Training & Placement',
-    value: trainingLine.phone,
-    href: trainingLine.phoneHref,
-  },
+  // One number for staffing and training (client, 3 Dec 2026).
+  { icon: Phone, label: 'Call Us', value: site.phone, href: site.phoneHref },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
