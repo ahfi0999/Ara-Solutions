@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...trackPages()
       .filter((t) => trackPrograms(t).length > 0)
       .map((t) => `/training-placement/${t.slug}/`),
-    '/company/about/',
+    '/about-us/',
     '/careers/',
     '/contact/',
     '/privacy/',

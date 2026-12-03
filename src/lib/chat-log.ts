@@ -4,11 +4,11 @@ import { appendRow, deleteRowsBefore, ensureTab, type SheetConfig } from '@/lib/
 /**
  * Saves Ask ARA conversations (server only): one row per question and answer in a "Chats" tab of the enquiries
  * Google Sheet, which is added on the first chat. GOOGLE_SHEETS_CHAT_ID puts them in a different spreadsheet and
- * GOOGLE_SHEETS_CHAT_TAB names another tab. Rows older than CHAT_KEEP_MONTHS are deleted, as the Privacy Notice
+ * GOOGLE_SHEETS_CHAT_TAB names another tab. Rows older than CHAT_KEEP_MONTHS are deleted, as the Privacy Policy
  * promises (checked on the first chat a server answers, then at most once a day).
  */
 
-/** How long chats are kept. The Privacy Notice states the same period: change both together. */
+/** How long chats are kept. The Privacy Policy states the same period: change both together. */
 export const CHAT_KEEP_MONTHS = 6;
 
 /** The columns, with their widths in pixels. */

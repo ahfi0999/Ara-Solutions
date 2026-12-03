@@ -9,7 +9,7 @@ import { OnThisPage } from '@/components/ui/OnThisPage';
 import { cn } from '@/lib/cn';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Privacy Notice | ARA Solutions Hyderabad' },
+  title: { absolute: 'Privacy Policy | ARA Solutions Hyderabad' },
   description:
     'How ARA Solutions collects, uses and protects your personal data across our website, training, placement and staffing services. Your rights and how to contact us.',
   alternates: { canonical: '/privacy/' },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const address = `${site.address.city}, ${site.address.region}, ${site.address.country}`;
 
-/** Turns **bold** and [label](href) in the notice text into markup. */
+/** Turns **bold** and [label](href) in the policy text into markup. */
 function rich(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
     const bold = part.match(/^\*\*([^*]+)\*\*$/);
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
         eyebrow="Legal"
         title={
           <>
-            Privacy <em>Notice</em>
+            Privacy <em>Policy</em>
           </>
         }
         intro={privacy.intro}

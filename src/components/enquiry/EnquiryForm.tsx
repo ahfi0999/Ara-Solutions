@@ -255,7 +255,7 @@ export function EnquiryForm({
           <span>
             I Agree to ARA Solutions Using My Details to Respond to My Enquiry, as Described in the{' '}
             <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
-              Privacy Notice
+              Privacy Policy
             </a>
             .
           </span>

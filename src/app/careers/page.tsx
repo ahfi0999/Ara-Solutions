@@ -77,7 +77,7 @@ export default function CareersPage() {
               </a>
               . Our{' '}
               <a href="/privacy/" className="font-medium text-text underline underline-offset-2">
-                Privacy Notice
+                Privacy Policy
               </a>{' '}
               Explains How We Handle Your CV.
             </p>

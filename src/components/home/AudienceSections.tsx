@@ -152,7 +152,7 @@ export function ResultsSplit() {
                 ))}
               </ul>
               <Link
-                href="/company/about/#case-studies"
+                href="/about-us/#case-studies"
                 className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-brand-300 hover:text-white"
               >
                 View Case Studies <ArrowRight aria-hidden className="size-4" />
@@ -187,7 +187,7 @@ export function ResultsSplit() {
                 ))}
               </ul>
               <Link
-                href="/company/about/#training-outcomes"
+                href="/about-us/#training-outcomes"
                 className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-medium text-white/85 hover:text-white"
               >
                 See Training Outcomes <ArrowRight aria-hidden className="size-4" />

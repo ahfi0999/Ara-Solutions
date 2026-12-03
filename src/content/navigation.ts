@@ -156,7 +156,7 @@ export const navigation: NavEntry[] = [
     items: trainingCategories.flatMap((category) => category.items),
     footer: { label: 'View All Courses', href: '/training-placement/' },
   },
-  { label: 'About Us', href: '/company/about/' },
+  { label: 'About Us', href: '/about-us/' },
   { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },
 ];

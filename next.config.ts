@@ -11,9 +11,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/services/training-placement/', destination: '/training-placement/', permanent: true },
-      // Our Approach and Case Studies are now parts of the About Us page.
-      { source: '/company/approach/', destination: '/company/about/#our-approach', permanent: true },
-      { source: '/company/case-studies/', destination: '/company/about/#case-studies', permanent: true },
+      // The About Us page moved from /company/about/ to /about-us/ to match its menu name (3 Dec 2026). Our Approach
+      // and Case Studies are parts of it.
+      { source: '/company/about/', destination: '/about-us/', permanent: true },
+      { source: '/company/approach/', destination: '/about-us/#our-approach', permanent: true },
+      { source: '/company/case-studies/', destination: '/about-us/#case-studies', permanent: true },
     ];
   },
   async headers() {

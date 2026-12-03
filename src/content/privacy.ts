@@ -1,7 +1,7 @@
 import { site } from './site';
 
 /**
- * The privacy notice (/privacy/), from the client's "Privacy notice" document (Nov 2026), written for India's
+ * The privacy policy (/privacy/; renamed from "Privacy Notice", client, 3 Dec 2026), from the client's "Privacy notice" document (Nov 2026), written for India's
  * Digital Personal Data Protection Act, 2023. It must describe what the site and the team really do, so update
  * it whenever a form, tool or tracking tag changes (and change `updated`). The document asks for a lawyer's
  * review before it is final.
@@ -40,7 +40,7 @@ export const privacyRequestHref = `${site.emailHref}?subject=Privacy%20Request`;
 export const privacy: Privacy = {
   updated: '2 December 2026',
   intro:
-    'This Notice Explains What Personal Information ARA Solutions Collects, Why We Collect It, Who Sees It, How Long We Keep It, and What You Can Do About It. It Applies to arasolutions.in and to the Training, Placement and Staffing Work We Do Through It, on the Phone, on WhatsApp and by Email.',
+    'This Policy Explains What Personal Information ARA Solutions Collects, Why We Collect It, Who Sees It, How Long We Keep It, and What You Can Do About It. It Applies to arasolutions.in and to the Training, Placement and Staffing Work We Do Through It, on the Phone, on WhatsApp and by Email.',
   glance: [
     'We Collect Only What We Need to Help You: Your Name, Contact Details, What You Are Looking for, and Basic Website Usage.',
     'We Use It to Answer Your Enquiry, Run Our Training and Placement, Consider Candidates for Roles, and Help Employers Hire.',
@@ -69,7 +69,7 @@ export const privacy: Privacy = {
       blocks: [
         {
           kind: 'table',
-          caption: 'Which Sections of This Notice Apply to You',
+          caption: 'Which Sections of This Policy Apply to You',
           head: ['If You Are…', 'What We Hold', 'Read Sections'],
           rows: [
             [
@@ -257,7 +257,7 @@ export const privacy: Privacy = {
             [
               'A Successor Business',
               'Relevant Records',
-              'If ARA Is Merged with, or Sold to, Another Business. We Will Tell You, and This Notice Will Keep Applying',
+              'If ARA Is Merged with, or Sold to, Another Business. We Will Tell You, and This Policy Will Keep Applying',
             ],
           ],
         },
@@ -398,11 +398,11 @@ export const privacy: Privacy = {
       blocks: [
         {
           kind: 'text',
-          text: '**Links to Other Sites.** Our Site Links to Services Such as WhatsApp and Google Maps. They Have Their Own Privacy Policies, and This Notice Does Not Cover Them.',
+          text: '**Links to Other Sites.** Our Site Links to Services Such as WhatsApp and Google Maps. They Have Their Own Privacy Policies, and This Policy Does Not Cover Them.',
         },
         {
           kind: 'text',
-          text: '**Changes to This Notice.** If We Change How We Use Your Data, We Will Update This Page and Its “Last Updated” Date. For a Significant Change, We Will Show a Notice on the Site, and We Will Ask for Your Consent Again If the Law Requires It.',
+          text: '**Changes to This Policy.** If We Change How We Use Your Data, We Will Update This Page and Its “Last Updated” Date. For a Significant Change, We Will Show a Notice on the Site, and We Will Ask for Your Consent Again If the Law Requires It.',
         },
         { kind: 'text', text: '**Contact Us, and Our Grievance Contact**' },
         { kind: 'contact' },
