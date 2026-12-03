@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { ArrowRight, BadgeCheck, Check, ChevronRight, Minus, Phone } from 'lucide-react';
 import { allPrograms, getProgram, type Program } from '@/content/programs';
 import { getHub } from '@/content/hubs';
@@ -189,9 +190,10 @@ export default function TrainingPlacementPage() {
             intro="Each Track Side by Side: Who It Suits, Whether You Need to Code and Where AI Comes In."
           />
           <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-paper shadow-soft">
-            <table className="w-full min-w-[860px] text-left">
+            {/* Phones: no header row; each track becomes a card with labelled lines (the table is too wide to fit). */}
+            <table className="w-full text-left md:min-w-[860px]">
               <caption className="sr-only">Comparison of ARA Solutions Training Tracks</caption>
-              <thead>
+              <thead className="max-md:hidden">
                 <tr className="border-b border-line text-[13px] text-muted">
                   <th scope="col" className="p-5 font-medium">
                     Track
@@ -222,8 +224,8 @@ export default function TrainingPlacementPage() {
                     ai: '—',
                   };
                   return (
-                    <tr key={track.slug} className="border-b border-line last:border-0">
-                      <th scope="row" className="p-5">
+                    <tr key={track.slug} className="border-b border-line last:border-0 max-md:flex max-md:flex-col max-md:p-5">
+                      <th scope="row" className="p-5 max-md:-order-1 max-md:block max-md:p-0">
                         <Link href={trackLink(track)} className="group flex items-center gap-3">
                           <span className={cn('size-2 shrink-0 rounded-full', trackAccent(track).dot)} />
                           <span className="text-[15px] font-semibold tracking-tight group-hover:underline">
@@ -231,13 +233,25 @@ export default function TrainingPlacementPage() {
                           </span>
                         </Link>
                       </th>
-                      <td className="p-5 text-[15px] tabular-nums">{courses.length}</td>
-                      <td className="p-5 text-[15px] text-muted">{row.bestFor}</td>
-                      <td className="p-5 text-[15px]">{row.coding}</td>
-                      <td className="p-5">
+                      <td className={cn(compareCell, 'tabular-nums')}>
+                        <CompareLabel>Courses</CompareLabel>
+                        {courses.length}
+                      </td>
+                      <td className="p-5 text-[15px] text-muted max-md:-order-1 max-md:block max-md:px-0 max-md:pb-3 max-md:pt-1.5">
+                        {row.bestFor}
+                      </td>
+                      <td className={compareCell}>
+                        <CompareLabel>Coding Needed to Start</CompareLabel>
+                        {row.coding}
+                      </td>
+                      <td className={compareCell}>
+                        <CompareLabel>Certification Prep</CompareLabel>
                         {courses.some((course) => course.certifications?.length) ? <Yes /> : <No />}
                       </td>
-                      <td className="p-5 text-[15px]">{row.ai}</td>
+                      <td className={compareCell}>
+                        <CompareLabel>AI in the Curriculum</CompareLabel>
+                        {row.ai}
+                      </td>
                     </tr>
                   );
                 })}
@@ -468,4 +482,12 @@ function TrainingJsonLd() {
     },
   ];
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+/** A comparison-table cell: a table cell on wide screens, a "label … value" line on phones. */
+const compareCell =
+  'p-5 text-[15px] max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-4 max-md:border-t max-md:border-line/60 max-md:px-0 max-md:py-2.5 max-md:text-right';
+
+function CompareLabel({ children }: { children: ReactNode }) {
+  return <span className="shrink-0 text-left text-[13px] text-muted md:hidden">{children}</span>;
 }

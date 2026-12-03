@@ -178,7 +178,7 @@ export default function AboutPage() {
                   <li key={service.slug}>
                     <Link
                       href={`/services/${service.slug}/`}
-                      className="group flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+                      className="group flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors max-sm:flex-col max-sm:gap-3 hover:border-white/25 hover:bg-white/[0.06]"
                     >
                       <span>
                         <span className="block font-semibold tracking-tight">{service.name}</span>{' '}
@@ -493,15 +493,26 @@ export default function AboutPage() {
                       {study.title}
                     </h3>
                     <p className="mt-3 text-lg leading-relaxed text-muted">{study.description}</p>
-                    <dl className="mt-8 grid grid-cols-3 gap-3">
-                      {study.metrics.map((metric) => (
-                        <div key={metric.label} className="rounded-2xl bg-canvas p-4">
+                    <dl className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+                      {study.metrics.map((metric) => {
+                        // "12 Months": the number stays big and the word is smaller and may wrap below it, so
+                        // it fits a third of a phone screen.
+                        const [number, unit] = metric.value.split(/ (.+)/);
+                        return (
+                        <div key={metric.label} className="min-w-0 rounded-2xl bg-canvas p-3 sm:p-4">
                           <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                            <Figure value={metric.value} />
+                            <Figure value={number} />
+                            {unit && (
+                              <>
+                                {' '}
+                                <span className="text-base font-semibold sm:text-xl">{unit}</span>
+                              </>
+                            )}
                           </dd>
                           <dt className="mt-1 text-[13px] leading-snug text-muted">{metric.label}</dt>
                         </div>
-                      ))}
+                        );
+                      })}
                     </dl>
                   </div>
                   <div className="space-y-5 text-[15px] leading-relaxed">

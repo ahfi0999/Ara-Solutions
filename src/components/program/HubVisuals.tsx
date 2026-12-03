@@ -256,7 +256,7 @@ export function SalaryBar({
         className="absolute inset-y-0 origin-left rounded-full bg-gradient-to-r from-brand-300 to-brand"
         style={{ left: `${(min / scale) * 100}%`, width: `${((max - min) / scale) * 100}%` }}
         initial={reduce ? false : { scaleX: 0 }}
-        animate={reduce ? undefined : revealTo(shown, { scaleX: 0 }, { scaleX: 1 })}
+        animate={reduce ? { scaleX: 1, transition: { duration: 0 } } : revealTo(shown, { scaleX: 0 }, { scaleX: 1 })}
         transition={{ duration: 1.1, ease: EASE, delay }}
       />
     </div>
@@ -301,7 +301,7 @@ export function PathSteps({ steps }: { steps: { stage: string; roles: string }[]
         <motion.span
           className="block h-full origin-left rounded-full bg-gradient-to-r from-brand via-brand-300 to-brand"
           initial={reduce ? false : { scaleX: 0 }}
-          animate={reduce ? undefined : revealTo(shown, { scaleX: 0 }, { scaleX: 1 })}
+          animate={reduce ? { scaleX: 1, transition: { duration: 0 } } : revealTo(shown, { scaleX: 0 }, { scaleX: 1 })}
           transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
         />
       </span>
@@ -312,7 +312,7 @@ export function PathSteps({ steps }: { steps: { stage: string; roles: string }[]
           key={step.stage}
           className="relative flex flex-col items-center text-center"
           initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={reduce ? undefined : revealTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0 })}
+          animate={reduce ? { opacity: 1, y: 0, transition: { duration: 0 } } : revealTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0 })}
           transition={{ duration: 0.7, ease: EASE, delay: 0.15 + index * 0.4 }}
         >
           <span
@@ -634,7 +634,7 @@ export function CourseExplorer({ courses }: { courses: ExplorerCourse[] }) {
         aria-label="Courses"
         className="grid grid-cols-2 content-start gap-1.5 border-b border-line bg-canvas/70 p-3 sm:grid-cols-4 lg:grid-cols-1 lg:border-b-0 lg:border-r"
         initial={reduce ? false : 'hidden'}
-        animate={reduce ? undefined : tabsShown ? 'show' : 'hidden'}
+        animate={reduce || tabsShown ? 'show' : 'hidden'}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}
       >
         {courses.map((course, index) => {

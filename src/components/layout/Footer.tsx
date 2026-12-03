@@ -78,7 +78,7 @@ export function Footer() {
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
             {columns.map((column) => (
               <div key={column.title}>
-                <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/40">
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/60">
                   {column.title}
                 </h2>
                 <ul className="mt-5 space-y-3">
@@ -95,10 +95,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <p>© {year} ARA Solutions. All Rights Reserved.</p>
-            <p className="text-[12px] text-white/35">
+            <p className="text-[12px] text-white/55">
               Salesforce, ServiceNow and Workday Are Trademarks of Their Respective Owners. ARA Solutions Is
               an Independent Training Provider.
             </p>
