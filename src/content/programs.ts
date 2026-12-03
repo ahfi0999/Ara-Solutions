@@ -472,7 +472,7 @@ export const programs: Program<ProgramSlug>[] = [
     // primary "servicenow training in hyderabad"; secondary "servicenow training and placement in hyderabad",
     // "servicenow admin and developer training", "servicenow certification training". Hyderabad is the only
     // location named. "ServiceNow courses" belongs to the track page and AI agent developer keywords to FDSE.
-    h1: 'ServiceNow Masters Training in Hyderabad: Admin, Development, HRSD and AI',
+    h1: 'ServiceNow Training and Placement in Hyderabad', // client, 3 Dec 2026 (was "ServiceNow Masters Training in Hyderabad: Admin, Development, HRSD and AI")
     tagline: 'Run, Build and Extend ServiceNow, Then Put Governed AI Agents to Work on It.',
     summary:
       'This ServiceNow Training in Hyderabad Takes You from Your First Login to Building on the ServiceNow AI Platform. You Learn Administration, Development and HR Service Delivery (HRSD), Then Build ServiceNow Otto (Formerly Now Assist) Skills and AI Agents and Govern Them in Super Intelligence Control Tower.',

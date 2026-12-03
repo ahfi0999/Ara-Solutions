@@ -805,3 +805,21 @@
 .page-backdrop[data-calm] .backdrop-spot {
   display: none;
 }
+
+/* Course pages, "Program at a Glance": the card spreads out sideways from its centre as the page loads. Only the
+   start is clipped (fill mode backwards), so nothing stays clipped after; the card shows as-is with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .glance-open {
+    animation: glance-open 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+  }
+}
+@keyframes glance-open {
+  from {
+    clip-path: inset(0 46% 0 46% round 24px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 24px);
+    opacity: 1;
+  }
+}
