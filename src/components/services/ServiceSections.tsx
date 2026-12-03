@@ -339,8 +339,9 @@ export function ServiceCards({ exclude, dark = false }: { exclude?: string; dark
                 </span>
               )}
               <span className="flex flex-1 flex-col p-6">
-                <span className="flex items-start justify-between gap-4">
-                  <span className="text-lg font-semibold leading-snug tracking-tight">
+                {/* Wraps: on narrow cards (three across on tablets) the button drops below a long title instead of sticking out. */}
+                <span className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+                  <span className="min-w-0 text-lg font-semibold leading-snug tracking-tight">
                     {service.shortName}
                   </span>
                   <CardButton seed={service.slug} tone={dark ? 'dark' : 'light'}>
