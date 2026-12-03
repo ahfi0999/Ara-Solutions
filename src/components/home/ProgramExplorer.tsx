@@ -160,6 +160,8 @@ export function ProgramExplorer({
 
   return (
     <div ref={top}>
+      {/* On wide screens the label row takes the tab bar's width, so the search box ends where the bar ends. */}
+      <div className="xl:w-fit">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <p className="text-[13px] font-medium text-muted">Browse by Track</p>
         {search && (
@@ -190,12 +192,13 @@ export function ProgramExplorer({
         )}
       </div>
       <LayoutGroup id="program-tabs">
-        {/* One white bar, so it reads as a filter; where it doesn't fit, it scrolls sideways with faded edges. */}
-        <div className="-mx-5 mt-3 px-5 sm:mx-0 sm:px-0">
+        {/* One white bar, so it reads as a filter. Where one line doesn't fit (phones, tablets, small laptops) the
+            tabs wrap onto more lines, so every track stays visible instead of hiding off to the side. */}
+        <div className="mt-3">
           <div
             role="tablist"
             aria-label="Training tracks"
-            className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-paper p-1.5 shadow-soft [scrollbar-width:none] max-xl:[mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] sm:inline-flex"
+            className="flex flex-wrap gap-1 rounded-3xl border border-line bg-paper p-1.5 shadow-soft xl:inline-flex xl:flex-nowrap xl:rounded-full"
           >
             {tabs.map((item) => {
               const active = item.key === tab;
@@ -208,7 +211,7 @@ export function ProgramExplorer({
                   aria-selected={active}
                   onClick={() => setTab(item.key)}
                   className={cn(
-                    'relative shrink-0 rounded-full px-3.5 py-2.5 text-[14.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy',
+                    'relative shrink-0 rounded-full px-3 py-2.5 text-[14px] font-medium sm:px-3.5 sm:text-[14.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy',
                     active ? 'text-white' : 'text-text/80 hover:bg-canvas hover:text-text',
                   )}
                 >
@@ -240,6 +243,7 @@ export function ProgramExplorer({
           </div>
         </div>
       </LayoutGroup>
+      </div>
 
       <p aria-live="polite" className="sr-only">
         {showOverview

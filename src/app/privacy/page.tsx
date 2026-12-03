@@ -52,8 +52,9 @@ function ContactCard() {
     {
       icon: Mail,
       label: 'Email',
-      value: `${site.email} (Subject Line: “Privacy Request”)`,
+      value: site.email,
       href: privacyRequestHref,
+      note: 'Subject Line: “Privacy Request”',
     },
     { icon: Phone, label: 'Phone', value: site.phone, href: site.phoneHref },
     { icon: MapPin, label: 'Address', value: address },
@@ -77,6 +78,9 @@ function ContactCard() {
                 ) : (
                   row.value
                 )}
+                {'note' in row && row.note && (
+                  <span className="mt-0.5 block text-[13px] font-normal text-white/60">{row.note}</span>
+                )}
               </dd>
             </div>
           </div>
@@ -95,17 +99,14 @@ function ContactCard() {
 
 function Table({ block }: { block: Extract<PrivacyBlock, { kind: 'table' }> }) {
   const rowHead = block.rowHead ?? 'bold';
+  // Tables with three or more columns are too wide for a phone: there each row becomes a card, with the column
+  // name above each value, so nothing is cut off at the screen edge. Two-column tables fit as they are.
+  const stack = block.head.length > 2;
   return (
-    // Phones scroll the table sideways, so the text keeps its size.
     <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
-      <table
-        className={cn(
-          'w-full text-left text-[15px] leading-relaxed',
-          block.head.length > 2 && 'min-w-[40rem]',
-        )}
-      >
+      <table className={cn('w-full text-left text-[15px] leading-relaxed', stack && 'sm:min-w-[40rem]')}>
         <caption className="sr-only">{block.caption}</caption>
-        <thead className="bg-canvas text-[13px] text-muted">
+        <thead className={cn('bg-canvas text-[13px] text-muted', stack && 'max-sm:hidden')}>
           <tr>
             {block.head.map((head) => (
               <th key={head} scope="col" className="px-4 py-3 font-medium">
@@ -116,7 +117,7 @@ function Table({ block }: { block: Extract<PrivacyBlock, { kind: 'table' }> }) {
         </thead>
         <tbody className="divide-y divide-line">
           {block.rows.map((row) => (
-            <tr key={row[0]} className="align-top">
+            <tr key={row[0]} className={cn('align-top', stack && 'max-sm:block max-sm:px-4 max-sm:py-4')}>
               {row.map((cell, j) =>
                 j === 0 ? (
                   <th
@@ -124,6 +125,7 @@ function Table({ block }: { block: Extract<PrivacyBlock, { kind: 'table' }> }) {
                     scope="row"
                     className={cn(
                       'px-4 py-3.5 text-text',
+                      stack && 'max-sm:block max-sm:p-0',
                       rowHead === 'code' && 'whitespace-nowrap font-mono text-[13px] font-medium',
                       rowHead === 'bold' && 'font-medium',
                       rowHead === 'plain' && 'font-normal',
@@ -132,7 +134,10 @@ function Table({ block }: { block: Extract<PrivacyBlock, { kind: 'table' }> }) {
                     {rich(cell)}
                   </th>
                 ) : (
-                  <td key={j} className="px-4 py-3.5">
+                  <td key={j} className={cn('px-4 py-3.5', stack && 'max-sm:block max-sm:px-0 max-sm:pb-0 max-sm:pt-3')}>
+                    {stack && (
+                      <span className="mb-0.5 block text-[13px] font-medium text-muted sm:hidden">{block.head[j]}</span>
+                    )}
                     {rich(cell)}
                   </td>
                 ),

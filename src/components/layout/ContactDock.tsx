@@ -382,11 +382,25 @@ export function ContactDock() {
         <div className="fixed bottom-6 right-6 z-40 hidden sm:block">
           <AnimatePresence mode="wait" initial={false}>
             {minimised ? (
-              <motion.button
+              <motion.div
                 key="min"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
+                className="flex flex-col items-center gap-3"
+              >
+              {/* Call button above the Ask ARA circle (client, 3 Dec 2026). Without chat the circle is already a phone. */}
+              {chatEnabled && (
+                <a
+                  href={line.phoneHref}
+                  aria-label={`Call ${line.phone}`}
+                  title={`Call ${line.phone}`}
+                  className="flex size-12 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_28px_-10px_rgb(220_38_38/0.6)] transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                >
+                  <Phone className="size-5" />
+                </a>
+              )}
+              <button
                 type="button"
                 onClick={() => minimise(false)}
                 aria-label="Contact us"
@@ -406,7 +420,8 @@ export function ContactDock() {
                     <Phone className="size-6" />
                   )}
                 </span>
-              </motion.button>
+              </button>
+              </motion.div>
             ) : (
               <motion.div
                 key="panel"
@@ -486,7 +501,7 @@ export function ContactDock() {
       )}
 
       {/* Mobile: bottom action bar. The spacer keeps the footer from hiding behind it. */}
-      <div aria-hidden="true" className="h-16 sm:hidden" />
+      <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] bg-ink sm:hidden" />
       {!open && (
         <nav
           aria-label="Contact"

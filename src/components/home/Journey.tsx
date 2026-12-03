@@ -138,7 +138,7 @@ export function Journey({
                 finished ? 'border-emerald-500/30 shadow-lift' : 'border-line shadow-soft',
               )}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
                 <p className="text-[12px] font-semibold uppercase tracking-wider text-muted">
                   {journeyFinale.label}
                 </p>
@@ -153,7 +153,7 @@ export function Journey({
                   {journeyFinale.stamp} <Check aria-hidden className="size-3.5" strokeWidth={3.5} />
                 </motion.span>
               </div>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight">{journeyFinale.title}</h3>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight">{journeyFinale.title}</h3>
               <p className="mt-2 max-w-md leading-relaxed text-muted">{journeyFinale.text}</p>
             </motion.div>
           </li>
@@ -172,7 +172,7 @@ function StepTick({ reduce }: { reduce: boolean }) {
     <span ref={ref} aria-hidden className="pointer-events-none absolute inset-0">
       <motion.span
         initial={reduce ? false : start}
-        animate={reduce ? undefined : revealTo(shown, start, { scale: 1, rotate: 0 })}
+        animate={reduce ? { scale: 1, rotate: 0, transition: { duration: 0 } } : revealTo(shown, start, { scale: 1, rotate: 0 })}
         transition={{ type: 'spring', stiffness: 420, damping: 16 }}
         className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-paper"
       >

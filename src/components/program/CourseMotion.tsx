@@ -346,7 +346,7 @@ export function PathTrack({ steps, dotClass }: { steps: number; dotClass: string
         className="absolute top-1/2 h-0.5 origin-left -translate-y-1/2 rounded-full bg-gradient-to-r from-brand to-brand-300"
         style={{ left: `${centres[0]}%`, right: `${100 - centres[centres.length - 1]}%` }}
         initial={reduce ? false : { scaleX: 0 }}
-        animate={reduce ? undefined : revealTo(shown, { scaleX: 0 }, { scaleX: 1 })}
+        animate={reduce ? { scaleX: 1, transition: { duration: 0 } } : revealTo(shown, { scaleX: 0 }, { scaleX: 1 })}
         transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
       />
       {centres.map((left, index) => (
@@ -358,7 +358,7 @@ export function PathTrack({ steps, dotClass }: { steps: number; dotClass: string
           )}
           style={{ left: `${left}%` }}
           initial={reduce ? false : { scale: 0 }}
-          animate={reduce ? undefined : revealTo(shown, { scale: 0 }, { scale: 1 })}
+          animate={reduce ? { scale: 1, transition: { duration: 0 } } : revealTo(shown, { scale: 0 }, { scale: 1 })}
           transition={{
             type: 'spring',
             stiffness: 380,

@@ -412,7 +412,8 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                 key={role.title}
                 className="rounded-2xl border border-line bg-paper p-5 transition-[border-color,box-shadow] duration-300 hover:border-ink/15 hover:shadow-soft"
               >
-                <div className="flex items-start justify-between gap-3">
+                {/* Phones: the level badge sits above the title, so a long title keeps the full width. */}
+                <div className="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
                   <p className="text-[17px] font-semibold tracking-tight">{role.title}</p>
                   {role.level && (
                     <span className="shrink-0 rounded-full bg-canvas px-2.5 py-1 text-[12px] text-muted">
@@ -429,11 +430,12 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
             <>
               <h3 className="mt-12 text-xl font-semibold tracking-tight">Salary Snapshot</h3>
               <div className="mt-5 overflow-x-auto overflow-y-hidden rounded-2xl border border-line bg-paper [scrollbar-width:none]">
-                <table className="w-full min-w-[480px] text-left">
+                <table className="w-full text-left sm:min-w-[480px]">
                   <caption className="sr-only">
                     {program.careers?.field ?? program.shortName} Salaries in India
                   </caption>
-                  <thead>
+                  {/* On phones the header is hidden and each row stacks: role on top, experience and pay below. */}
+                  <thead className="max-sm:hidden">
                     <tr className="border-b border-line text-[13px] text-muted">
                       <th scope="col" className="p-4 font-medium">
                         Role
@@ -452,13 +454,18 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                         as="tr"
                         index={index}
                         key={row.role}
-                        className="border-b border-line last:border-0"
+                        className="border-b border-line last:border-0 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-1 max-sm:p-4"
                       >
-                        <th scope="row" className="p-4 text-[15px] font-semibold tracking-tight">
+                        <th
+                          scope="row"
+                          className="p-4 text-[15px] font-semibold tracking-tight max-sm:col-span-2 max-sm:p-0"
+                        >
                           {row.role}
                         </th>
-                        <td className="p-4 text-[15px]">{row.experience}</td>
-                        <td className="p-4 text-[15px] font-medium tabular-nums">{row.pay}</td>
+                        <td className="p-4 text-[15px] max-sm:p-0 max-sm:text-muted">{row.experience}</td>
+                        <td className="p-4 text-[15px] font-medium tabular-nums max-sm:p-0 max-sm:text-right">
+                          {row.pay}
+                        </td>
                       </Item>
                     ))}
                   </tbody>
@@ -505,7 +512,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
                       href={`/training-placement/${row.slug}/`}
                       aria-current={current ? 'page' : undefined}
                       className={cn(
-                        'group flex items-center justify-between gap-6 rounded-2xl border bg-paper p-5 transition-colors',
+                        'group flex items-center justify-between gap-6 rounded-2xl border bg-paper p-5 transition-colors max-sm:flex-col max-sm:items-start max-sm:gap-3',
                         current ? 'border-ink' : 'border-line hover:border-ink/30',
                       )}
                     >
