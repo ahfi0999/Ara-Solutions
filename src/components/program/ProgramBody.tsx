@@ -69,15 +69,27 @@ function GlanceCard({ program }: { program: Program }) {
     ...(program.details?.location ? [{ icon: MapPin, label: 'Where', value: program.details.location }] : []),
   ];
   return (
-    <div className="border-flow rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-7">
-      <p className="text-lg font-semibold tracking-tight">Program at a Glance</p>
-      <dl className="mt-5 space-y-4">
+    // Wider than before, with each fact's icon in a tile (client, 3 Dec 2026). `glance-open` spreads the card out
+    // sideways from its centre when the page loads.
+    <div className="glance-open border-flow rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-8">
+      <p className="text-xl font-semibold tracking-tight">Program at a Glance</p>
+      <dl className="mt-6 space-y-2">
         {facts.map((fact, index) => (
-          <Item as="div" index={index} key={fact.label} className="flex gap-3">
-            <fact.icon aria-hidden className="mt-0.5 size-5 shrink-0 text-faint" />
-            <div>
+          <Item
+            as="div"
+            index={index}
+            key={fact.label}
+            className="group/fact -mx-3 flex items-center gap-4 rounded-2xl px-3 py-2 transition-colors duration-300 hover:bg-canvas"
+          >
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-canvas transition-[background-color,color,transform] duration-300 group-hover/fact:scale-105 group-hover/fact:bg-brand group-hover/fact:text-white">
+              <fact.icon
+                aria-hidden
+                className="size-5 text-muted transition-colors duration-300 group-hover/fact:text-white"
+              />
+            </span>
+            <div className="min-w-0">
               <dt className="text-[13px] text-muted">{fact.label}</dt>
-              <dd className={cn('text-[15px] font-medium', fact.value === ask && 'text-brand')}>
+              <dd className={cn('text-[16px] font-medium leading-snug', fact.value === ask && 'text-brand')}>
                 {fact.value}
               </dd>
             </div>
@@ -123,7 +135,7 @@ export function ProgramBody({ program, chooser }: { program: Program; chooser?: 
   const a = accent[program.accent];
   const about = program.about;
   return (
-    <div className="mx-auto grid max-w-page gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_340px] lg:gap-16">
+    <div className="mx-auto grid max-w-page gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_380px] lg:gap-12 xl:grid-cols-[1fr_420px] xl:gap-16">
       <div className="min-w-0 space-y-12">
         <Block
           id="overview"
