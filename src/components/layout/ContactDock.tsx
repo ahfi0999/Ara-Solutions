@@ -243,7 +243,7 @@ function ChatPanel({
         <p className="mt-2 text-center text-[11px] text-faint">
           AI Can Make Mistakes. Chats Are Saved so Our Team Can Help You Better.{' '}
           <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
-            Privacy Notice
+            Privacy Policy
           </a>
         </p>
       </div>

@@ -42,11 +42,11 @@ import { CardNumber } from '@/components/motion/CardNumber';
 export const metadata: Metadata = {
   title: { absolute: about.seo.title },
   description: about.seo.description,
-  alternates: { canonical: '/company/about/' },
+  alternates: { canonical: '/about-us/' },
   openGraph: {
     title: about.seo.title,
     description: about.seo.description,
-    url: '/company/about/',
+    url: '/about-us/',
     images: [shareImage],
   },
 };

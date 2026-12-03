@@ -7,12 +7,12 @@ import { Container } from '@/components/ui/Section';
 
 /** The About Us column: the page, its two parts, then the other company pages. */
 const aboutLinks = [
-  { label: 'About ARA Solutions', href: '/company/about/' },
-  { label: 'Our Approach', href: '/company/about/#our-approach' },
-  { label: 'Case Studies', href: '/company/about/#case-studies' },
+  { label: 'About ARA Solutions', href: '/about-us/' },
+  { label: 'Our Approach', href: '/about-us/#our-approach' },
+  { label: 'Case Studies', href: '/about-us/#case-studies' },
   { label: 'Careers', href: '/careers/' },
   { label: 'Contact', href: '/contact/' },
-  { label: 'Privacy Notice', href: '/privacy/' },
+  { label: 'Privacy Policy', href: '/privacy/' },
 ];
 
 export function Footer() {

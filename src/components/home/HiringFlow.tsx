@@ -1375,7 +1375,7 @@ export function HiringFlow({
           />
           {approachLink && (
             <ButtonLink
-              href="/company/about/#our-approach"
+              href="/about-us/#our-approach"
               variant="ghost-dark"
               arrow
               className="shrink-0 self-start lg:self-auto"
