@@ -752,6 +752,13 @@
   background-size: 26px 26px;
   mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.75));
 }
+/* Header dropdown cards: the site's warm off-white with a faint dot grid, so the menu is not plain white. */
+.menu-dots {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(rgb(13 17 80 / 0.11) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
 /* Brighter, red-tinted dots plus a soft halo, revealed only around the pointer. */
 .backdrop-spot {
   background-image:
