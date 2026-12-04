@@ -117,7 +117,7 @@ function MenuLink({ item, compact = false }: { item: NavItem; compact?: boolean 
     <Link
       href={item.href}
       className={cn(
-        'group/item flex items-center gap-3 rounded-xl px-3 transition-colors hover:bg-canvas focus-visible:bg-canvas',
+        'group/item flex items-center gap-3 rounded-xl px-3 transition-colors hover:bg-white focus-visible:bg-white',
         compact ? 'py-2' : 'py-2.5',
       )}
     >
@@ -155,9 +155,9 @@ function MenuLink({ item, compact = false }: { item: NavItem; compact?: boolean 
   );
 }
 
-/** The white card a dropdown sits in. */
+/** The card a dropdown sits in: warm off-white with a faint dot grid (menu-dots); rows light up white on hover. */
 const MENU_CARD =
-  'flex overflow-hidden rounded-2xl border border-line bg-white text-text shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55),0_0_0_1px_rgb(13_17_80/0.06)]';
+  'menu-dots flex overflow-hidden rounded-2xl border border-line text-text shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55),0_0_0_1px_rgb(13_17_80/0.06)]';
 
 /** Height of each stacked letter, in font sizes: capitals are 0.7em tall, so this leaves a small gap. */
 const STRIP_LETTER = 1.05;
@@ -219,7 +219,7 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
                 onFocus={() => setActive(index)}
                 className={cn(
                   'flex items-center gap-2 rounded-xl px-3 py-2.5 transition-colors',
-                  index === active ? 'bg-brand text-white' : 'text-ink hover:bg-canvas',
+                  index === active ? 'bg-brand text-white' : 'text-ink hover:bg-white',
                 )}
               >
                 <span className="min-w-0 flex-1">
@@ -273,7 +273,7 @@ function CategoryMenu({ group }: { group: NavGroup & { categories: NonNullable<N
         {current.items.length > 1 && (
           <Link
             href={current.href}
-            className="mt-2 flex items-center justify-between rounded-xl bg-canvas px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white"
+            className="mt-2 flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
           >
             See All {current.label} Courses
             <ArrowRight aria-hidden className="size-4" />
@@ -386,7 +386,7 @@ function Dropdown({
                   {group.footer && (
                     <Link
                       href={group.footer.href}
-                      className="mt-1 flex items-center justify-between rounded-xl bg-canvas px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white"
+                      className="mt-1 flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
                     >
                       {group.footer.label}
                       <ArrowRight aria-hidden className="size-4" />
