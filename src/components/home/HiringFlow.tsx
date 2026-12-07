@@ -820,9 +820,12 @@ function FlowDiagram() {
  * they travel on together. Everything follows the scroll, so nothing runs while the page is still.
  */
 const READ_LINE = 0.6;
-/** Centre of the main line (px from the left edge) and of the database line (px from the right edge). */
+/**
+ * Centre of the main line (px from the left edge) and of the database line (px from the right edge). Every step
+ * card leaves the same gap on the right (mr-8) for the database line, so the cards' right edges line up.
+ */
 const RAIL_LEFT = 24;
-const RAIL_RIGHT = 20;
+const RAIL_RIGHT = 16;
 type RedPhase = 'with' | 'jumping' | 'arrived' | 'joined';
 type PhoneStory = {
   /** Steps the navy candidate has passed. */
@@ -916,16 +919,20 @@ function PhoneStep({
         <div
           ref={cardRef}
           className={cn(
-            'relative z-20 ml-12 rounded-2xl border p-4 transition-shadow duration-300',
-            lane && 'mr-10',
-            final ? 'border-brand bg-brand text-white shadow-lift' : 'border-line bg-paper shadow-soft',
-            current && (final ? 'ring-4 ring-brand/30' : 'ring-4 ring-navy/20'),
+            'relative z-20 ml-12 mr-8 rounded-2xl border p-4 transition-shadow duration-300',
+            final
+              ? cn('border-brand bg-brand text-white shadow-lift', current && 'ring-2 ring-brand/25')
+              : current
+                ? 'border-navy/35 bg-paper shadow-lift'
+                : 'border-line bg-paper shadow-soft',
           )}
         >
           <div className="flex items-center gap-3.5">
+            {/* The step number; a spinner while it is being checked, and a green tick over it once done (no
+                separate tick column, so the text keeps the card's full width on narrow phones). */}
             <span
               className={cn(
-                'flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold',
+                'relative flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-semibold',
                 final ? 'bg-white text-brand' : 'bg-ink text-white',
               )}
             >
@@ -937,6 +944,9 @@ function PhoneStep({
               ) : (
                 pad(index + 1)
               )}
+              <AnimatePresence>
+                {done && <Tick key="tick" className="absolute inset-0 size-full ring-0" />}
+              </AnimatePresence>
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-semibold leading-tight">{step.title}</p>
@@ -945,13 +955,12 @@ function PhoneStep({
                 {final && `. ${sourcingChannels.outcome}.`}
               </p>
             </div>
-            {/* The tick has its own fixed slot, so a card never changes size when it appears. */}
-            <span className="flex size-6 shrink-0 items-center justify-center">
-              <AnimatePresence>{done && <Tick key="tick" />}</AnimatePresence>
-            </span>
           </div>
           {/* Extras (the requirement, the arrival times) get a full-width row, lined up with the title. */}
-          {children && <div className="mt-2.5 pl-[50px]">{children}</div>}
+          {/* The typed requirement (step 1) takes the card's full width on phones, so it is not cut short. */}
+          {children && (
+            <div className={cn('mt-2.5', index === 0 ? 'sm:pl-[50px]' : 'pl-[50px]')}>{children}</div>
+          )}
           {final && (
             <AnimatePresence>
               {story.passed >= hiringProcess.length && (
@@ -1025,36 +1034,30 @@ function FlowStory() {
       const first = n[0].mid;
       const last = n[n.length - 1].mid;
       const navyY = Math.min(last, Math.max(first, read));
-      const pairX = RAIL_LEFT + 12;
       const rightX = b.width - RAIL_RIGHT;
 
-      // The database candidate: dashes while the navy candidate goes from "Candidate sourcing" to its first check.
+      // The database candidate: comes out of the "Our database" card and races down its own line on the right
+      // while the navy candidate goes from "Candidate sourcing" to its first check, then waits at the end of that
+      // line, beside "Profile submission". It never crosses the cards: when the navy candidate reaches
+      // "Profile submission" it fades out, leaving its "2–4 Hrs" badge in that card.
       const from = n[1].mid;
       const to = n[2].mid;
-      const waitY = n[5].top - 22;
+      const waitY = n[5].top - 16;
       let phase: RedPhase = 'joined';
-      let rx = pairX;
-      let ry = navyY;
+      const rx = rightX;
+      let ry = waitY;
+      let redOpacity = 0;
       let redClock = '';
       if (read <= from) phase = 'with';
       else if (read < to) {
         phase = 'jumping';
         const t = (read - from) / (to - from);
-        if (t < 0.35) {
-          const k = t / 0.35;
-          rx = lerp(pairX, rightX, k);
-          ry = lerp(from, forkBox.mid, k);
-        } else {
-          rx = rightX;
-          ry = lerp(forkBox.mid, waitY, (t - 0.35) / 0.65);
-        }
+        ry = lerp(forkBox.bottom, waitY, t);
+        redOpacity = clamp01(t / 0.15);
         redClock = `${Math.round(t * 3)}h`;
       } else if (read < n[5].mid) {
         phase = 'arrived';
-        // Just before the navy candidate reaches "Profile submission", the red one crosses over to join it.
-        const k = clamp01((read - (n[5].mid - 60)) / 60);
-        rx = lerp(rightX, pairX, k);
-        ry = lerp(waitY, navyY, k);
+        redOpacity = 1 - clamp01((read - (n[5].mid - 60)) / 60);
         redClock = database.time;
       }
 
@@ -1065,12 +1068,12 @@ function FlowStory() {
         s.passed === passed && s.current === current && s.red === phase ? s : { passed, current, red: phase },
       );
 
-      const place = (el: HTMLElement, x: number, y: number) => {
+      const place = (el: HTMLElement, x: number, y: number, opacity = 1) => {
         el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-        el.style.opacity = '1';
+        el.style.opacity = opacity.toFixed(3);
       };
       place(navy, RAIL_LEFT, navyY);
-      place(red, rx, ry);
+      place(red, rx, ry, redOpacity);
 
       const rail = railRef.current;
       const nextRailBox = `${first.toFixed(0)}:${(last - first).toFixed(0)}`;
@@ -1313,9 +1316,10 @@ function FlowStory() {
           <div
             ref={redRef}
             aria-hidden
-            className="pointer-events-none absolute left-0 top-0 z-10 opacity-0 will-change-transform"
+            className="pointer-events-none absolute left-0 top-0 z-30 opacity-0 will-change-transform"
           >
-            <Avatar variant={0} className="size-8 shadow-soft ring-2 ring-brand" />
+            {/* Above the cards, in its own lane on the right (it never crosses a card). */}
+            <Avatar variant={0} className="size-7 shadow-soft ring-2 ring-brand" />
             <span
               ref={redClockRef}
               className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-brand px-1 font-mono text-[9.5px] leading-4 text-white opacity-0 transition-opacity duration-200"
