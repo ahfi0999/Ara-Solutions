@@ -23,6 +23,7 @@ import { ProgramCard } from '@/components/home/ProgramShowcase';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { AlumniMarquee } from '@/components/home/AlumniMarquee';
+import { storiesFor } from '@/content/testimonials';
 import { Journey } from '@/components/home/Journey';
 import { Faq } from '@/components/home/Faq';
 import { Reveal, Spotlight } from '@/components/motion/primitives';
@@ -485,7 +486,11 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
 
       <WhyAra title={hub.benefits.title} items={hub.benefits.items} />
 
-      <AlumniMarquee className="border-y border-line bg-paper" />
+      <AlumniMarquee
+        className="border-y border-line bg-paper"
+        stories={storiesFor(track.slug)}
+        storiesTrack={track.name.replace(/ with AI$/, '')}
+      />
       <Journey eyebrow="Training & Placement" />
       {/* The chalkboard FAQ, as on the Training & Placement page and the course pages. */}
       <Faq

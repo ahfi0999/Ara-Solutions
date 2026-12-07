@@ -3,6 +3,8 @@ import { cn } from '@/lib/cn';
 import { Container } from '@/components/ui/Section';
 import { LogoMarquee } from '@/components/home/LogoMarquee';
 import { ALUMNI_HEIGHT } from '@/components/home/Clientele';
+import { StoryCards } from '@/components/home/StoryCards';
+import type { Testimonial } from '@/content/testimonials';
 
 const ALUMNI = alumniCompanies.map((company) => ({
   id: company.logo,
@@ -15,14 +17,19 @@ const ALUMNI = alumniCompanies.map((company) => ({
  * "Where our alumni work": one rolling band of logos (pauses on hover), in the same style as the
  * home page's client section, with the spotlight: each logo turns from grey to colour as it rolls through the
  * middle. The title's lines draw out from it as the strip scrolls into view (`.title-line` in globals.css).
- * Used on the Training & Placement pages.
+ * Used on the Training & Placement pages. With `stories`, a moving row of student stories follows the logos.
  */
 export function AlumniMarquee({
   title = 'Where Our Alumni Work',
   className,
+  stories,
+  storiesTrack,
 }: {
   title?: string;
   className?: string;
+  stories?: Testimonial[];
+  /** The track's short name, e.g. "ServiceNow", when `stories` are that track's. */
+  storiesTrack?: string;
 }) {
   return (
     <section aria-labelledby="alumni-title" className={cn('py-16 sm:py-20', className)}>
@@ -39,6 +46,7 @@ export function AlumniMarquee({
           <LogoMarquee items={ALUMNI} duration={60} label={title} spotlight />
         </div>
       </Container>
+      {stories && <StoryCards items={stories} trackName={storiesTrack} />}
     </section>
   );
 }
