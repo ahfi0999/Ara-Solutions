@@ -8,6 +8,17 @@
  * While `testimonials` is empty the section is hidden.
  */
 
+import type { PageSlug } from './programs';
+
+/** The training track a story belongs to (slugs from tracks.ts). */
+export type StoryTrack =
+  | 'servicenow-courses'
+  | 'salesforce-courses'
+  | 'workday-courses'
+  | 'security'
+  | 'ai-and-data-courses'
+  | 'full-stack-courses';
+
 export type Testimonial = {
   /** The student's words. */
   quote: string;
@@ -22,6 +33,10 @@ export type Testimonial = {
   featured?: boolean;
   /** Optional square photo in public/images/testimonials/, used only with permission. */
   photo?: string;
+  /** The track, from the student's job title: the story is shown on that track's course pages. */
+  track?: StoryTrack;
+  /** The course the story clearly comes from, if it does. Only puts it first on that course's page; never shown. */
+  course?: PageSlug;
 };
 
 /**
@@ -36,6 +51,8 @@ export const testimonials: Testimonial[] = [
     role: 'ServiceNow Administrator',
     company: 'Accenture',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-admin-platform',
   },
   {
     quote:
@@ -44,6 +61,8 @@ export const testimonials: Testimonial[] = [
     role: 'Salesforce Administrator',
     company: 'Wipro',
     kind: 'course',
+    track: 'salesforce-courses',
+    course: 'salesforce-admin',
   },
   {
     quote:
@@ -52,6 +71,8 @@ export const testimonials: Testimonial[] = [
     role: 'Workday Analyst',
     company: 'LTIMindtree',
     kind: 'website',
+    track: 'workday-courses',
+    course: 'workday-hcm',
   },
   {
     quote:
@@ -60,6 +81,8 @@ export const testimonials: Testimonial[] = [
     role: 'AI Engineer',
     company: 'Microsoft',
     kind: 'course',
+    track: 'ai-and-data-courses',
+    course: 'ai-ml',
     featured: true,
   },
   {
@@ -69,6 +92,8 @@ export const testimonials: Testimonial[] = [
     role: 'Data Analyst',
     company: 'Oracle',
     kind: 'course',
+    track: 'ai-and-data-courses',
+    course: 'data-analytics',
   },
   {
     quote:
@@ -77,6 +102,7 @@ export const testimonials: Testimonial[] = [
     role: 'Software Developer',
     company: 'Persistent Systems',
     kind: 'course',
+    track: 'full-stack-courses',
   },
   {
     quote:
@@ -85,6 +111,8 @@ export const testimonials: Testimonial[] = [
     role: 'Security Analyst',
     company: 'EY',
     kind: 'website',
+    track: 'security',
+    course: 'cybersecurity',
   },
   {
     quote:
@@ -93,6 +121,8 @@ export const testimonials: Testimonial[] = [
     role: 'ITSM Analyst',
     company: 'Deloitte',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-itsm-development',
   },
   {
     quote:
@@ -101,6 +131,8 @@ export const testimonials: Testimonial[] = [
     role: 'Salesforce Developer',
     company: 'IBM',
     kind: 'course',
+    track: 'salesforce-courses',
+    course: 'salesforce',
   },
   {
     quote:
@@ -109,6 +141,8 @@ export const testimonials: Testimonial[] = [
     role: 'HCM Consultant',
     company: 'EPAM Systems',
     kind: 'course',
+    track: 'workday-courses',
+    course: 'workday-hcm',
   },
   {
     quote:
@@ -117,6 +151,8 @@ export const testimonials: Testimonial[] = [
     role: 'ML Associate',
     company: 'Amazon',
     kind: 'course',
+    track: 'ai-and-data-courses',
+    course: 'ai-ml',
   },
   {
     quote:
@@ -125,6 +161,7 @@ export const testimonials: Testimonial[] = [
     role: 'Business Analyst',
     company: 'Genpact',
     kind: 'course',
+    track: 'ai-and-data-courses',
   },
   {
     quote:
@@ -133,6 +170,7 @@ export const testimonials: Testimonial[] = [
     role: 'Full Stack Developer',
     company: 'Zoho',
     kind: 'course',
+    track: 'full-stack-courses',
   },
   {
     quote:
@@ -141,6 +179,8 @@ export const testimonials: Testimonial[] = [
     role: 'Cybersecurity Associate',
     company: 'KPMG',
     kind: 'course',
+    track: 'security',
+    course: 'cybersecurity',
   },
   {
     quote:
@@ -149,6 +189,8 @@ export const testimonials: Testimonial[] = [
     role: 'ServiceNow Developer',
     company: 'Cognizant',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-itsm-development',
   },
   {
     quote:
@@ -157,6 +199,7 @@ export const testimonials: Testimonial[] = [
     role: 'CRM Analyst',
     company: 'Tech Mahindra',
     kind: 'website',
+    track: 'salesforce-courses',
   },
   {
     quote:
@@ -165,6 +208,7 @@ export const testimonials: Testimonial[] = [
     role: 'Workday Associate',
     company: 'Virtusa',
     kind: 'website',
+    track: 'workday-courses',
   },
   {
     quote:
@@ -173,6 +217,8 @@ export const testimonials: Testimonial[] = [
     role: 'Data Science Associate',
     company: 'Fractal Analytics',
     kind: 'course',
+    track: 'ai-and-data-courses',
+    course: 'data-science',
   },
   {
     quote:
@@ -181,6 +227,7 @@ export const testimonials: Testimonial[] = [
     role: 'Software Engineer',
     company: 'Hexaware',
     kind: 'course',
+    track: 'full-stack-courses',
   },
   {
     quote:
@@ -189,6 +236,8 @@ export const testimonials: Testimonial[] = [
     role: 'HRSD Consultant',
     company: 'Capgemini',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-hrsd',
   },
   {
     quote:
@@ -197,6 +246,8 @@ export const testimonials: Testimonial[] = [
     role: 'Salesforce Consultant',
     company: 'HCLTech',
     kind: 'course',
+    track: 'salesforce-courses',
+    course: 'salesforce-admin',
   },
   {
     quote:
@@ -205,6 +256,8 @@ export const testimonials: Testimonial[] = [
     role: 'ITSM Consultant',
     company: 'Infosys',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-itsm-development',
   },
   {
     quote:
@@ -213,6 +266,8 @@ export const testimonials: Testimonial[] = [
     role: 'Salesforce Developer',
     company: 'DXC Technology',
     kind: 'website',
+    track: 'salesforce-courses',
+    course: 'salesforce',
   },
   {
     quote:
@@ -229,6 +284,8 @@ export const testimonials: Testimonial[] = [
     role: 'GRC Analyst',
     company: 'PwC',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-grc',
   },
   {
     quote:
@@ -237,6 +294,8 @@ export const testimonials: Testimonial[] = [
     role: 'ServiceNow Consultant',
     company: 'NTT DATA',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-crm',
   },
   {
     quote:
@@ -245,6 +304,7 @@ export const testimonials: Testimonial[] = [
     role: 'Integration Developer',
     company: 'CGI',
     kind: 'course',
+    track: 'servicenow-courses',
   },
   {
     quote:
@@ -253,6 +313,8 @@ export const testimonials: Testimonial[] = [
     role: 'ServiceNow Analyst',
     company: 'Mphasis',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-admin-platform',
   },
   {
     quote:
@@ -261,6 +323,8 @@ export const testimonials: Testimonial[] = [
     role: 'HRSD Analyst',
     company: 'UST',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-hrsd',
   },
   {
     quote:
@@ -269,5 +333,18 @@ export const testimonials: Testimonial[] = [
     role: 'ITSM Developer',
     company: 'Birlasoft',
     kind: 'course',
+    track: 'servicenow-courses',
+    course: 'servicenow-itsm-development',
   },
 ];
+
+/** Stories for a course or track page: that course's own stories first, then the rest of its track. */
+export function storiesFor(track: string | undefined, course?: string) {
+  const inTrack = testimonials.filter((story) => story.track && story.track === track);
+  return [...inTrack.filter((story) => story.course === course), ...inTrack.filter((story) => story.course !== course)];
+}
+
+/** Every story for pages about all the courses, the featured one first (the list already mixes the tracks). */
+export function mixedStories() {
+  return [...testimonials.filter((story) => story.featured), ...testimonials.filter((story) => !story.featured)];
+}

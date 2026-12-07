@@ -6,6 +6,7 @@ import { site } from '@/content/site';
 import { seoFor } from '@/content/seo';
 import { getHub } from '@/content/hubs';
 import { getTrack, trackHref, trackOf, trackPages, trackPrograms } from '@/content/tracks';
+import { storiesFor } from '@/content/testimonials';
 import { TrackPage } from '@/components/program/TrackPage';
 import { ProgramHero } from '@/components/program/ProgramHero';
 import { SectionNav } from '@/components/program/SectionNav';
@@ -196,7 +197,11 @@ export default async function ProgramPage({ params }: Props) {
       <LmsIncluded />
       <SectionNav sections={sections} />
       <ProgramBody program={program} chooser={chooser} />
-      <AlumniMarquee className="border-y border-line bg-paper" />
+      <AlumniMarquee
+        className="border-y border-line bg-paper"
+        stories={storiesFor(programTrack?.slug, program.slug)}
+        storiesTrack={programTrack?.name.replace(/ with AI$/, '')}
+      />
       <Journey />
       <Faq
         classroom

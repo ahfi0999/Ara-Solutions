@@ -17,6 +17,7 @@ import { ProgramExplorer } from '@/components/home/ProgramExplorer';
 import { ProgramFinder } from '@/components/home/ProgramFinder';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { AlumniMarquee } from '@/components/home/AlumniMarquee';
+import { mixedStories } from '@/content/testimonials';
 import { Journey } from '@/components/home/Journey';
 import { Faq } from '@/components/home/Faq';
 import { LmsPlatform } from '@/components/program/LmsPlatform';
@@ -386,7 +387,7 @@ export default function TrainingPlacementPage() {
 
       <LmsPlatform />
       <WhyAra title={page.benefits.title} items={page.benefits.items} />
-      <AlumniMarquee className="border-b border-line bg-paper" />
+      <AlumniMarquee className="border-b border-line bg-paper" stories={mixedStories()} />
       <Journey eyebrow="How training and placement work" />
       <Faq
         classroom

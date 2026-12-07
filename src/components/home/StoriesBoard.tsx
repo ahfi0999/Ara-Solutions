@@ -197,17 +197,20 @@ function fill(items: Testimonial[], min = 8) {
 /**
  * The stories as two rows of small cards scrolling in opposite directions. They keep moving under the cursor;
  * keyboard focus or the Pause button stops them. With reduced motion nothing moves and the rows swipe instead.
+ * `single` keeps every story in one row (the course pages, under the alumni logos).
  */
-export function StoriesBoard({ items }: { items: Testimonial[] }) {
+export function StoriesBoard({ items, single }: { items: Testimonial[]; single?: boolean }) {
   const [paused, setPaused] = useState(false);
   const rows =
-    items.length > 4 ? [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)] : [items];
+    items.length > 4 && !single
+      ? [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)]
+      : [items];
 
   return (
     <>
       <Container>
         {items.length > 0 && (
-          <div className="mt-10 flex justify-end">
+          <div className={cn('flex justify-end', single ? 'mt-6' : 'mt-10')}>
             <button
               type="button"
               aria-pressed={paused}
