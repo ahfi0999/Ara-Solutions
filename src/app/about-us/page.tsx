@@ -33,6 +33,7 @@ import { ALUMNI_HEIGHT, Clientele } from '@/components/home/Clientele';
 import { HiringFlow } from '@/components/home/HiringFlow';
 import { Journey } from '@/components/home/Journey';
 import { LogoMarquee } from '@/components/home/LogoMarquee';
+import { Testimonials } from '@/components/home/Testimonials';
 import { Figure } from '@/components/motion/primitives';
 import { Faq } from '@/components/home/Faq';
 import { ClosingCta } from '@/components/home/ClosingCta';
@@ -600,6 +601,8 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+
+      <Testimonials />
 
       {/* 9. Questions people ask */}
       <div className="border-t border-line">
