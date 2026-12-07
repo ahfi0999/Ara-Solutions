@@ -1,23 +1,16 @@
 import { Mail } from 'lucide-react';
-import { sampleTestimonials, testimonials, type Testimonial } from '@/content/testimonials';
+import { testimonials } from '@/content/testimonials';
 import { site } from '@/content/site';
 import { Container, SectionHeading } from '@/components/ui/Section';
 import { StoriesBoard } from '@/components/home/StoriesBoard';
 
-/** Real stories on the live site. The local dev server shows samples while there are none. */
-function shown(): { items: Testimonial[]; sample: boolean } {
-  if (testimonials.length) return { items: testimonials, sample: false };
-  if (process.env.NODE_ENV === 'development') return { items: sampleTestimonials, sample: true };
-  return { items: [], sample: false };
-}
-
 /**
  * Student stories (client's design, 3 Dec 2026): two rows of small cards scrolling in
- * opposite directions (or every story in a grid), and an invitation to share a story. Renders nothing until real
- * stories are added.
+ * opposite directions (or every story in a grid), and an invitation to share a story. Renders nothing if there
+ * are no stories.
  */
 export function Testimonials() {
-  const { items } = shown();
+  const items = testimonials;
   if (!items.length) return null;
 
   return (

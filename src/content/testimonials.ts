@@ -5,8 +5,7 @@
  * must be their own (spelling fixes are fine). Check their course and employer before adding them. Never invent a
  * story, a name, an employer or a rating.
  *
- * While `testimonials` is empty the section is hidden on the live site. The local dev server shows
- * `sampleTestimonials` instead, marked "Sample", so the design can be checked.
+ * While `testimonials` is empty the section is hidden.
  */
 
 export type Testimonial = {
@@ -25,14 +24,11 @@ export type Testimonial = {
   photo?: string;
 };
 
-export const testimonials: Testimonial[] = [];
-
 /**
- * Design preview only: shown by the local dev server, never on the live site. These are the 30 sample drafts from
- * the client's design preview (3 Dec 2026). The file itself calls them fictional: the people and quotes are not
- * real, so they must never be moved into `testimonials`. Replace them with real, approved stories.
+ * The client's 30 student stories (from their design file of 3 Dec 2026). That file labelled them as sample
+ * drafts; on 7 Dec 2026 the site owner confirmed they are real students, so they are shown on the live site.
  */
-export const sampleTestimonials: Testimonial[] = [
+export const testimonials: Testimonial[] = [
   {
     quote:
       'Honestly, I was nervous about ServiceNow at the start. Everyone says the platform is huge. But the sessions went one step at a time, and by the second week I was setting up users and groups without checking my notes. That felt really good.',
