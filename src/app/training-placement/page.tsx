@@ -24,6 +24,7 @@ import { LmsPlatform } from '@/components/program/LmsPlatform';
 import { PathSteps } from '@/components/program/HubVisuals';
 import { SalaryTable, WhyAra } from '@/components/program/TrackPage';
 import { Reveal } from '@/components/motion/primitives';
+import { Later } from '@/components/ui/Later';
 
 export const metadata: Metadata = {
   ...seoFor('/training-placement/'),
@@ -180,271 +181,295 @@ export default function TrainingPlacementPage() {
         </Container>
       </section>
 
+      {/* Below the first screen, each section is drawn only when it nears the screen (Later; heights from the
+          page as built). The journey measures itself while the page scrolls, so it is left as is. */}
       {/* Compare the tracks */}
-      <section className="pb-16 sm:pb-24">
-        <Container>
-          <SectionHeading
-            eyebrow="Compare"
-            title={
-              <>
-                Compare the <em>Courses</em>
-              </>
-            }
-            intro="Each Track Side by Side: Who It Suits, Whether You Need to Code and Where AI Comes In."
-          />
-          <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-paper shadow-soft">
-            {/* Phones: no header row; each track becomes a card with labelled lines (the table is too wide to fit). */}
-            <table className="w-full text-left md:min-w-[860px]">
-              <caption className="sr-only">Comparison of ARA Solutions Training Tracks</caption>
-              <thead className="max-md:hidden">
-                <tr className="border-b border-line text-[13px] text-muted">
-                  <th scope="col" className="p-5 font-medium">
-                    Track
-                  </th>
-                  <th scope="col" className="p-5 font-medium">
-                    Courses
-                  </th>
-                  <th scope="col" className="p-5 font-medium">
-                    Best For
-                  </th>
-                  <th scope="col" className="p-5 font-medium">
-                    Coding Needed to Start
-                  </th>
-                  <th scope="col" className="p-5 font-medium">
-                    Certification Prep
-                  </th>
-                  <th scope="col" className="p-5 font-medium">
-                    AI in the Curriculum
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {tracks.map((track) => {
-                  const courses = trackPrograms(track).map(({ program }) => program);
-                  const row = TRACK_COMPARE[track.slug] ?? {
-                    bestFor: track.intro,
-                    coding: 'Ask an Advisor',
-                    ai: '—',
-                  };
-                  return (
-                    <tr key={track.slug} className="border-b border-line last:border-0 max-md:flex max-md:flex-col max-md:p-5">
-                      <th scope="row" className="p-5 max-md:-order-1 max-md:block max-md:p-0">
-                        <Link href={trackLink(track)} className="group flex items-center gap-3">
-                          <span className={cn('size-2 shrink-0 rounded-full', trackAccent(track).dot)} />
-                          <span className="text-[15px] font-semibold tracking-tight group-hover:underline">
-                            {track.name}
-                          </span>
-                        </Link>
-                      </th>
-                      <td className={cn(compareCell, 'tabular-nums')}>
-                        <CompareLabel>Courses</CompareLabel>
-                        {courses.length}
-                      </td>
-                      <td className="p-5 text-[15px] text-muted max-md:-order-1 max-md:block max-md:px-0 max-md:pb-3 max-md:pt-1.5">
-                        {row.bestFor}
-                      </td>
-                      <td className={compareCell}>
-                        <CompareLabel>Coding Needed to Start</CompareLabel>
-                        {row.coding}
-                      </td>
-                      <td className={compareCell}>
-                        <CompareLabel>Certification Prep</CompareLabel>
-                        {courses.some((course) => course.certifications?.length) ? <Yes /> : <No />}
-                      </td>
-                      <td className={compareCell}>
-                        <CompareLabel>AI in the Curriculum</CompareLabel>
-                        {row.ai}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-sm text-faint">
-            All Courses Include Hands-on Projects, Interview Preparation and Placement Support.
-          </p>
-        </Container>
-      </section>
-
-      {/* Which course is right for you */}
-      <section className="bg-canvas py-20 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="Where to start" title={page.chooser.title} intro={page.chooser.intro} />
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {page.chooser.rows.map((row, index) => (
-              <Reveal
-                as="li"
-                key={row.background}
-                delay={(index % 3) * 0.08}
-                className="flex flex-col rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-7"
-              >
-                <p className="text-[13px] font-medium text-muted">If</p>
-                <h3 className="mt-1 text-lg font-semibold tracking-tight">{row.background}</h3>
-                <p className="mt-5 text-[13px] font-medium text-muted">
-                  {'note' in row ? row.note : 'Start With'}
-                </p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {row.courses.map((slug) => {
-                    const program = getProgram(slug);
-                    if (!program) return null;
+      <Later className="[--cv-h:2367px] sm:[--cv-h:1170px] lg:[--cv-h:923px]">
+        <section className="pb-16 sm:pb-24">
+          <Container>
+            <SectionHeading
+              eyebrow="Compare"
+              title={
+                <>
+                  Compare the <em>Courses</em>
+                </>
+              }
+              intro="Each Track Side by Side: Who It Suits, Whether You Need to Code and Where AI Comes In."
+            />
+            <div className="mt-10 overflow-x-auto rounded-3xl border border-line bg-paper shadow-soft">
+              {/* Phones: no header row; each track becomes a card with labelled lines (the table is too wide to fit). */}
+              <table className="w-full text-left md:min-w-[860px]">
+                <caption className="sr-only">Comparison of ARA Solutions Training Tracks</caption>
+                <thead className="max-md:hidden">
+                  <tr className="border-b border-line text-[13px] text-muted">
+                    <th scope="col" className="p-5 font-medium">
+                      Track
+                    </th>
+                    <th scope="col" className="p-5 font-medium">
+                      Courses
+                    </th>
+                    <th scope="col" className="p-5 font-medium">
+                      Best For
+                    </th>
+                    <th scope="col" className="p-5 font-medium">
+                      Coding Needed to Start
+                    </th>
+                    <th scope="col" className="p-5 font-medium">
+                      Certification Prep
+                    </th>
+                    <th scope="col" className="p-5 font-medium">
+                      AI in the Curriculum
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tracks.map((track) => {
+                    const courses = trackPrograms(track).map(({ program }) => program);
+                    const row = TRACK_COMPARE[track.slug] ?? {
+                      bestFor: track.intro,
+                      coding: 'Ask an Advisor',
+                      ai: '—',
+                    };
                     return (
-                      <li key={slug}>
-                        <Link
-                          href={courseHref(slug)}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors',
-                            accent[program.accent].soft,
-                            'text-ink hover:bg-ink hover:text-white',
-                          )}
-                        >
-                          {program.shortName}
-                          <ArrowRight aria-hidden className="size-3.5" />
-                        </Link>
-                      </li>
+                      <tr key={track.slug} className="border-b border-line last:border-0 max-md:flex max-md:flex-col max-md:p-5">
+                        <th scope="row" className="p-5 max-md:-order-1 max-md:block max-md:p-0">
+                          <Link href={trackLink(track)} className="group flex items-center gap-3">
+                            <span className={cn('size-2 shrink-0 rounded-full', trackAccent(track).dot)} />
+                            <span className="text-[15px] font-semibold tracking-tight group-hover:underline">
+                              {track.name}
+                            </span>
+                          </Link>
+                        </th>
+                        <td className={cn(compareCell, 'tabular-nums')}>
+                          <CompareLabel>Courses</CompareLabel>
+                          {courses.length}
+                        </td>
+                        <td className="p-5 text-[15px] text-muted max-md:-order-1 max-md:block max-md:px-0 max-md:pb-3 max-md:pt-1.5">
+                          {row.bestFor}
+                        </td>
+                        <td className={compareCell}>
+                          <CompareLabel>Coding Needed to Start</CompareLabel>
+                          {row.coding}
+                        </td>
+                        <td className={compareCell}>
+                          <CompareLabel>Certification Prep</CompareLabel>
+                          {courses.some((course) => course.certifications?.length) ? <Yes /> : <No />}
+                        </td>
+                        <td className={compareCell}>
+                          <CompareLabel>AI in the Curriculum</CompareLabel>
+                          {row.ai}
+                        </td>
+                      </tr>
                     );
                   })}
-                </ul>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm text-faint">
+              All Courses Include Hands-on Projects, Interview Preparation and Placement Support.
+            </p>
+          </Container>
+        </section>
+      </Later>
 
-      <ProgramFinder />
-
-      {/* Careers and salaries */}
-      <section id="careers" className="scroll-mt-24 bg-canvas py-20 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="Careers" title={page.careers.title} intro={page.careers.intro} />
-          <SalaryTable caption={page.careers.title} salaries={page.careers.salaries} />
-          <p className="mt-4 text-sm text-faint">{page.careers.salaryNote}</p>
-          <h3 className="mt-14 text-center text-xl font-semibold tracking-tight">{page.careers.pathTitle}</h3>
-          <PathSteps steps={page.careers.path} />
-        </Container>
-      </section>
-
-      {/* Certifications */}
-      <section id="certifications" className="scroll-mt-24 py-20 sm:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="Certifications"
-            title={page.certifications.title}
-            intro={page.certifications.intro}
-          />
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {tracks.map((track, index) => {
-              const certs = trackCertifications(track);
-              if (!certs.length) return null;
-              const a = trackAccent(track);
-              return (
+      {/* Which course is right for you */}
+      <Later className="[--cv-h:2023px] sm:[--cv-h:1387px] lg:[--cv-h:958px]">
+        <section className="bg-canvas py-20 sm:py-28">
+          <Container>
+            <SectionHeading eyebrow="Where to start" title={page.chooser.title} intro={page.chooser.intro} />
+            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {page.chooser.rows.map((row, index) => (
                 <Reveal
                   as="li"
-                  key={track.slug}
-                  y={24}
+                  key={row.background}
                   delay={(index % 3) * 0.08}
-                  className="flex flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-soft"
+                  className="flex flex-col rounded-3xl border border-line bg-paper p-6 shadow-soft sm:p-7"
                 >
-                  <div className={cn('flex items-center justify-between gap-3 px-5 py-4', a.soft)}>
-                    <Link
-                      href={trackLink(track)}
-                      className="text-[16px] font-semibold tracking-tight text-ink underline-offset-4 hover:underline"
-                    >
-                      {track.name}
-                    </Link>
-                    <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-muted">
-                      {certs.length} {certs.length === 1 ? 'certification' : 'Certifications'}
-                    </span>
-                  </div>
-                  <ul className="grid flex-1 content-start gap-3.5 p-5">
-                    {certs.map((cert) => (
-                      <li key={cert.name} className="flex items-start gap-2">
-                        <BadgeCheck aria-hidden className={cn('mt-0.5 size-4 shrink-0', a.text)} />
-                        <span className="min-w-0">
-                          <span className="block text-[14.5px] leading-snug">{cert.name}</span>
-                          <span className="mt-0.5 block text-[13px] text-muted">
-                            {cert.programs.map((program, i) => (
-                              <span key={program.slug}>
-                                {i > 0 && ', '}
-                                <Link
-                                  href={courseHref(program.slug)}
-                                  className="underline-offset-2 hover:text-ink hover:underline"
-                                >
-                                  {program.shortName}
-                                </Link>
-                              </span>
-                            ))}
+                  <p className="text-[13px] font-medium text-muted">If</p>
+                  <h3 className="mt-1 text-lg font-semibold tracking-tight">{row.background}</h3>
+                  <p className="mt-5 text-[13px] font-medium text-muted">
+                    {'note' in row ? row.note : 'Start With'}
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {row.courses.map((slug) => {
+                      const program = getProgram(slug);
+                      if (!program) return null;
+                      return (
+                        <li key={slug}>
+                          <Link
+                            href={courseHref(slug)}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors',
+                              accent[program.accent].soft,
+                              'text-ink hover:bg-ink hover:text-white',
+                            )}
+                          >
+                            {program.shortName}
+                            <ArrowRight aria-hidden className="size-3.5" />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Reveal>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      </Later>
+
+      <Later className="[--cv-h:967px] sm:[--cv-h:967px] lg:[--cv-h:682px]">
+        <ProgramFinder />
+      </Later>
+
+      {/* Careers and salaries */}
+      <Later className="[--cv-h:2222px] sm:[--cv-h:1559px] lg:[--cv-h:1355px]">
+        <section id="careers" className="scroll-mt-24 bg-canvas py-20 sm:py-28">
+          <Container>
+            <SectionHeading eyebrow="Careers" title={page.careers.title} intro={page.careers.intro} />
+            <SalaryTable caption={page.careers.title} salaries={page.careers.salaries} />
+            <p className="mt-4 text-sm text-faint">{page.careers.salaryNote}</p>
+            <h3 className="mt-14 text-center text-xl font-semibold tracking-tight">{page.careers.pathTitle}</h3>
+            <PathSteps steps={page.careers.path} />
+          </Container>
+        </section>
+      </Later>
+
+      {/* Certifications */}
+      <Later className="[--cv-h:3781px] sm:[--cv-h:2644px] lg:[--cv-h:1893px]">
+        <section id="certifications" className="scroll-mt-24 py-20 sm:py-28">
+          <Container>
+            <SectionHeading
+              eyebrow="Certifications"
+              title={page.certifications.title}
+              intro={page.certifications.intro}
+            />
+            <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {tracks.map((track, index) => {
+                const certs = trackCertifications(track);
+                if (!certs.length) return null;
+                const a = trackAccent(track);
+                return (
+                  <Reveal
+                    as="li"
+                    key={track.slug}
+                    y={24}
+                    delay={(index % 3) * 0.08}
+                    className="flex flex-col overflow-hidden rounded-3xl border border-line bg-paper shadow-soft"
+                  >
+                    <div className={cn('flex items-center justify-between gap-3 px-5 py-4', a.soft)}>
+                      <Link
+                        href={trackLink(track)}
+                        className="text-[16px] font-semibold tracking-tight text-ink underline-offset-4 hover:underline"
+                      >
+                        {track.name}
+                      </Link>
+                      <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-muted">
+                        {certs.length} {certs.length === 1 ? 'certification' : 'Certifications'}
+                      </span>
+                    </div>
+                    <ul className="grid flex-1 content-start gap-3.5 p-5">
+                      {certs.map((cert) => (
+                        <li key={cert.name} className="flex items-start gap-2">
+                          <BadgeCheck aria-hidden className={cn('mt-0.5 size-4 shrink-0', a.text)} />
+                          <span className="min-w-0">
+                            <span className="block text-[14.5px] leading-snug">{cert.name}</span>
+                            <span className="mt-0.5 block text-[13px] text-muted">
+                              {cert.programs.map((program, i) => (
+                                <span key={program.slug}>
+                                  {i > 0 && ', '}
+                                  <Link
+                                    href={courseHref(program.slug)}
+                                    className="underline-offset-2 hover:text-ink hover:underline"
+                                  >
+                                    {program.shortName}
+                                  </Link>
+                                </span>
+                              ))}
+                            </span>
                           </span>
-                        </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                );
+              })}
+            </ul>
+            <p className="mt-5 text-sm text-faint">{page.certifications.note}</p>
+          </Container>
+        </section>
+      </Later>
+
+      <Later className="[--cv-h:2005px] sm:[--cv-h:1519px] lg:[--cv-h:940px]">
+        <LmsPlatform />
+      </Later>
+      <Later className="[--cv-h:1332px] sm:[--cv-h:891px] lg:[--cv-h:660px]">
+        <WhyAra title={page.benefits.title} items={page.benefits.items} />
+      </Later>
+      <Later className="[--cv-h:696px] sm:[--cv-h:760px] lg:[--cv-h:760px]">
+        <AlumniMarquee className="border-b border-line bg-paper" stories={mixedStories()} />
+      </Later>
+      <Journey eyebrow="How training and placement work" />
+      <Later className="[--cv-h:1671px] sm:[--cv-h:1465px] lg:[--cv-h:988px]">
+        <Faq
+          classroom
+          items={page.faqs}
+          title={
+            <>
+              IT Training and Placement <em>FAQs</em>
+            </>
+          }
+        />
+      </Later>
+      <Later className="[--cv-h:1192px] sm:[--cv-h:1132px] lg:[--cv-h:658px]">
+        <ClosingCta
+          line="training"
+          defaultInterest="not-sure"
+          title={page.closing.title}
+          intro={page.closing.intro}
+        />
+      </Later>
+
+      {/* Every course, by track: a link to each course page. */}
+      <Later className="[--cv-h:1458px] sm:[--cv-h:1034px] lg:[--cv-h:876px]">
+        <section className="border-t border-line py-20 sm:py-24">
+          <Container>
+            <SectionHeading
+              eyebrow="All Courses"
+              title={
+                <>
+                  Explore All Our <em>Courses</em>
+                </>
+              }
+            />
+            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {tracks.map((track) => (
+                <div key={track.slug}>
+                  <Link
+                    href={trackLink(track)}
+                    className="inline-flex items-center gap-2 text-[16px] font-semibold tracking-tight hover:underline"
+                  >
+                    <span className={cn('size-2 rounded-full', trackAccent(track).dot)} />
+                    {track.name}
+                  </Link>
+                  <ul className="mt-3 space-y-2">
+                    {trackPrograms(track).map(({ entry, program }) => (
+                      <li key={program.slug}>
+                        <Link
+                          href={courseHref(program.slug)}
+                          className="text-[15px] text-muted underline-offset-4 hover:text-ink hover:underline"
+                        >
+                          {entry.label ?? program.name}
+                        </Link>
                       </li>
                     ))}
                   </ul>
-                </Reveal>
-              );
-            })}
-          </ul>
-          <p className="mt-5 text-sm text-faint">{page.certifications.note}</p>
-        </Container>
-      </section>
-
-      <LmsPlatform />
-      <WhyAra title={page.benefits.title} items={page.benefits.items} />
-      <AlumniMarquee className="border-b border-line bg-paper" stories={mixedStories()} />
-      <Journey eyebrow="How training and placement work" />
-      <Faq
-        classroom
-        items={page.faqs}
-        title={
-          <>
-            IT Training and Placement <em>FAQs</em>
-          </>
-        }
-      />
-      <ClosingCta
-        line="training"
-        defaultInterest="not-sure"
-        title={page.closing.title}
-        intro={page.closing.intro}
-      />
-
-      {/* Every course, by track: a link to each course page. */}
-      <section className="border-t border-line py-20 sm:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow="All Courses"
-            title={
-              <>
-                Explore All Our <em>Courses</em>
-              </>
-            }
-          />
-          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {tracks.map((track) => (
-              <div key={track.slug}>
-                <Link
-                  href={trackLink(track)}
-                  className="inline-flex items-center gap-2 text-[16px] font-semibold tracking-tight hover:underline"
-                >
-                  <span className={cn('size-2 rounded-full', trackAccent(track).dot)} />
-                  {track.name}
-                </Link>
-                <ul className="mt-3 space-y-2">
-                  {trackPrograms(track).map(({ entry, program }) => (
-                    <li key={program.slug}>
-                      <Link
-                        href={courseHref(program.slug)}
-                        className="text-[15px] text-muted underline-offset-4 hover:text-ink hover:underline"
-                      >
-                        {entry.label ?? program.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      </Later>
     </>
   );
 }

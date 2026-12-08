@@ -16,7 +16,7 @@ import { FaqTabs } from '@/components/home/FaqTabs';
 import { AudienceSwitch } from '@/components/home/AudienceSwitch';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { INLINE_LINK } from '@/lib/internal-links';
-import { cn } from '@/lib/cn';
+import { Later } from '@/components/ui/Later';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -31,16 +31,6 @@ const faqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 };
-
-/**
- * A long section further down the page: the browser skips laying it out and drawing it until it nears the screen
- * (`.cv-auto` in globals.css), so the page opens and scrolls faster on phones. `className` sets --cv-h, the
- * section's usual height on phones, tablets and laptops, which holds its place until then. Not used on the hiring
- * timeline or the journey, which measure themselves while the page scrolls.
- */
-function Later({ className, children }: { className: string; children: React.ReactNode }) {
-  return <div className={cn('cv-auto', className)}>{children}</div>;
-}
 
 /** The home page gives staffing and training equal weight: one half for businesses, one for individuals. */
 export default function HomePage() {
