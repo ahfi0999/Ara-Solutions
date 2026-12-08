@@ -11,7 +11,7 @@ export type SheetConfig = {
   clientEmail: string;
   /** The service account's private key; "\n" escapes (as stored in env files) are turned back into new lines. */
   privateKey: string;
-  /** Tab to write to (default Sheet1). */
+  /** Tab to write to (default Sheet1, Google's name for a new sheet's first tab). */
   tab?: string;
 };
 
@@ -47,10 +47,10 @@ async function accessToken({ clientEmail, privateKey }: SheetConfig) {
   return cached.token;
 }
 
-/** One call to the Sheets API; throws on an error answer. */
-async function sheetsApi<T>(config: SheetConfig, path: string, body?: object): Promise<T> {
+/** One call to the Sheets API (a GET, or a POST with a body unless `method` says PUT); throws on an error answer. */
+async function sheetsApi<T>(config: SheetConfig, path: string, body?: object, method?: 'PUT'): Promise<T> {
   const response = await fetch(`${API}/${config.sheetId}${path}`, {
-    method: body ? 'POST' : 'GET',
+    method: method ?? (body ? 'POST' : 'GET'),
     headers: {
       Authorization: `Bearer ${await accessToken(config)}`,
       ...(body && { 'Content-Type': 'application/json' }),
@@ -71,6 +71,14 @@ export async function appendRow(config: SheetConfig, row: string[]) {
     `/values/${range(config.tab ?? 'Sheet1', 'A1')}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
     { values: [row] },
   );
+}
+
+/**
+ * Writes `row` over row 1 of the tab (its header). Used by the enquiry self-check: writing the header that is
+ * already there changes nothing, yet proves the site can still edit the sheet.
+ */
+export async function setHeader(config: SheetConfig & { tab: string }, row: string[]) {
+  await sheetsApi(config, `/values/${range(config.tab, 'A1')}?valueInputOption=RAW`, { values: [row] }, 'PUT');
 }
 
 type TabInfo = { sheetId: number; title: string };
