@@ -1,0 +1,29 @@
+# Checks every 3 hours that the live enquiry form can still save leads (arasolutions.in/api/enquiry/health/).
+# If it cannot, this run fails and GitHub emails the account that last changed this file, so a broken form is
+# noticed within hours instead of days. It tries 3 times, a minute apart, before failing, to avoid false alarms.
+# It changes nothing on the site or in the sheet (the check rewrites the sheet's header row with the same text).
+# Run it by hand from the repository's Actions tab ("Enquiry form check" > Run workflow).
+name: Enquiry form check
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The live enquiry form can save leads
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -s -o result.json -w '%{http_code}' --max-time 60 "https://arasolutions.in/api/enquiry/health/?run=$GITHUB_RUN_ID-$attempt")
+            echo "Attempt $attempt: HTTP $code"; cat result.json 2>/dev/null; echo
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 60
+          done
+          echo "::error title=Enquiry form is broken::The live enquiry form cannot save leads. Visitors see 'We Could Not Send Your Enquiry'. Check the Google Sheet (shared with the website's account, Leads tab) and the Amplify environment variables."
+          exit 1
