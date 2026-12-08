@@ -163,7 +163,9 @@ export default function TrainingPlacementPage() {
       {/* Training tracks */}
       <section className="py-16 sm:py-20">
         <Container>
+          {/* On phones this heading peeks into the first screen under the short top section, so it shows at once. */}
           <SectionHeading
+            immediate
             eyebrow="Training tracks"
             title={
               <>

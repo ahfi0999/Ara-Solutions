@@ -58,6 +58,7 @@ export function SectionHeading({
   tone = 'light',
   className,
   as: Tag = 'h2',
+  immediate,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
@@ -66,11 +67,20 @@ export function SectionHeading({
   tone?: 'light' | 'dark';
   className?: string;
   as?: 'h1' | 'h2';
+  /**
+   * Show from the first paint with only a short rise, instead of fading in once scrolled to (see HeadingReveal).
+   * A page's main heading (h1) always does. Set it on a heading that can sit in the first screen, e.g. right under
+   * a short top section on phones, or Google's speed test waits for it.
+   */
+  immediate?: boolean;
 }) {
   const dark = tone === 'dark';
   const centred = align === 'center';
   return (
-    <HeadingReveal className={cn(centred ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}>
+    <HeadingReveal
+      className={cn(centred ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}
+      immediate={immediate ?? Tag === 'h1'}
+    >
       {[
         eyebrow ? (
           <Eyebrow key="eyebrow" tone={tone} centred={centred}>
