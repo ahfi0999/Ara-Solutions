@@ -53,8 +53,10 @@ const OUTER_SLOTS = 8;
  * where alumni work) on the outer ring, both slowly orbiting. Pulses travel outwards, and a beam
  * shoots to one company at a time; every other beam swaps that logo for the next company.
  */
-export function TalentOrbit() {
+export function TalentOrbit({ paused = false }: { paused?: boolean }) {
   const reduce = useReducedMotionSafe();
+  // Paused (scrolled off screen): the timers stop as well as the spinning (the hero marks itself data-paused).
+  const still = reduce || paused;
   const [pulse, setPulse] = useState(0);
   // A pulse shooting from the ARA mark to one company logo; `hit` lights that logo up on arrival.
   const [beam, setBeam] = useState<{ id: number; index: number } | null>(null);
@@ -91,23 +93,23 @@ export function TalentOrbit() {
   // More programs than slots: every few seconds one chip makes way for the next program,
   // so every course appears over time while the ring stays uncluttered.
   useEffect(() => {
-    if (reduce || programs.length <= SLOTS) return;
+    if (still || programs.length <= SLOTS) return;
     const timer = setInterval(() => {
       const { slot, next } = cursor.current;
       setSlots((current) => current.map((value, i) => (i === slot ? next : value)));
       cursor.current = { slot: (slot + 1) % SLOTS, next: (next + 1) % programs.length };
     }, ROTATE_EVERY_MS);
     return () => clearInterval(timer);
-  }, [reduce]);
+  }, [still]);
 
   useEffect(() => {
-    if (reduce) return;
+    if (still) return;
     const timer = setInterval(() => setPulse((value) => value + 1), 2600);
     return () => clearInterval(timer);
-  }, [reduce]);
+  }, [still]);
 
   useEffect(() => {
-    if (reduce) return;
+    if (still) return;
     let id = 0;
     let last = -1;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -132,7 +134,7 @@ export function TalentOrbit() {
       clearInterval(timer);
       timers.forEach(clearTimeout);
     };
-  }, [reduce]);
+  }, [still]);
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[560px] select-none" aria-hidden>
@@ -231,7 +233,7 @@ export function TalentOrbit() {
                     animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                     exit={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-ink-2/90 px-2.5 py-1 text-[10.5px] font-medium text-white/90 shadow-[0_8px_24px_-10px_rgb(0_0_0/0.7)] backdrop-blur sm:px-3 sm:py-1.5 sm:text-[12.5px]"
+                    className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-ink-2/95 px-2.5 py-1 text-[10.5px] font-medium text-white/90 shadow-[0_8px_24px_-10px_rgb(0_0_0/0.7)] sm:px-3 sm:py-1.5 sm:text-[12.5px]"
                   >
                     <span className={cn('size-1.5 rounded-full', accent[program.accent].dot)} />
                     {program.shortName}

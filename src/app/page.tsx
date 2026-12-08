@@ -16,6 +16,7 @@ import { FaqTabs } from '@/components/home/FaqTabs';
 import { AudienceSwitch } from '@/components/home/AudienceSwitch';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { INLINE_LINK } from '@/lib/internal-links';
+import { cn } from '@/lib/cn';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -31,6 +32,16 @@ const faqJsonLd = {
   })),
 };
 
+/**
+ * A long section further down the page: the browser skips laying it out and drawing it until it nears the screen
+ * (`.cv-auto` in globals.css), so the page opens and scrolls faster on phones. `className` sets --cv-h, the
+ * section's usual height on phones, tablets and laptops, which holds its place until then. Not used on the hiring
+ * timeline or the journey, which measure themselves while the page scrolls.
+ */
+function Later({ className, children }: { className: string; children: React.ReactNode }) {
+  return <div className={cn('cv-auto', className)}>{children}</div>;
+}
+
 /** The home page gives staffing and training equal weight: one half for businesses, one for individuals. */
 export default function HomePage() {
   return (
@@ -39,7 +50,9 @@ export default function HomePage() {
       <Hero />
       <Divisions />
       {/* Proof for both audiences: clients we hire for, and where alumni work. */}
-      <Clientele />
+      <Later className="[--cv-h:766px] sm:[--cv-h:886px] lg:[--cv-h:729px]">
+        <Clientele />
+      </Later>
 
       {/* ── For businesses ── */}
       <AudienceBand
@@ -71,9 +84,13 @@ export default function HomePage() {
         cta="Explore Staffing Services"
         icon={Building2}
       />
-      <ServicesOverview />
+      <Later className="[--cv-h:3076px] sm:[--cv-h:2275px] lg:[--cv-h:1434px]">
+        <ServicesOverview />
+      </Later>
       <HiringFlow />
-      <WhyAra />
+      <Later className="[--cv-h:3684px] sm:[--cv-h:2136px] lg:[--cv-h:1884px]">
+        <WhyAra />
+      </Later>
 
       {/* ── For individuals ── */}
       <AudienceBand
@@ -85,15 +102,27 @@ export default function HomePage() {
         cta="Explore All Programs"
         icon={GraduationCap}
       />
-      <ProgramShowcase />
-      <TrainingPillars />
+      <Later className="[--cv-h:3256px] sm:[--cv-h:1993px] lg:[--cv-h:1482px]">
+        <ProgramShowcase />
+      </Later>
+      <Later className="[--cv-h:2810px] sm:[--cv-h:1760px] lg:[--cv-h:1281px]">
+        <TrainingPillars />
+      </Later>
       <Journey eyebrow="Your journey" id="journey" />
-      <ProgramFinder />
+      <Later className="[--cv-h:967px] sm:[--cv-h:967px] lg:[--cv-h:682px]">
+        <ProgramFinder />
+      </Later>
 
       {/* ── Results and questions, for both ── */}
-      <ResultsSplit />
-      <FaqTabs />
-      <ClosingCta />
+      <Later className="[--cv-h:1774px] sm:[--cv-h:1560px] lg:[--cv-h:1037px]">
+        <ResultsSplit />
+      </Later>
+      <Later className="[--cv-h:1248px] sm:[--cv-h:1074px] lg:[--cv-h:988px]">
+        <FaqTabs />
+      </Later>
+      <Later className="[--cv-h:1163px] sm:[--cv-h:1081px] lg:[--cv-h:658px]">
+        <ClosingCta />
+      </Later>
 
       <AudienceSwitch />
     </>
