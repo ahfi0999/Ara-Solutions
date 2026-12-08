@@ -7,7 +7,7 @@ import { heroStatGroups, site } from '@/content/site';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Section';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
-import { CountUp, EASE, Magnetic, RiseWords, useReducedMotionSafe } from '@/components/motion/primitives';
+import { CountUp, EASE, Magnetic, RiseWords, useOnScreen, useReducedMotionSafe } from '@/components/motion/primitives';
 import { TalentOrbit } from '@/components/visuals/TalentOrbit';
 import { HeroNetwork } from '@/components/visuals/HeroNetwork';
 import { MediaBackground } from '@/components/motion/MediaBackground';
@@ -37,6 +37,8 @@ const STAT_TONES = {
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotionSafe();
+  // Scrolled past (or tab in the background): the drifting glows and the orbit stop until it comes back.
+  const onScreen = useOnScreen(ref);
   const mx = useMotionValue(-1000);
   const my = useMotionValue(-1000);
   const spotlight = useMotionTemplate`radial-gradient(600px circle at ${mx}px ${my}px, rgb(255 255 255 / 0.07), transparent 60%)`;
@@ -50,6 +52,7 @@ export function Hero() {
   return (
     <section
       ref={ref}
+      data-paused={onScreen ? undefined : ''}
       className="relative isolate overflow-hidden bg-ink pb-16 pt-24 text-white [@media(max-width:639px)_and_(max-height:600px)]:pt-[5.25rem] sm:pb-20 sm:pt-[clamp(6.5rem,15vh,10rem)]"
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
@@ -66,17 +69,6 @@ export function Hero() {
         control
         overlayClassName="bg-gradient-to-r from-ink/90 via-ink/75 to-ink/55"
       />
-      {/* Background: drifting aurora, moving talent network, cursor light */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="blob-a absolute -right-[10%] -top-[20%] size-[70vw] max-w-[900px] rounded-full bg-[radial-gradient(circle,rgb(46_58_190/0.55),transparent_65%)] blur-3xl" />
-        <div className="blob-b absolute -bottom-[30%] -left-[15%] size-[60vw] max-w-[800px] rounded-full bg-[radial-gradient(circle,rgb(229_35_45/0.35),transparent_65%)] blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_40%,rgb(31_38_128/0.55),transparent)]" />
-        <div className="grid-lines absolute inset-0 opacity-50" />
-        <HeroNetwork className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,rgb(0_0_0/0.5),black_55%)]" />
-        {!reduce && <motion.div className="absolute inset-0" style={{ background: spotlight }} />}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
-      </div>
-
       <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 [&>*]:min-w-0">
         <motion.div style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}>
           <h1 className="text-balance text-[length:clamp(1.95rem,9.4vw,2.4rem)] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[length:clamp(2.6rem,min(4.2vw,7.4vh),4.1rem)] [@media(max-width:639px)_and_(max-height:600px)]:text-[length:clamp(1.7rem,8.4vw,2.05rem)]">
@@ -121,7 +113,7 @@ export function Hero() {
           transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}
           style={reduce ? undefined : { y: orbitY }}
         >
-          <TalentOrbit />
+          <TalentOrbit paused={!onScreen} />
         </motion.div>
       </Container>
 
@@ -156,6 +148,19 @@ export function Hero() {
           })}
         </div>
       </Container>
+      {/* Background: drifting aurora, moving talent network, cursor light. Last in the hero's markup (it sits
+          behind everything either way, -z-10): a slow phone can draw the page while still reading it, and these
+          glows are placed by the hero's height, so if they came first they would jump as the rest of the hero
+          arrived (layout shift, which Google counts against the page). Last, they only appear once it is complete. */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <div className="blob-a absolute -right-[10%] -top-[20%] size-[70vw] max-w-[900px] rounded-full bg-[radial-gradient(circle,rgb(46_58_190/0.55),transparent_65%)] blur-3xl" />
+        <div className="blob-b absolute -bottom-[30%] -left-[15%] size-[60vw] max-w-[800px] rounded-full bg-[radial-gradient(circle,rgb(229_35_45/0.35),transparent_65%)] blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_40%,rgb(31_38_128/0.55),transparent)]" />
+        <div className="grid-lines absolute inset-0 opacity-50" />
+        <HeroNetwork className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,rgb(0_0_0/0.5),black_55%)]" />
+        {!reduce && <motion.div className="absolute inset-0" style={{ background: spotlight }} />}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
+      </div>
     </section>
   );
 }

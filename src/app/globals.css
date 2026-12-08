@@ -416,6 +416,22 @@
 
 /* ---------- Motion layer ---------- */
 
+/* Long sections further down a page: the browser skips laying out and drawing them (and their animations) until
+   they come near the screen, so the page opens and scrolls faster on phones. --cv-h is the section's usual
+   height, held in its place until it is first drawn (then the browser remembers the real height). Only on
+   sections where nothing sticks out (a skipped section is cut to its own box). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--cv-h, 1000px);
+}
+
+/* A section scrolled off screen (or in a background tab) marks itself data-paused (useOnScreen): every endless
+   animation inside it stops until it comes back, so the phone does no work for motion nobody can see. */
+[data-paused],
+[data-paused] * {
+  animation-play-state: paused !important;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -502,6 +518,40 @@
   [data-reveal] .eyebrow-line {
     transform: none;
     transition: none;
+  }
+}
+
+/* Scroll reveals (Reveal and HeadingReveal in components/motion), as CSS transitions so the browser runs them off
+   the main thread. The element waits faded and lowered; once it is in view the script marks it (data-revealed, or
+   data-shown on the heading block) and it rises in. Once it has left the screen the mark goes and it drops back
+   at once (no transition on the way out), ready to rise again on the next visit. Reduced motion: simply shown. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 28px), 0);
+}
+.reveal[data-revealed] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+.heading-rise {
+  opacity: 0;
+  transform: translate3d(0, 60%, 0);
+}
+[data-reveal][data-shown] > div > .heading-rise {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0s),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .heading-rise {
+    opacity: 1;
+    transform: none;
   }
 }
 

@@ -18,7 +18,16 @@ import {
   type Target,
   type TargetAndTransition,
 } from 'motion/react';
-import { Children, Fragment, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import {
+  Children,
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { cn } from '@/lib/cn';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -42,6 +51,82 @@ export function useReplayInView(
     else if (!onScreen) setShown(false);
   }, [entered, onScreen]);
   return shown;
+}
+
+/**
+ * One pair of IntersectionObservers per set of margins, shared by every replaying reveal that uses it (instead of
+ * two per element). They set `attribute` on an element once it comes `margin` into the window and remove it once
+ * the element has left the window completely (by `drop` px above the top, see below), straight on the element, so
+ * React does not re-render anything.
+ */
+const replayObservers = new Map<string, { enter: IntersectionObserver; leave: IntersectionObserver }>();
+
+function watchReplay(element: Element, attribute: string, margin: string, drop: number) {
+  const key = `${attribute}|${margin}|${drop}`;
+  let pair = replayObservers.get(key);
+  if (!pair) {
+    pair = {
+      enter: new IntersectionObserver(
+        (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.setAttribute(attribute, '')),
+        { rootMargin: margin },
+      ),
+      leave: new IntersectionObserver(
+        (entries) => entries.forEach((entry) => !entry.isIntersecting && entry.target.removeAttribute(attribute)),
+        { rootMargin: `${drop}px 0px 0px 0px` },
+      ),
+    };
+    replayObservers.set(key, pair);
+  }
+  const { enter, leave } = pair;
+  enter.observe(element);
+  leave.observe(element);
+  return () => {
+    enter.unobserve(element);
+    leave.unobserve(element);
+  };
+}
+
+/**
+ * Like `useReplayInView`, but marks the element with `attribute` (for CSS to animate) instead of returning a
+ * value, so showing and hiding never re-renders the component. `drop`: how far the hidden element sits lower than
+ * its place, when the element itself moves (Reveal); it is only reset once it is more than that above the top
+ * of the window, or the drop would bring its bottom edge back on screen, show it, lift it off again, and so on.
+ */
+export function useReplayAttribute(
+  ref: RefObject<Element | null>,
+  attribute: string,
+  margin = '0px 0px -10% 0px',
+  drop = 0,
+) {
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    return watchReplay(element, attribute, margin, drop);
+  }, [ref, attribute, margin, drop]);
+}
+
+/**
+ * True while any part of the element is in the window and the tab is showing (true until first checked). For
+ * pausing endless animations nobody can see: mark the element `data-paused` when false, which pauses every CSS
+ * animation inside it (globals.css), and stop any timers.
+ */
+export function useOnScreen(ref: RefObject<Element | null>) {
+  const [inView, setInView] = useState(true);
+  const [tabShown, setTabShown] = useState(true);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(element);
+    const onVisibility = () => setTabShown(!document.hidden);
+    onVisibility();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [ref]);
+  return inView && tabShown;
 }
 
 /** Animation target for a replaying reveal: the end state, or the start state set instantly (out of sight). */
@@ -95,7 +180,11 @@ export function RiseWords({
   );
 }
 
-/** Fade + rise + un-blur when scrolled into view. */
+/**
+ * Fade + rise when scrolled into view, every visit. A CSS transition (`.reveal` in globals.css), which the browser
+ * runs off the main thread; this component only marks the element `data-revealed` while it is in view. Reduced
+ * motion: shown as is.
+ */
 export function Reveal({
   children,
   className,
@@ -109,25 +198,17 @@ export function Reveal({
   y?: number;
   as?: 'div' | 'li' | 'section' | 'article' | 'tr';
 }) {
-  const reduce = useReducedMotionSafe();
-  const ref = useRef<HTMLDivElement>(null);
-  const shown = useReplayInView(ref);
-  const Component = motion[as];
-  if (reduce) {
-    const Static = as;
-    return <Static className={className}>{children}</Static>;
-  }
-  const start = { opacity: 0, y, filter: 'blur(6px)' };
+  const ref = useRef<HTMLElement>(null);
+  useReplayAttribute(ref, 'data-revealed', undefined, Math.max(0, y) + 8);
+  const Tag = as;
+  const style = {
+    ...(y !== 28 ? { '--reveal-y': `${y}px` } : {}),
+    ...(delay ? { '--reveal-delay': `${delay}s` } : {}),
+  } as CSSProperties;
   return (
-    <Component
-      ref={ref as never}
-      className={className}
-      initial={start}
-      animate={revealTo(shown, start, { opacity: 1, y: 0, filter: 'blur(0px)' })}
-      transition={{ duration: 0.8, ease: EASE, delay }}
-    >
+    <Tag ref={ref as never} className={cn('reveal', className)} style={style}>
       {children}
-    </Component>
+    </Tag>
   );
 }
 
@@ -165,7 +246,9 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useReplayInView(ref);
+  // Counts as soon as any of it is on screen: a number sitting at the bottom edge (the hero's figures on a laptop)
+  // must never be left showing 0.
+  const inView = useReplayInView(ref, { margin: '0px' });
   // Read straight away (not the hydration-safe version): it is only used in effects, which run in the
   // browser, so a reduced-motion visitor never sees the number reset to 0 or count up.
   const reduce = Boolean(usePrefersReducedMotion());
