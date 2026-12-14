@@ -95,6 +95,8 @@ const organisationJsonLd = {
     addressCountry: 'IN',
   },
   hasMap: site.mapsUrl,
+  // ARA's social profiles, so Google links them to the company.
+  sameAs: Object.values(site.social).filter(Boolean),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
