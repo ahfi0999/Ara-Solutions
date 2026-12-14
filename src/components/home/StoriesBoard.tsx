@@ -229,7 +229,13 @@ export function StoriesBoard({ items, single }: { items: Testimonial[]; single?:
       </Container>
 
       {items.length > 0 && (
-        <div className="mt-2 grid" data-paused={paused || undefined} aria-label="Student Stories">
+        // overflow-x-clip: the rows slide in from 14% off to the side; clipping here keeps them from making the
+        // page wider than the screen (it let the page slide sideways on phones).
+        <div
+          className="mt-2 grid overflow-x-clip"
+          data-paused={paused || undefined}
+          aria-label="Student Stories"
+        >
           {rows.map((row, r) => {
             const set = fill(row);
             return (
