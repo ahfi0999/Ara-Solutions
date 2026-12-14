@@ -39,10 +39,13 @@ export const site = {
   mapsUrl: 'https://share.google/iQ8UV8bwBoq7RLrGt',
   /** Google Tag Manager container, set up by the SEO team. It only runs on the live site (see TagManager). */
   gtmId: 'GTM-NHXQT349',
-  /** Social profiles. Icons only render for entries with a URL. */
+  /**
+   * Social profiles (client, 3 Dec 2026): icons in the footer and Google's company data (sameAs).
+   * Icons only render for entries with a URL.
+   */
   social: {
-    linkedin: '',
-    instagram: '',
+    linkedin: 'https://www.linkedin.com/company/ara-solutions-ind/',
+    instagram: 'https://www.instagram.com/arasolutions_/',
     youtube: '',
   },
 } as const;
