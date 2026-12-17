@@ -54,10 +54,14 @@ Copy `.env.example` to `.env.local` (local) or add the variables in your hosting
 
 | Channel | Variables |
 | --- | --- |
-| Any webhook (Google Sheets via Apps Script, Zapier, Make, a CRM) | `LEAD_WEBHOOK_URL` |
+| **ARA CRM** (main channel: each enquiry becomes a lead) | `CRM_INTAKE_URL`, `CRM_INTAKE_KEY` |
+| Any webhook (Zapier, Make...) | `LEAD_WEBHOOK_URL` |
 | Email via [Resend](https://resend.com) | `RESEND_API_KEY`, `LEAD_EMAIL_TO` (comma-separated), optional `LEAD_EMAIL_FROM` |
 | Salesforce Web-to-Lead | `SALESFORCE_WEB_TO_LEAD_OID` |
 
+The CRM receives the enquiry server to server with its `X-Intake-Key`: name, phone with country code, email, the
+course as `programName`, the message and background as `notes`, the page link and a `submissionId` (so a retry never
+makes a second lead). Enquiries no longer go to the Google Sheet; Ask ARA chats still do.
 The webhook receives JSON: `receivedAt, name, phone, email, interest, background, message, source`.
 Submissions are validated on the server, protected by a hidden honeypot field and rate limited (5 per 10 minutes per visitor).
 
