@@ -160,7 +160,23 @@ export function contactsIn(text: string) {
 
 let lastCleanup = 0;
 
-/** Adds one question and its answer to the Chats tab (nothing happens when the sheet is not configured). */
+/**
+ * Deletes saved chats older than CHAT_KEEP_MONTHS (at most once a day per server). Ask ARA no longer saves new chats
+ * (since 17 Dec 2026 a visitor who wants the team uses "Talk to an Advisor", which goes to the CRM), but the chat
+ * route still calls this, so the rows saved before then are deleted on time, as the Privacy Policy says.
+ */
+export async function cleanOldChats() {
+  const sheet = chatSheet();
+  const now = Date.now();
+  if (!sheet || now - lastCleanup < 24 * 60 * 60_000) return;
+  lastCleanup = now;
+  const tabId = await ensureTab(sheet, { header: COLUMNS.map(([name]) => name), style: chatTabStyle });
+  const cutoff = new Date(now);
+  cutoff.setMonth(cutoff.getMonth() - CHAT_KEEP_MONTHS);
+  await deleteRowsBefore(sheet, tabId, istStamp(cutoff));
+}
+
+/** Adds one question and its answer to the Chats tab (nothing happens when the sheet is not configured). Unused now. */
 export async function saveChatTurn(turn: { chatId: string; page: string; question: string; answer: string }) {
   const sheet = chatSheet();
   if (!sheet) return;

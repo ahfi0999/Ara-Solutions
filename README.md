@@ -36,7 +36,8 @@ Normal flow: work on `dev` → merge to `qa` and test → merge to `main` to go 
 
 **Environment variables** are set per branch in the Amplify console (App settings → Environment variables),
 never committed to Git. The build copies them into `.env.production` so the server routes can read them:
-`AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` (Ask ARA chatbot) and the enquiry variables below.
+`AI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (Ask ARA on Claude; or `AI_BASE_URL`, `AI_API_KEY`,
+`AI_MODEL` for an OpenAI-compatible provider) and the enquiry variables below.
 
 All pages are pre-rendered and served from the CDN; only `/api/enquiry` and `/api/chat` run on the server.
 
