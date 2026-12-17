@@ -1,9 +1,8 @@
-import { checkLeadSheet, leadSheet } from '@/lib/lead-sheet';
-
 /**
  * Can the enquiry form still save leads? Answers 200 when every channel that can be checked without sending a lead
  * works, 503 when one does not (or none is set up). Checked:
- *   - the Google Sheet: the same steps as saving an enquiry, then an edit that changes nothing
+ *   - ARA CRM: the intake key is accepted. The check fills in the CRM's hidden bot field, so the CRM answers
+ *     without saving anything (no test lead)
  *   - email (Resend): the API key is still accepted
  * A scheduled GitHub workflow (.github/workflows/enquiry-check.yml) calls this on the live site every few hours and
  * emails the site owner when it fails. The answer names failed channels and status codes only, never settings.
@@ -18,13 +17,18 @@ let last: { at: number; report: Report } | undefined;
 async function check(): Promise<Report> {
   const checks: Record<string, string> = {};
 
-  const sheet = leadSheet();
-  if (sheet) {
+  const { CRM_INTAKE_URL, CRM_INTAKE_KEY } = process.env;
+  if (CRM_INTAKE_URL && CRM_INTAKE_KEY) {
     try {
-      await checkLeadSheet(sheet);
-      checks.sheet = 'ok';
+      const response = await fetch(CRM_INTAKE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Intake-Key': CRM_INTAKE_KEY },
+        body: JSON.stringify({ name: 'Connection check', company: 'health-check' }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      checks.crm = response.ok ? 'ok' : `failed: ${response.status}`;
     } catch (error) {
-      checks.sheet = `failed: ${(error as Error)?.message}`;
+      checks.crm = `failed: ${(error as Error)?.message}`;
     }
   }
 
