@@ -1,3 +1,4 @@
+import { allPrograms } from '@/content/programs';
 import { site } from '@/content/site';
 import { BACKGROUNDS, INTERESTS, enquirySummary, labelFor, validateEnquiry } from '@/lib/enquiry';
 
@@ -97,12 +98,16 @@ function pageUrl(source: string) {
 
 /**
  * ARA CRM website intake, in the format the CRM takes from Edify's websites. A course picked on the form becomes the
- * lead's program (matched by name to the CRM catalogue); a staffing service or "not sure" goes in the notes. The
- * submission ID is made once per enquiry, so a retry after a timeout never creates a second lead.
+ * lead's program: its full name (not the shorter menu label) is what the CRM catalogue matches; a staffing service
+ * or "not sure" goes in the notes. The submission ID is made once per enquiry, so a retry after a timeout never
+ * creates a second lead.
  */
 async function toCrm(url: string, key: string, lead: Lead, receivedAt: string, submissionId: string) {
   const interest = INTERESTS.find((item) => item.value === lead.interest);
-  const course = interest?.group === 'Training & Placement' ? interest.label : undefined;
+  const course =
+    interest?.group === 'Training & Placement'
+      ? (allPrograms.find((program) => program.slug === interest.value)?.name ?? interest.label)
+      : undefined;
   const background = lead.background ? labelFor(BACKGROUNDS, lead.background) : '';
   const notes = [
     lead.message,
