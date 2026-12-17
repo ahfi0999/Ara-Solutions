@@ -732,15 +732,21 @@ export function ContactDock() {
     [endAdvisor],
   );
 
-  // While a team chat is open, check for replies: every 5 seconds with the chat on screen, else every 30.
+  // While a team chat is open, check for replies: every 3 seconds with the chat on screen, else every 15, and
+  // straight away when the visitor comes back to this tab.
   useEffect(() => {
     if (!advisor) return undefined;
     pollTeam(advisor);
     const timer = window.setInterval(
       () => document.visibilityState === 'visible' && pollTeam(advisor),
-      open ? 5000 : 30000,
+      open ? 3000 : 15000,
     );
-    return () => window.clearInterval(timer);
+    const onVisible = () => document.visibilityState === 'visible' && pollTeam(advisor);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [advisor, open, pollTeam]);
 
   // A reply that arrives while the chat is closed shows a red dot until the chat is opened.
