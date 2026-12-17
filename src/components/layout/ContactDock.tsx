@@ -1,17 +1,55 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, Mail, Minus, Phone, Send, X } from 'lucide-react';
+import { ArrowUp, Headset, Mail, Minus, Phone, RotateCcw, Send, X } from 'lucide-react';
 import { STARTER_QUESTIONS } from '@/content/assistant';
 import { getProgram } from '@/content/programs';
 import { getService } from '@/content/services';
 import { lineFor, site, staffingLine, trainingLine, whatsappLink } from '@/content/site';
+import {
+  REPLY_CHANNELS,
+  mobileIn,
+  validateAdvisorRequest,
+  type AdvisorErrors,
+  type AdvisorForm,
+  type ReplyChannel,
+  type TeamMessage,
+} from '@/lib/advisor-chat';
 import { cn } from '@/lib/cn';
 import { useEnquiry } from '@/components/enquiry/EnquiryProvider';
 
 type Message = { role: 'user' | 'assistant'; content: string };
+
+/**
+ * The visitor's chat with the team after "Talk to an Advisor" (lib/advisor-chat): kept in this browser while the CRM
+ * keeps it open (7 days), so it survives a reload or another page. `question` is the message the chat opened with.
+ */
+type Advisor = { token: string; expiresAt: string; name: string; question: string };
+
+const ADVISOR_KEY = 'ara-advisor-chat';
+const SEEN_KEY = 'ara-advisor-seen';
+
+function loadAdvisor(): Advisor | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ADVISOR_KEY) || 'null');
+    if (saved?.token && new Date(saved.expiresAt).getTime() > Date.now()) return saved as Advisor;
+  } catch {
+    // Storage blocked or unreadable: start without a team chat.
+  }
+  return null;
+}
+
+function storeAdvisor(advisor: Advisor | null) {
+  try {
+    if (advisor) localStorage.setItem(ADVISOR_KEY, JSON.stringify(advisor));
+    else localStorage.removeItem(ADVISOR_KEY);
+    localStorage.setItem(SEEN_KEY, '0');
+  } catch {
+    // Storage blocked: the team chat still works until this page is closed.
+  }
+}
 
 /** Pre-filled WhatsApp message based on the page, so the team knows what the visitor wants. */
 function whatsappMessage(path: string) {
@@ -93,7 +131,246 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-/** Chat window: conversation with "Ask ARA", starter questions and a hand-off to WhatsApp. */
+const field =
+  'h-10 w-full rounded-xl border bg-canvas px-3 text-base text-text outline-none placeholder:text-faint focus:border-navy sm:text-sm';
+
+/**
+ * "Talk to an Advisor" (Edify's website chat step, in ARA's look): name, phone, optional email, how the team should
+ * reply, and course updates by email or WhatsApp if the visitor wants them. The visitor's latest question and Ask
+ * ARA's answer go with it, so the team sees what was asked.
+ */
+function AdvisorFormCard({
+  phone,
+  onSubmit,
+  onCancel,
+}: {
+  phone: string;
+  onSubmit: (form: AdvisorForm) => Promise<{ errors?: AdvisorErrors; message?: string } | void>;
+  onCancel: () => void;
+}) {
+  const [form, setForm] = useState<AdvisorForm>({
+    name: '',
+    phone,
+    email: '',
+    replyChannels: ['web', 'calls'],
+    updatesByEmail: false,
+    updatesByWhatsapp: false,
+    company: '',
+  });
+  const [errors, setErrors] = useState<AdvisorErrors>({});
+  const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
+  const cardRef = useRef<HTMLFormElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    cardRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    nameRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  const set = <K extends keyof AdvisorForm>(key: K, value: AdvisorForm[K]) =>
+    setForm((current) => ({ ...current, [key]: value }));
+  const toggle = (channel: ReplyChannel) =>
+    set(
+      'replyChannels',
+      form.replyChannels.includes(channel)
+        ? form.replyChannels.filter((item) => item !== channel)
+        : [...form.replyChannels, channel],
+    );
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (sending) return;
+    const { errors: found } = validateAdvisorRequest({ ...form });
+    setErrors(found ?? {});
+    setMessage('');
+    if (found) return;
+    setSending(true);
+    const result = await onSubmit(form);
+    setSending(false);
+    if (result?.errors) setErrors(result.errors);
+    if (result?.message) setMessage(result.message);
+  };
+
+  const fieldError = (key: keyof AdvisorErrors) =>
+    errors[key] ? (
+      <p id={`advisor-${key}-error`} className="mt-1 text-[12px] text-brand-600">
+        {errors[key]}
+      </p>
+    ) : null;
+  const tone = (key: keyof AdvisorErrors) => (errors[key] ? 'border-brand' : 'border-line');
+
+  return (
+    <form
+      ref={cardRef}
+      onSubmit={submit}
+      noValidate
+      aria-labelledby="advisor-title"
+      className="scroll-mt-3 space-y-3 rounded-2xl border border-line bg-paper p-4 shadow-soft"
+    >
+      <div>
+        <p id="advisor-title" className="text-[15px] font-semibold text-text">
+          Get Personal Guidance
+        </p>
+        <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+          Your Latest Question, Ask ARA&apos;s Answer and the Page You&apos;re on Will Be Shared with the ARA
+          Team. Never Send Payment Details, Passwords, PINs or OTPs.
+        </p>
+      </div>
+
+      <div>
+        <label htmlFor="advisor-name" className="mb-1 block text-[13px] font-medium text-text">
+          Full Name
+        </label>
+        <input
+          id="advisor-name"
+          ref={nameRef}
+          value={form.name}
+          onChange={(event) => set('name', event.target.value)}
+          autoComplete="name"
+          maxLength={80}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? 'advisor-name-error' : undefined}
+          className={cn(field, tone('name'))}
+        />
+        {fieldError('name')}
+      </div>
+
+      <div>
+        <label htmlFor="advisor-phone" className="mb-1 block text-[13px] font-medium text-text">
+          Phone Number
+        </label>
+        <input
+          id="advisor-phone"
+          type="tel"
+          inputMode="tel"
+          value={form.phone}
+          onChange={(event) => set('phone', event.target.value)}
+          autoComplete="tel"
+          maxLength={20}
+          placeholder="10-Digit Mobile Number"
+          aria-invalid={Boolean(errors.phone)}
+          aria-describedby={errors.phone ? 'advisor-phone-error' : undefined}
+          className={cn(field, tone('phone'))}
+        />
+        {fieldError('phone')}
+      </div>
+
+      <div>
+        <label htmlFor="advisor-email" className="mb-1 block text-[13px] font-medium text-text">
+          Email <span className="font-normal text-faint">(Optional)</span>
+        </label>
+        <input
+          id="advisor-email"
+          type="email"
+          inputMode="email"
+          value={form.email}
+          onChange={(event) => set('email', event.target.value)}
+          autoComplete="email"
+          maxLength={120}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? 'advisor-email-error' : undefined}
+          className={cn(field, tone('email'))}
+        />
+        {fieldError('email')}
+      </div>
+
+      <fieldset aria-describedby={errors.replyChannels ? 'advisor-replyChannels-error' : undefined}>
+        <legend className="mb-1.5 text-[13px] font-medium text-text">How Should We Reply?</legend>
+        <div className="flex flex-wrap gap-2">
+          {REPLY_CHANNELS.map((channel) => {
+            const on = form.replyChannels.includes(channel.value);
+            return (
+              <label
+                key={channel.value}
+                className={cn(
+                  'flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-navy',
+                  on ? 'border-navy bg-navy text-white' : 'border-line bg-paper text-text hover:border-navy',
+                )}
+              >
+                <input
+                  type="checkbox"
+                  checked={on}
+                  onChange={() => toggle(channel.value)}
+                  className="sr-only"
+                />
+                {channel.label}
+              </label>
+            );
+          })}
+        </div>
+        {fieldError('replyChannels')}
+      </fieldset>
+
+      <fieldset>
+        <legend className="mb-1.5 text-[13px] font-medium text-text">
+          Course Updates and Offers <span className="font-normal text-faint">(Optional)</span>
+        </legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {(
+            [
+              ['updatesByEmail', 'By Email'],
+              ['updatesByWhatsapp', 'By WhatsApp'],
+            ] as const
+          ).map(([key, label]) => (
+            <label key={key} className="flex cursor-pointer items-center gap-2 text-[13px] text-text">
+              <input
+                type="checkbox"
+                checked={form[key]}
+                onChange={(event) => set(key, event.target.checked)}
+                className="size-4 accent-navy"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <input
+        type="text"
+        name="company"
+        value={form.company}
+        onChange={(event) => set('company', event.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] size-px opacity-0"
+      />
+
+      {message && <p className="rounded-lg bg-brand/10 px-3 py-2 text-[13px] text-brand-600">{message}</p>}
+
+      <div className="flex items-center gap-2 pt-1">
+        <button
+          type="submit"
+          disabled={sending}
+          className="flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-600 disabled:opacity-70"
+        >
+          <Headset className="size-4" />
+          {sending ? 'Sending…' : 'Request an Advisor'}
+        </button>
+        <button
+          type="button"
+          onClick={onCancel}
+          className="h-10 rounded-full px-4 text-sm font-semibold text-muted hover:bg-canvas hover:text-text"
+        >
+          Cancel
+        </button>
+      </div>
+      <p className="text-[11px] leading-relaxed text-faint">
+        By Sending, You Agree That Our Team May Contact You About This Request in the Ways You Chose.{' '}
+        <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
+          Privacy Policy
+        </a>
+      </p>
+    </form>
+  );
+}
+
+/**
+ * Chat window: conversation with "Ask ARA", starter questions, "Talk to an Advisor" (a chat with the team through
+ * the CRM) and a hand-off to WhatsApp.
+ */
 function ChatPanel({
   messages,
   pending,
@@ -101,6 +378,16 @@ function ChatPanel({
   onSend,
   onClose,
   whatsapp,
+  advisorEnabled,
+  advisor,
+  team,
+  teamError,
+  formOpen,
+  formPhone,
+  onOpenForm,
+  onCloseForm,
+  onRequestAdvisor,
+  onNewChat,
 }: {
   messages: Message[];
   pending: boolean;
@@ -109,6 +396,18 @@ function ChatPanel({
   onClose: () => void;
   /** WhatsApp number for the hand-off (the page's line). */
   whatsapp: string;
+  /** "Talk to an Advisor" is on (the website is linked to the CRM). */
+  advisorEnabled: boolean;
+  /** The visitor's chat with the team, once they asked for an advisor. */
+  advisor: Advisor | null;
+  team: TeamMessage[];
+  teamError: string;
+  formOpen: boolean;
+  formPhone: string;
+  onOpenForm: () => void;
+  onCloseForm: () => void;
+  onRequestAdvisor: (form: AdvisorForm) => Promise<{ errors?: AdvisorErrors; message?: string } | void>;
+  onNewChat: () => void;
 }) {
   const [draft, setDraft] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -117,11 +416,11 @@ function ChatPanel({
   useEffect(() => inputRef.current?.focus(), []);
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages, pending]);
+  }, [messages, pending, team, advisor]);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!draft.trim() || pending) return;
+    if (!draft.trim() || (pending && !advisor)) return;
     onSend(draft.trim());
     setDraft('');
   };
@@ -133,6 +432,15 @@ function ChatPanel({
       : "Hi ARA Solutions, I'd like to talk to your team.",
     whatsapp,
   );
+  // The team chat opens with the visitor's question; when that question is already on screen above, skip it.
+  const thread =
+    team[0]?.from === 'visitor' &&
+    team[0].body === advisor?.question &&
+    messages.some((m) => m.role === 'user' && m.content === advisor?.question)
+      ? team.slice(1)
+      : team;
+  const firstName = advisor?.name.split(' ')[0] ?? '';
+  const showForm = formOpen && !advisor;
 
   return (
     <motion.section
@@ -143,19 +451,42 @@ function ChatPanel({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 16, scale: 0.98 }}
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[60] flex flex-col bg-paper sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(600px,calc(100vh-3rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-line sm:shadow-lift"
+      className="fixed inset-0 z-[60] flex flex-col bg-paper sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(640px,calc(100vh-3rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-line sm:shadow-lift"
     >
-      <header className="flex items-center gap-3 bg-ink px-4 py-3.5 text-white">
-        <AraMark className="size-9" />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">Ask ARA</p>
-          <p className="text-xs text-white/60">AI Assistant · Replies Instantly</p>
+      <header className="flex items-center gap-2 bg-ink px-4 py-3.5 text-white">
+        <AraMark className="size-9 max-[399px]:hidden" />
+        <div className="min-w-0 flex-1 pl-0.5">
+          <p className="truncate text-sm font-semibold">Ask ARA</p>
+          <p className="truncate text-xs text-white/60">
+            {advisor ? 'Connected to Our Team' : 'AI Assistant · Replies Instantly'}
+          </p>
         </div>
+        {advisorEnabled && !advisor && (
+          <button
+            type="button"
+            onClick={onOpenForm}
+            className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 text-[12px] font-semibold transition-colors hover:bg-white/20"
+          >
+            <Headset className="size-3.5" />
+            Talk to an Advisor
+          </button>
+        )}
+        {!advisor && (messages.length > 0 || formOpen) && (
+          <button
+            type="button"
+            onClick={onNewChat}
+            aria-label="New chat"
+            title="New Chat"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full hover:bg-white/10"
+          >
+            <RotateCcw className="size-4" />
+          </button>
+        )}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close chat"
-          className="flex size-9 items-center justify-center rounded-full hover:bg-white/10"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full hover:bg-white/10"
         >
           <X className="size-5" />
         </button>
@@ -166,7 +497,7 @@ function ChatPanel({
           Hi! I&apos;m ARA&apos;s Assistant. Ask Me About Our Staffing Services or Our Training and Placement
           Programs.
         </div>
-        {messages.length === 0 && (
+        {messages.length === 0 && !advisor && !showForm && (
           <div className="flex flex-wrap gap-2 pt-1">
             {STARTER_QUESTIONS.map((question) => (
               <button
@@ -205,53 +536,94 @@ function ChatPanel({
           </div>
         )}
         {error && <p className="rounded-lg bg-brand/10 px-3 py-2 text-[13px] text-brand-600">{error}</p>}
+
+        {advisor && (
+          <>
+            <div className="flex items-center gap-3 pt-1 text-[11px] font-semibold uppercase tracking-wider text-faint">
+              <span className="h-px flex-1 bg-line" />
+              Connected to Our Team
+              <span className="h-px flex-1 bg-line" />
+            </div>
+            <div className="rounded-2xl border border-line bg-paper px-3.5 py-3 text-[13px] leading-relaxed text-text">
+              <strong>Thanks, {firstName}.</strong> Your Request Is with the ARA Team. A Counsellor Will Reply
+              Here, or Contact You the Way You Chose. You Can Close This Window: This Chat Stays Here for 7
+              Days.
+            </div>
+            {thread.map((message) =>
+              message.from === 'team' ? (
+                <div key={message.id} className="max-w-[85%]">
+                  <p className="mb-1 pl-1 text-[11px] font-semibold text-navy">ARA Team</p>
+                  <div className="whitespace-pre-line rounded-2xl rounded-tl-sm bg-paper px-3.5 py-2.5 text-sm leading-relaxed text-text shadow-soft">
+                    <FormattedText text={message.body} />
+                  </div>
+                </div>
+              ) : (
+                <div
+                  key={message.id}
+                  className={cn(
+                    'ml-auto max-w-[85%] whitespace-pre-line rounded-2xl rounded-tr-sm bg-ink px-3.5 py-2.5 text-sm leading-relaxed text-white',
+                    message.id.startsWith('local-') && 'opacity-70',
+                  )}
+                >
+                  {message.body}
+                </div>
+              ),
+            )}
+          </>
+        )}
+        {teamError && (
+          <p className="rounded-lg bg-brand/10 px-3 py-2 text-[13px] text-brand-600">{teamError}</p>
+        )}
+
+        {showForm && <AdvisorFormCard phone={formPhone} onSubmit={onRequestAdvisor} onCancel={onCloseForm} />}
       </div>
 
-      <div className="border-t border-line bg-paper px-3 pb-3 pt-3">
-        <a
-          href={handoff}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mb-2.5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366]/10 py-2 text-[13px] font-semibold text-[#128C4B] transition-colors hover:bg-[#25D366]/20"
-        >
-          <WhatsAppIcon className="size-4" />
-          Talk to Our Team on WhatsApp
-        </a>
-        <form onSubmit={submit} className="flex items-center gap-2">
-          <label htmlFor="ask-ara-input" className="sr-only">
-            Your question
-          </label>
-          <input
-            id="ask-ara-input"
-            ref={inputRef}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            maxLength={1000}
-            placeholder="Type Your Question…"
-            autoComplete="off"
-            className="h-11 min-w-0 flex-1 rounded-full border border-line bg-canvas px-4 text-sm text-text outline-none placeholder:text-faint focus:border-navy"
-          />
-          <button
-            type="submit"
-            disabled={!draft.trim() || pending}
-            aria-label="Send"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-600 disabled:bg-line disabled:text-faint"
+      {!showForm && (
+        <div className="border-t border-line bg-paper px-3 pb-3 pt-3">
+          <a
+            href={handoff}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-2.5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366]/10 py-2 text-[13px] font-semibold text-[#128C4B] transition-colors hover:bg-[#25D366]/20"
           >
-            <ArrowUp className="size-5" />
-          </button>
-        </form>
-        <p className="mt-2 text-center text-[11px] text-faint">
-          AI Can Make Mistakes. Chats Are Saved so Our Team Can Help You Better.{' '}
-          <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
-            Privacy Policy
+            <WhatsAppIcon className="size-4" />
+            {advisor ? 'Continue on WhatsApp' : 'Talk to Our Team on WhatsApp'}
           </a>
-        </p>
-      </div>
+          <form onSubmit={submit} className="flex items-center gap-2">
+            <label htmlFor="ask-ara-input" className="sr-only">
+              {advisor ? 'Your message to our team' : 'Your question'}
+            </label>
+            <input
+              id="ask-ara-input"
+              ref={inputRef}
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              maxLength={advisor ? 2000 : 1000}
+              placeholder={advisor ? 'Message Our Team…' : 'Type Your Question…'}
+              autoComplete="off"
+              className="h-11 min-w-0 flex-1 rounded-full border border-line bg-canvas px-4 text-sm text-text outline-none placeholder:text-faint focus:border-navy"
+            />
+            <button
+              type="submit"
+              disabled={!draft.trim() || (pending && !advisor)}
+              aria-label="Send"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-600 disabled:bg-line disabled:text-faint"
+            >
+              <ArrowUp className="size-5" />
+            </button>
+          </form>
+          <p className="mt-2 text-center text-[11px] text-faint">
+            {advisor ? 'Your Messages Go to the ARA Team. ' : 'AI Can Make Mistakes. '}
+            <a href="/privacy/" className="underline underline-offset-2 hover:text-text">
+              Privacy Policy
+            </a>
+          </p>
+        </div>
+      )}
     </motion.section>
   );
 }
 
-/** Contact panel (call, WhatsApp, email) plus the "Ask ARA" assistant, as on the original site. */
 /** The Ask ARA icon: the ARA logo mark on a white circle (the chat header, the corner button, the phone bar). */
 function AraMark({ className }: { className?: string }) {
   return (
@@ -262,31 +634,60 @@ function AraMark({ className }: { className?: string }) {
   );
 }
 
+/** A small red dot: the team replied while the chat was closed. */
+function UnreadDot({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('absolute size-3 rounded-full bg-brand ring-2 ring-paper', className)}
+    />
+  );
+}
+
+/** Contact panel (call, WhatsApp, email) plus the "Ask ARA" assistant, as on the original site. */
 export function ContactDock() {
   const pathname = usePathname();
   // Training & Placement pages use the training line; everything else the main (staffing) line.
   const line = lineFor(pathname);
   const { open: openEnquiry } = useEnquiry();
   const [chatEnabled, setChatEnabled] = useState(false);
+  const [advisorEnabled, setAdvisorEnabled] = useState(false);
   const [open, setOpen] = useState(false);
   const [minimised, setMinimised] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [draft, setDraft] = useState('');
-  // Groups this visit's questions in the saved chat log (see lib/chat-log). Made on the first question.
-  const chatId = useRef('');
+  // "Talk to an Advisor": the form, the chat with the team and the messages still on their way.
+  const [formOpen, setFormOpen] = useState(false);
+  const [formPhone, setFormPhone] = useState('');
+  const [advisor, setAdvisor] = useState<Advisor | null>(null);
+  const [team, setTeam] = useState<TeamMessage[]>([]);
+  const [outgoing, setOutgoing] = useState<TeamMessage[]>([]);
+  const [teamError, setTeamError] = useState('');
+  const [unread, setUnread] = useState(false);
+  const seenReplies = useRef(0);
 
-  // Only show the assistant when an AI provider is configured on the server.
+  // Only show the assistant when an AI provider is configured on the server, and "Talk to an Advisor" when the
+  // CRM is linked.
   useEffect(() => {
     fetch('/api/chat/')
       .then((response) => (response.ok ? response.json() : { enabled: false }))
-      .then((data) => setChatEnabled(Boolean(data.enabled)))
+      .then((data) => {
+        setChatEnabled(Boolean(data.enabled));
+        setAdvisorEnabled(Boolean(data.advisor));
+      })
       .catch(() => setChatEnabled(false));
     // Start as the small round button on shorter laptops and tablets, so the box never covers the page;
     // big screens start with it open. A visitor's own choice (for this visit) always wins.
     const stored = sessionStorage.getItem('ara-dock-min');
     setMinimised(stored !== null ? stored === '1' : window.innerHeight < 860 || window.innerWidth < 1280);
+    setAdvisor(loadAdvisor());
+    try {
+      seenReplies.current = Number(localStorage.getItem(SEEN_KEY)) || 0;
+    } catch {
+      seenReplies.current = 0;
+    }
   }, []);
 
   useEffect(() => {
@@ -301,23 +702,101 @@ export function ContactDock() {
     sessionStorage.setItem('ara-dock-min', value ? '1' : '0');
   };
 
-  const send = async (text: string) => {
-    const history: Message[] = [...messages, { role: 'user', content: text }];
-    if (!chatId.current) {
-      chatId.current =
-        typeof crypto.randomUUID === 'function'
-          ? crypto.randomUUID()
-          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  const endAdvisor = useCallback((notice: string) => {
+    storeAdvisor(null);
+    seenReplies.current = 0;
+    setAdvisor(null);
+    setTeam([]);
+    setOutgoing([]);
+    setTeamError(notice);
+  }, []);
+
+  /** Loads the chat with the team (the CRM keeps it; this asks for the latest). */
+  const pollTeam = useCallback(
+    async (current: Advisor) => {
+      try {
+        const response = await fetch('/api/chat/advisor/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'poll', token: current.token }),
+        });
+        if (response.status === 410)
+          return endAdvisor('This Chat Has Ended. Ask ARA Again, or Tap Talk to an Advisor.');
+        if (!response.ok) return;
+        const data = await response.json();
+        if (Array.isArray(data.messages)) setTeam(data.messages);
+      } catch {
+        // Offline for a moment: the next check tries again.
+      }
+    },
+    [endAdvisor],
+  );
+
+  // While a team chat is open, check for replies: every 5 seconds with the chat on screen, else every 30.
+  useEffect(() => {
+    if (!advisor) return undefined;
+    pollTeam(advisor);
+    const timer = window.setInterval(
+      () => document.visibilityState === 'visible' && pollTeam(advisor),
+      open ? 5000 : 30000,
+    );
+    return () => window.clearInterval(timer);
+  }, [advisor, open, pollTeam]);
+
+  // A reply that arrives while the chat is closed shows a red dot until the chat is opened.
+  useEffect(() => {
+    const replies = team.filter((message) => message.from === 'team').length;
+    if (open || replies <= seenReplies.current) {
+      if (open && replies !== seenReplies.current) {
+        seenReplies.current = replies;
+        try {
+          localStorage.setItem(SEEN_KEY, String(replies));
+        } catch {
+          // Storage blocked: the dot may show again after a reload.
+        }
+      }
+      if (open) setUnread(false);
+      return;
     }
-    setMessages(history);
+    setUnread(true);
+  }, [team, open]);
+
+  const sendToTeam = async (current: Advisor, text: string) => {
+    const local: TeamMessage = { id: `local-${Date.now()}`, from: 'visitor', body: text, sentAt: '' };
+    setOutgoing((list) => [...list, local]);
+    setTeamError('');
+    try {
+      const response = await fetch('/api/chat/advisor/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'send', token: current.token, body: text }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 410)
+        return endAdvisor('This Chat Has Ended. Ask ARA Again, or Tap Talk to an Advisor.');
+      if (!response.ok) throw new Error(data.message || 'Your Message Was Not Sent. Please Try Again.');
+      await pollTeam(current);
+    } catch (err) {
+      setTeamError(`${(err as Error).message} You Can Also WhatsApp Us or Call ${line.phone}.`);
+    } finally {
+      setOutgoing((list) => list.filter((message) => message.id !== local.id));
+    }
+  };
+
+  const send = async (text: string) => {
     setOpen(true);
+    if (advisor) return sendToTeam(advisor, text);
+    const history: Message[] = [...messages, { role: 'user', content: text }];
+    // A visitor who types their mobile number wants a call: the advisor form opens with it filled in.
+    const mobile = advisorEnabled ? mobileIn(text) : '';
+    setMessages(history);
     setPending(true);
     setError('');
     try {
       const response = await fetch('/api/chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history, chatId: chatId.current, page: pathname }),
+        body: JSON.stringify({ messages: history }),
       });
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
@@ -339,7 +818,63 @@ export function ContactDock() {
       setError(`${(err as Error).message} You Can Also Reach Us on WhatsApp or Call ${line.phone}.`);
     } finally {
       setPending(false);
+      if (mobile) {
+        setFormPhone(mobile);
+        setFormOpen(true);
+      }
     }
+  };
+
+  const openForm = () => {
+    setFormPhone('');
+    setFormOpen(true);
+    setTeamError('');
+    setOpen(true);
+  };
+
+  /** Sends the form: a lead and a chat in the CRM. Returns errors to show on the form. */
+  const requestAdvisor = async (form: AdvisorForm) => {
+    let question = '';
+    let answer = '';
+    for (let index = messages.length - 1; index >= 0; index -= 1) {
+      if (messages[index].role === 'user') {
+        question = messages[index].content;
+        answer = messages.slice(index + 1).find((m) => m.role === 'assistant')?.content ?? '';
+        break;
+      }
+    }
+    try {
+      const response = await fetch('/api/chat/advisor/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'request', ...form, question, answer, page: pathname }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 422) return { errors: data.errors as AdvisorErrors };
+      if (!response.ok) throw new Error(data.message || 'Something Went Wrong.');
+      setFormOpen(false);
+      if (!data.token) return undefined;
+      const next: Advisor = {
+        token: data.token,
+        expiresAt: data.expiresAt,
+        name: form.name.trim(),
+        question: question || "I'd Like to Talk to an Advisor.",
+      };
+      storeAdvisor(next);
+      seenReplies.current = 0;
+      setTeamError('');
+      setAdvisor(next);
+      return undefined;
+    } catch (err) {
+      return { message: `${(err as Error).message} You Can Also WhatsApp Us or Call ${line.phone}.` };
+    }
+  };
+
+  const newChat = () => {
+    setMessages([]);
+    setError('');
+    setTeamError('');
+    setFormOpen(false);
   };
 
   const wa = whatsappLink(whatsappMessage(pathname), line.whatsapp);
@@ -373,6 +908,16 @@ export function ContactDock() {
             onSend={send}
             onClose={() => setOpen(false)}
             whatsapp={line.whatsapp}
+            advisorEnabled={advisorEnabled}
+            advisor={advisor}
+            team={[...team, ...outgoing]}
+            teamError={teamError}
+            formOpen={formOpen}
+            formPhone={formPhone}
+            onOpenForm={openForm}
+            onCloseForm={() => setFormOpen(false)}
+            onRequestAdvisor={requestAdvisor}
+            onNewChat={newChat}
           />
         )}
       </AnimatePresence>
@@ -389,38 +934,39 @@ export function ContactDock() {
                 exit={{ opacity: 0, scale: 0.8 }}
                 className="flex flex-col items-center gap-3"
               >
-              {/* Call button above the Ask ARA circle (client, 3 Dec 2026). Without chat the circle is already a phone. */}
-              {chatEnabled && (
-                <a
-                  href={line.phoneHref}
-                  aria-label={`Call ${line.phone}`}
-                  title={`Call ${line.phone}`}
-                  className="flex size-12 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_28px_-10px_rgb(220_38_38/0.6)] transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                {/* Call button above the Ask ARA circle (client, 3 Dec 2026). Without chat the circle is already a phone. */}
+                {chatEnabled && (
+                  <a
+                    href={line.phoneHref}
+                    aria-label={`Call ${line.phone}`}
+                    title={`Call ${line.phone}`}
+                    className="flex size-12 items-center justify-center rounded-full bg-brand text-white shadow-[0_14px_28px_-10px_rgb(220_38_38/0.6)] transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  >
+                    <Phone className="size-5" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => (unread ? setOpen(true) : minimise(false))}
+                  aria-label={unread ? 'Contact us: new reply from our team' : 'Contact us'}
+                  className="group relative rounded-full"
                 >
-                  <Phone className="size-5" />
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={() => minimise(false)}
-                aria-label="Contact us"
-                className="group rounded-full"
-              >
-                {/* The circle floats gently up and down (still for people who turn off animations). */}
-                <span
-                  className={cn(
-                    'flex size-16 animate-[float_3.5s_ease-in-out_infinite] items-center justify-center rounded-full shadow-[0_18px_36px_-10px_rgb(13_17_80/0.55)] transition-[scale] duration-300 group-hover:scale-110',
-                    chatEnabled ? 'bg-white ring-1 ring-line' : 'bg-ink text-white',
-                  )}
-                >
-                  {chatEnabled ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src="/logo-mark.png" alt="Ask ARA" title="Ask ARA" className="size-11" />
-                  ) : (
-                    <Phone className="size-6" />
-                  )}
-                </span>
-              </button>
+                  {/* The circle floats gently up and down (still for people who turn off animations). */}
+                  <span
+                    className={cn(
+                      'flex size-16 animate-[float_3.5s_ease-in-out_infinite] items-center justify-center rounded-full shadow-[0_18px_36px_-10px_rgb(13_17_80/0.55)] transition-[scale] duration-300 group-hover:scale-110',
+                      chatEnabled ? 'bg-white ring-1 ring-line' : 'bg-ink text-white',
+                    )}
+                  >
+                    {chatEnabled ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src="/logo-mark.png" alt="Ask ARA" title="Ask ARA" className="size-11" />
+                    ) : (
+                      <Phone className="size-6" />
+                    )}
+                  </span>
+                  {unread && <UnreadDot className="right-0.5 top-0.5" />}
+                </button>
               </motion.div>
             ) : (
               <motion.div
@@ -442,6 +988,16 @@ export function ContactDock() {
                     <Minus className="size-4" />
                   </button>
                 </div>
+                {unread && (
+                  <button
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    className="mb-2 flex w-full items-center justify-center gap-2 rounded-full bg-brand/10 py-2 text-[13px] font-semibold text-brand-600 transition-colors hover:bg-brand/15"
+                  >
+                    <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+                    New Reply from Our Team
+                  </button>
+                )}
                 <div className="flex gap-2">
                   {actions.map((action) => {
                     const Icon = action.icon;
@@ -464,7 +1020,7 @@ export function ContactDock() {
                 {chatEnabled && (
                   <form onSubmit={submitDraft} className="mt-2.5 flex items-center gap-2">
                     <label htmlFor="ask-ara-dock" className="sr-only">
-                      Ask ARA a question
+                      {advisor ? 'Message our team' : 'Ask ARA a question'}
                     </label>
                     <div className="relative min-w-0 flex-1">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -478,9 +1034,9 @@ export function ContactDock() {
                         id="ask-ara-dock"
                         value={draft}
                         onChange={(event) => setDraft(event.target.value)}
-                        onFocus={() => messages.length > 0 && setOpen(true)}
+                        onFocus={() => (messages.length > 0 || advisor) && setOpen(true)}
                         maxLength={1000}
-                        placeholder="Ask ARA Anything…"
+                        placeholder={advisor ? 'Message Our Team…' : 'Ask ARA Anything…'}
                         autoComplete="off"
                         className="h-11 w-full rounded-full border border-line bg-canvas pl-10 pr-4 text-sm text-text outline-none placeholder:text-faint focus:border-navy"
                       />
@@ -527,9 +1083,13 @@ export function ContactDock() {
             <button
               type="button"
               onClick={() => setOpen(true)}
+              aria-label={unread ? 'Ask ARA: new reply from our team' : undefined}
               className="flex h-16 flex-col items-center justify-center gap-1 bg-ink text-[12px] font-semibold text-white"
             >
-              <AraMark className="size-7" />
+              <span className="relative">
+                <AraMark className="size-7" />
+                {unread && <UnreadDot className="-right-1 -top-1 ring-ink" />}
+              </span>
               Ask ARA
             </button>
           ) : (
