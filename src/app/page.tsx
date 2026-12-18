@@ -104,7 +104,7 @@ export default function HomePage() {
       </Later>
 
       {/* ── Results and questions, for both ── */}
-      <Later className="[--cv-h:1774px] sm:[--cv-h:1560px] lg:[--cv-h:1037px]">
+      <Later className="[--cv-h:2560px] sm:[--cv-h:1900px] lg:[--cv-h:1300px]">
         <ResultsSplit />
       </Later>
       <Later className="[--cv-h:1248px] sm:[--cv-h:1074px] lg:[--cv-h:988px]">
