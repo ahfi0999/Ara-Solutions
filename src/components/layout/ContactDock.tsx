@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, Headset, Mail, Minus, Phone, RotateCcw, Send, X } from 'lucide-react';
+import { ArrowUp, Headset, LogOut, Mail, Minus, Phone, RotateCcw, Send, X } from 'lucide-react';
 import { STARTER_QUESTIONS } from '@/content/assistant';
 import { getProgram } from '@/content/programs';
 import { getService } from '@/content/services';
@@ -388,6 +388,9 @@ function ChatPanel({
   onCloseForm,
   onRequestAdvisor,
   onNewChat,
+  onEndChat,
+  unsent,
+  onUnsentRestored,
 }: {
   messages: Message[];
   pending: boolean;
@@ -408,15 +411,41 @@ function ChatPanel({
   onCloseForm: () => void;
   onRequestAdvisor: (form: AdvisorForm) => Promise<{ errors?: AdvisorErrors; message?: string } | void>;
   onNewChat: () => void;
+  /** Leaves the chat with the team and goes back to Ask ARA (the CRM keeps the request and the chat). */
+  onEndChat: () => void;
+  /** A message to the team that was not sent: it goes back in the typing box, to send again. */
+  unsent: string | null;
+  onUnsentRestored: () => void;
 }) {
   const [draft, setDraft] = useState('');
+  const [confirmEnd, setConfirmEnd] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => inputRef.current?.focus(), []);
+  // Scroll down only when something new appears: the team chat is checked every few seconds, and the visitor must
+  // be able to scroll up and read in between.
+  const lastTeamId = team.at(-1)?.id;
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages, pending, team, advisor]);
+  }, [messages, pending, team.length, lastTeamId, advisor]);
+
+  useEffect(() => {
+    if (!unsent) return;
+    setDraft((current) => current || unsent);
+    onUnsentRestored();
+  }, [unsent, onUnsentRestored]);
+
+  // A chat that ends by itself (expired) never leaves the question open for the next one.
+  useEffect(() => {
+    if (!advisor) setConfirmEnd(false);
+  }, [advisor]);
+
+  const closeConfirm = (end: boolean) => {
+    setConfirmEnd(false);
+    if (end) onEndChat();
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -469,6 +498,17 @@ function ChatPanel({
           >
             <Headset className="size-3.5" />
             Talk to an Advisor
+          </button>
+        )}
+        {advisor && (
+          <button
+            type="button"
+            onClick={() => setConfirmEnd(true)}
+            aria-expanded={confirmEnd}
+            className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 text-[12px] font-semibold transition-colors hover:bg-white/20"
+          >
+            <LogOut className="size-3.5" />
+            End Chat
           </button>
         )}
         {!advisor && (messages.length > 0 || formOpen) && (
@@ -578,7 +618,37 @@ function ChatPanel({
         {showForm && <AdvisorFormCard phone={formPhone} onSubmit={onRequestAdvisor} onCancel={onCloseForm} />}
       </div>
 
-      {!showForm && (
+      {!showForm && advisor && confirmEnd && (
+        <div className="border-t border-line bg-paper px-3 pb-3 pt-3">
+          <div role="group" aria-labelledby="end-chat-title" className="rounded-2xl bg-canvas p-3.5">
+            <p id="end-chat-title" className="text-[14px] font-semibold text-text">
+              End This Chat?
+            </p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+              Replies from Our Team Will No Longer Show Here. Your Request Stays with Our Team.
+            </p>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => closeConfirm(true)}
+                className="h-10 flex-1 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-600"
+              >
+                End Chat
+              </button>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => closeConfirm(false)}
+                className="h-10 flex-1 rounded-full border border-line px-4 text-sm font-semibold text-text transition-colors hover:border-navy"
+              >
+                Keep Chatting
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {!showForm && !(advisor && confirmEnd) && (
         <div className="border-t border-line bg-paper px-3 pb-3 pt-3">
           <a
             href={handoff}
@@ -666,7 +736,10 @@ export function ContactDock() {
   const [outgoing, setOutgoing] = useState<TeamMessage[]>([]);
   const [teamError, setTeamError] = useState('');
   const [unread, setUnread] = useState(false);
+  const [unsent, setUnsent] = useState<string | null>(null);
   const seenReplies = useRef(0);
+  /** The open team chat's token: a check for replies that returns after the chat ended is ignored. */
+  const activeToken = useRef<string | null>(null);
 
   // Only show the assistant when an AI provider is configured on the server, and "Talk to an Advisor" when the
   // CRM is linked.
@@ -702,14 +775,31 @@ export function ContactDock() {
     sessionStorage.setItem('ara-dock-min', value ? '1' : '0');
   };
 
-  const endAdvisor = useCallback((notice: string) => {
+  useEffect(() => {
+    activeToken.current = advisor?.token ?? null;
+  }, [advisor]);
+
+  /** Leaves the chat with the team in this browser; the CRM keeps the request and the chat. */
+  const leaveTeamChat = useCallback(() => {
     storeAdvisor(null);
+    activeToken.current = null;
     seenReplies.current = 0;
     setAdvisor(null);
     setTeam([]);
     setOutgoing([]);
-    setTeamError(notice);
+    setTeamError('');
+    setUnread(false);
   }, []);
+
+  const endAdvisor = useCallback(
+    (notice: string) => {
+      leaveTeamChat();
+      setTeamError(notice);
+    },
+    [leaveTeamChat],
+  );
+
+  const clearUnsent = useCallback(() => setUnsent(null), []);
 
   /** Loads the chat with the team (the CRM keeps it; this asks for the latest). */
   const pollTeam = useCallback(
@@ -720,11 +810,13 @@ export function ContactDock() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'poll', token: current.token }),
         });
+        // The visitor ended this chat while the check was on its way.
+        if (activeToken.current !== current.token) return;
         if (response.status === 410)
           return endAdvisor('This Chat Has Ended. Ask ARA Again, or Tap Talk to an Advisor.');
         if (!response.ok) return;
         const data = await response.json();
-        if (Array.isArray(data.messages)) setTeam(data.messages);
+        if (activeToken.current === current.token && Array.isArray(data.messages)) setTeam(data.messages);
       } catch {
         // Offline for a moment: the next check tries again.
       }
@@ -778,11 +870,15 @@ export function ContactDock() {
         body: JSON.stringify({ action: 'send', token: current.token, body: text }),
       });
       const data = await response.json().catch(() => ({}));
-      if (response.status === 410)
+      if (response.status === 410) {
+        setUnsent(text);
         return endAdvisor('This Chat Has Ended. Ask ARA Again, or Tap Talk to an Advisor.');
+      }
       if (!response.ok) throw new Error(data.message || 'Your Message Was Not Sent. Please Try Again.');
       await pollTeam(current);
     } catch (err) {
+      // The message goes back in the typing box, so the visitor only taps Send again.
+      setUnsent(text);
       setTeamError(`${(err as Error).message} You Can Also WhatsApp Us or Call ${line.phone}.`);
     } finally {
       setOutgoing((list) => list.filter((message) => message.id !== local.id));
@@ -924,6 +1020,9 @@ export function ContactDock() {
             onCloseForm={() => setFormOpen(false)}
             onRequestAdvisor={requestAdvisor}
             onNewChat={newChat}
+            onEndChat={leaveTeamChat}
+            unsent={unsent}
+            onUnsentRestored={clearUnsent}
           />
         )}
       </AnimatePresence>
