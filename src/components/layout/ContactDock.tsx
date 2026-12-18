@@ -135,7 +135,7 @@ const field =
   'h-10 w-full rounded-xl border bg-canvas px-3 text-base text-text outline-none placeholder:text-faint focus:border-navy sm:text-sm';
 
 /**
- * "Talk to an Advisor" (Edify's website chat step, in ARA's look): name, phone, optional email, how the team should
+ * "Talk to an Advisor" (the website chat step, in ARA's look): name, phone, optional email, how the team should
  * reply, and course updates by email or WhatsApp if the visitor wants them. The visitor's latest question and Ask
  * ARA's answer go with it, so the team sees what was asked.
  */
