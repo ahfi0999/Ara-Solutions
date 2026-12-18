@@ -4,7 +4,7 @@
  * into a CRM lead with a website chat in the CRM Inbox (lib/crm, app/api/chat/advisor). The team then replies in
  * this same chat box, or by phone, WhatsApp or email as the visitor chose.
  *
- * The CRM takes these choices in Edify's format (version 1, disclosure "website-channel-preferences-20261008-v1"):
+ * The CRM takes these choices in this format (version 1, disclosure "website-channel-preferences-20261008-v1"):
  * reply channels from web, calls, email and whatsapp, and marketing permission by email and WhatsApp.
  */
 

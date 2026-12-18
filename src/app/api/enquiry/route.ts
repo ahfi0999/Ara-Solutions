@@ -73,7 +73,7 @@ async function toEmail(apiKey: string, to: string, lead: Lead) {
 }
 
 /**
- * ARA CRM website intake, in the format the CRM takes from Edify's websites. A course picked on the form becomes the
+ * ARA CRM website intake, in the format the CRM expects. A course picked on the form becomes the
  * lead's program: its full name (not the shorter menu label) is what the CRM catalogue matches; a staffing service
  * or "not sure" goes in the notes. The submission ID is made once per enquiry, so a retry after a timeout never
  * creates a second lead.

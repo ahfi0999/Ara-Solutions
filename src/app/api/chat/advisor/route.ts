@@ -8,7 +8,7 @@ import {
 import { crmPhone, crmSettings, pageUrl, withRetry } from '@/lib/crm';
 
 /**
- * Ask ARA's "Talk to an Advisor" (the website chat in the ARA CRM, as Edify's websites do it). Three actions:
+ * Ask ARA's "Talk to an Advisor" (the website chat in the ARA CRM). Three actions:
  *
  *   { action: "request", name, phone, email?, replyChannels, updatesByEmail, updatesByWhatsapp, question, answer,
  *     page }   -> { ok, token, expiresAt }
