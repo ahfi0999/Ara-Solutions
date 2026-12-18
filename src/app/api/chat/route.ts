@@ -26,6 +26,9 @@ const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 20 }; // per visitor IP
 /** Shown when the model declines to answer (Claude's refusal, after its automatic fallback also declined). */
 const DECLINED =
   "I Can't Help with That Here. Our Team Can: Tap Talk to an Advisor at the Top of This Chat, or WhatsApp Us.";
+/** Added after a reply that stopped partway (Claude declined mid-answer, and its fallback did not take over). */
+const CUT_SHORT =
+  "\n\nI Couldn't Finish That Answer. Our Team Can Help: Tap Talk to an Advisor at the Top of This Chat, or WhatsApp Us.";
 
 const config = () =>
   (process.env.AI_PROVIDER || '').toLowerCase() === 'anthropic'
@@ -64,7 +67,8 @@ const UNAVAILABLE = () =>
 /**
  * Claude: the reply streams as plain text. Low effort suits a chat that answers in a few sentences; the long system
  * prompt (the site's facts) is cached. If Claude declines, the API tries its fallback model in the same call
- * (server-side fallbacks); if that declines too, the visitor gets DECLINED instead of an empty reply.
+ * (server-side fallbacks); if that declines too, the visitor gets DECLINED instead of an empty reply, or CUT_SHORT
+ * after the part of the answer already shown (a fallback that takes over mid-answer continues it, with no note).
  */
 async function fromClaude(settings: Settings, messages: ChatMessage[]) {
   const client = new Anthropic({ apiKey: settings.apiKey, maxRetries: 1, timeout: 60_000 });
@@ -94,8 +98,8 @@ async function fromClaude(settings: Settings, messages: ChatMessage[]) {
           if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
             wrote = true;
             controller.enqueue(encoder.encode(event.delta.text));
-          } else if (event.type === 'message_delta' && event.delta.stop_reason === 'refusal' && !wrote) {
-            controller.enqueue(encoder.encode(DECLINED));
+          } else if (event.type === 'message_delta' && event.delta.stop_reason === 'refusal') {
+            controller.enqueue(encoder.encode(wrote ? CUT_SHORT : DECLINED));
           }
         }
         controller.close();
