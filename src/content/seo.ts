@@ -49,9 +49,10 @@ const pages: Record<string, PageSeo> = {
       'Salesforce training in Hyderabad covering admin, Flow, Apex, LWC, integration and Agentforce: 8 modules with labs, certification prep and placement support.',
   },
   '/training-placement/servicenow/': {
-    title: 'ServiceNow Training & Placement in Hyderabad',
+    // From the SEO team (18 Dec 2026), as sent.
+    title: 'ServiceNow Training in Hyderabad',
     description:
-      'ServiceNow training in Hyderabad covering admin, development, HRSD and AI: 31 modules with hands-on labs, CSA, CAD and CIS-HR exam prep and placement support.',
+      'Join ARA Solutions for ServiceNow training in Hyderabad with hands-on projects, expert guidance, interview preparation and placement assistance. Build practical skills for your IT career.',
   },
   '/training-placement/ai-ml/': {
     title: 'AI and Machine Learning Course in Hyderabad',
