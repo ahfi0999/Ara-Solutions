@@ -257,3 +257,41 @@ export const trainingPillars = [
     href: '/training-placement/#learning-platform',
   },
 ] as const;
+
+/**
+ * The home page's Results block: the wording from the client's design (Dec 2026), in ARA Title Case. Each hiring
+ * row takes its number from its case study in records.ts (caseId), so the figure is always the real one.
+ */
+export const resultsCopy = {
+  businesses: [
+    {
+      caseId: 'rpo-healthcare',
+      label: 'End-to-End Hiring',
+      title: 'Complete Hiring, Handled for You',
+      text: 'We Find, Screen and Onboard the Right People, so Your Team Can Stay Focused on the Business.',
+    },
+    {
+      caseId: 'consulting-apac',
+      label: 'Growth & Expansion',
+      title: 'Hiring Set up in New Locations',
+      text: 'Opening a New Office or Entering a New Region? We Build Your Local Team from the Ground up.',
+    },
+    {
+      caseId: 'it-staffing-saas',
+      label: 'Tech Teams',
+      title: 'Skilled Tech Talent, on Demand',
+      text: 'Developers and IT Specialists Matched to Your Projects and Your Way of Working.',
+    },
+  ],
+  placements: {
+    label: 'Placements',
+    title: 'Professionals Placed in Roles',
+    text: 'Across ServiceNow, Salesforce, Workday, AI & Data and Full Stack.',
+  },
+  curriculum: { label: 'Curriculum', title: 'Career-Focused Courses in Six Tracks' },
+  experience: {
+    label: 'Founder Experience',
+    title: 'Three Decades of Hands-on IT',
+    text: 'Built into Every ARA Course and Every Placement.',
+  },
+};
