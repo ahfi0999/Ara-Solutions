@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { trainingApproach } from '@/content/company';
+import { resultsCopy } from '@/content/home';
 import { caseStudies } from '@/content/records';
 import { allPrograms } from '@/content/programs';
 import { stats } from '@/content/site';
@@ -98,18 +99,18 @@ export function TrainingPillars() {
 }
 
 /**
- * The home "Results" block (redesign of 18 Dec 2026, in the site's own colours and type). Real numbers only:
- * the hiring case studies' "Hires" figures (largest first, each bar sized against the largest, and their sum in
- * the badge), and the training figures from ARA's original website and the course list, with the client's lines
- * (2 Dec 2026).
+ * The home "Results" block (redesign of 18 Dec 2026, in the site's own colours and type), with the wording from the
+ * client's design (resultsCopy in content/home.ts). The numbers are real: each hiring row's "Hires" figure comes from
+ * its case study (each bar sized against the largest, and their sum in the badge), and the training figures from
+ * ARA's original website and the course list.
  */
 const statFor = (pattern: RegExp) => stats.find((stat) => pattern.test(stat.label))!;
-const hiringCases = caseStudies
-  .filter((study) => study.metrics[0]?.label === 'Hires')
-  .map((study) => ({ study, hires: parseInt(study.metrics[0].value, 10) }))
-  .sort((a, b) => b.hires - a.hires);
-const mostHires = hiringCases[0]?.hires ?? 1;
-const hiresDelivered = hiringCases.reduce((sum, { hires }) => sum + hires, 0);
+const hiringRows = resultsCopy.businesses.map((row) => {
+  const study = caseStudies.find((item) => item.id === row.caseId)!;
+  return { ...row, hires: parseInt(study.metrics[0].value, 10) };
+});
+const mostHires = Math.max(...hiringRows.map((row) => row.hires));
+const hiresDelivered = hiringRows.reduce((sum, row) => sum + row.hires, 0);
 const placed = statFor(/placed/i);
 const experience = statFor(/experience/i);
 /** Each track's chip leads where the Training menu does: its page, or its one course. */
@@ -317,14 +318,14 @@ export function ResultsSplit() {
                 </>
               }
             >
-              {hiringCases.map(({ study, hires }, index) => (
+              {hiringRows.map((row, index) => (
                 <ResultsRow
-                  key={study.id}
-                  figure={<Plus value={hires} />}
-                  label={study.tag}
-                  title={study.title}
-                  text={study.description}
-                  bar={hires / mostHires}
+                  key={row.caseId}
+                  figure={<Plus value={row.hires} />}
+                  label={row.label}
+                  title={row.title}
+                  text={row.text}
+                  bar={row.hires / mostHires}
                   delay={0.3 + index * 0.15}
                 />
               ))}
@@ -351,17 +352,11 @@ export function ResultsSplit() {
             >
               <ResultsRow
                 figure={<Plus value={placed.value} />}
-                label="Placements"
-                title="Professionals Placed in Roles"
-                text="Across ServiceNow, Salesforce, Workday, AI & Data and Full Stack"
+                {...resultsCopy.placements}
                 bar={1}
                 delay={0.3}
               />
-              <ResultsRow
-                figure={<CountUp value={allPrograms.length} />}
-                label="Curriculum"
-                title={`Career-Focused Courses in ${tracks.length} Tracks`}
-              >
+              <ResultsRow figure={<CountUp value={allPrograms.length} />} {...resultsCopy.curriculum}>
                 <span className="mt-1.5 flex flex-wrap gap-2">
                   {trackChips.map((chip) => (
                     <Link key={chip.name} href={chip.href} className="results-chip">
@@ -373,13 +368,11 @@ export function ResultsSplit() {
               <ResultsRow
                 figure={
                   <>
-                    <Plus value={experience.value} />
+                    <CountUp value={experience.value} />
                     <span className="ml-1.5 text-[0.4em] font-medium tracking-normal text-white/70">Yrs</span>
                   </>
                 }
-                label="Founder Experience"
-                title="Three Decades of Hands-On IT"
-                text="Behind Every ARA Course and Every Placement"
+                {...resultsCopy.experience}
               />
             </ResultsCard>
           </Reveal>
