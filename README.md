@@ -29,10 +29,9 @@ Build settings are in `amplify.yml` at the repository root.
 | Git branch | Purpose | Deploys |
 | --- | --- | --- |
 | `dev` | Development | automatically on every push |
-| `qa` | Testing before release | automatically on every push |
 | `main` | Live website (arasolutions.in) | automatically on every push |
 
-Normal flow: work on `dev` → merge to `qa` and test → merge to `main` to go live.
+Normal flow: work and test on `dev` → bring the same change to `main` to go live. These are the only two branches.
 
 **Environment variables** are set per branch in the Amplify console (App settings → Environment variables),
 never committed to Git. The build copies them into `.env.production` so the server routes can read them:

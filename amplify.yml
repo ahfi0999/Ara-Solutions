@@ -1,5 +1,5 @@
 # AWS Amplify Hosting build settings (CI/CD).
-# Every push to a connected branch (main, dev, qa) builds and deploys that branch automatically.
+# Every push to a connected branch (main, dev) builds and deploys that branch automatically.
 version: 1
 frontend:
   phases:
