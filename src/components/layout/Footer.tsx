@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { navigation, isGroup } from '@/content/navigation';
+import { navigation, isGroup, footerMoreLabel } from '@/content/navigation';
 import { site } from '@/content/site';
 import { Container } from '@/components/ui/Section';
 
@@ -27,13 +27,14 @@ export function Footer() {
   const socials = socialProfiles
     .map((profile) => ({ ...profile, href: site.social[profile.key] }))
     .filter((profile) => profile.href);
-  // A menu with categories (Training) lists its categories here, not every course in them.
-  const columns = [
+  // A menu with categories (Training) lists its categories here, not every course in them. Each menu ends with
+  // "View More" to its full list; screen readers and search engines also get the column's name (`context`).
+  const columns: { title: string; links: { label: string; href: string; context?: string }[] }[] = [
     ...navigation.filter(isGroup).map((group) => ({
       title: group.label,
       links: [
         ...(group.categories?.map(({ label, href }) => ({ label, href })) ?? group.items),
-        ...(group.footer ? [group.footer] : []),
+        ...(group.footer ? [{ label: footerMoreLabel, href: group.footer.href, context: group.label }] : []),
       ],
     })),
     { title: 'About Us', links: aboutLinks },
@@ -114,6 +115,7 @@ export function Footer() {
                     <li key={link.href}>
                       <Link href={link.href} className="text-[15px] text-white/75 hover:text-white">
                         {link.label}
+                        {link.context && <span className="sr-only"> {link.context}</span>}
                       </Link>
                     </li>
                   ))}
