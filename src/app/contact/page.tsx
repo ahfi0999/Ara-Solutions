@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { site, whatsappLink } from '@/content/site';
 import { PageHero } from '@/components/ui/PageHero';
-import { Container } from '@/components/ui/Section';
+import { Container, sectionSpace } from '@/components/ui/Section';
 import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ export default function ContactPage() {
         }
         intro="Send Us a Few Details and an Advisor Will Call You, or Reach Us Directly by Phone, WhatsApp or Email."
       />
-      <section className="py-16 sm:py-24">
+      <section className={sectionSpace()}>
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <ul className="grid content-start gap-3">
             {CHANNELS.map((channel) => (

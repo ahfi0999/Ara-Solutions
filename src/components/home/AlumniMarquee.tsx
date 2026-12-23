@@ -1,6 +1,6 @@
 import { alumniCompanies } from '@/content/home';
 import { cn } from '@/lib/cn';
-import { Container } from '@/components/ui/Section';
+import { Container, sectionSpace } from '@/components/ui/Section';
 import { LogoMarquee } from '@/components/home/LogoMarquee';
 import { ALUMNI_HEIGHT } from '@/components/home/Clientele';
 import { StoryCards } from '@/components/home/StoryCards';
@@ -32,7 +32,7 @@ export function AlumniMarquee({
   storiesTrack?: string;
 }) {
   return (
-    <section aria-labelledby="alumni-title" className={cn('py-16 sm:py-20', className)}>
+    <section aria-labelledby="alumni-title" className={cn(sectionSpace(), className)}>
       <Container>
         <h2
           id="alumni-title"

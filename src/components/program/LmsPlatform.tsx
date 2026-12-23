@@ -5,7 +5,7 @@ import { motion, useInView } from 'motion/react';
 import { Check, CirclePlay, Megaphone, Sparkles, Video } from 'lucide-react';
 import { lmsFeatures, lmsIntro, type LmsFeatureKey } from '@/content/lms';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { EASE, Reveal, useReducedMotionSafe } from '@/components/motion/primitives';
 import { LMS_ICONS } from '@/components/program/lmsIcons';
 
@@ -39,7 +39,10 @@ export function LmsPlatform() {
   };
 
   return (
-    <section id="learning-platform" className="overflow-x-clip border-y border-line bg-paper py-20 sm:py-28">
+    <section
+      id="learning-platform"
+      className={cn('overflow-x-clip border-y border-line bg-paper', sectionSpace())}
+    >
       <Container>
         <div
           ref={ref}

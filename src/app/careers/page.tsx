@@ -4,7 +4,8 @@ import { careersCulture } from '@/content/company';
 import { jobOpenings } from '@/content/records';
 import { site } from '@/content/site';
 import { PageHero } from '@/components/ui/PageHero';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
+import { cn } from '@/lib/cn';
 import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/Button';
 
@@ -38,7 +39,7 @@ export default function CareersPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="py-20 sm:py-28">
+      <section className={sectionSpace('beforeLine')}>
         <Container>
           <SectionHeading eyebrow="Why ARA" title="Why Build Your Career with Us" />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -57,7 +58,7 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      <section id="openings" className="border-t border-line bg-paper/70 py-20 sm:py-28">
+      <section id="openings" className={cn('border-t border-line bg-paper/70', sectionSpace())}>
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionHeading

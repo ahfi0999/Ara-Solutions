@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { LinkedText } from '@/components/ui/LinkedText';
 import { FaqClassroom } from '@/components/home/FaqClassroom';
 
@@ -33,11 +33,14 @@ export function Faq({
   title,
   classroom = false,
   scene,
+  spacing = 'normal',
 }: {
   items: readonly { q: string; a: string }[];
   title?: React.ReactNode;
   classroom?: boolean;
   scene?: 'chalkboard' | 'pinboard';
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
 }) {
   const board = scene ?? (classroom ? 'chalkboard' : undefined);
   const heading = (
@@ -56,7 +59,7 @@ export function Faq({
   );
   if (board) {
     return (
-      <section id="faq" className="py-20 sm:py-28">
+      <section id="faq" className={sectionSpace(spacing)}>
         <Container>
           {heading}
           <div className="mt-12">
@@ -67,7 +70,7 @@ export function Faq({
     );
   }
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" className={sectionSpace(spacing)}>
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         {heading}
         <FaqList items={items} />

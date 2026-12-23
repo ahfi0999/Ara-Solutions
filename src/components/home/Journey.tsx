@@ -5,7 +5,7 @@ import { motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react'
 import { Check, PartyPopper } from 'lucide-react';
 import { journey, journeyFinale } from '@/content/home';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { revealTo, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
 import { Confetti } from '@/components/motion/Confetti';
@@ -19,10 +19,13 @@ import { Confetti } from '@/components/motion/Confetti';
 export function Journey({
   eyebrow = 'How It Works',
   id = 'journey',
+  spacing = 'normal',
   children,
 }: {
   eyebrow?: string;
   id?: string;
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
   children?: ReactNode;
 }) {
   const listRef = useRef<HTMLOListElement>(null);
@@ -73,7 +76,7 @@ export function Journey({
   const lineStyle = lineBottom === undefined ? undefined : { bottom: lineBottom };
 
   return (
-    <section id={id} className="overflow-x-clip py-20 sm:py-28">
+    <section id={id} className={cn('overflow-x-clip', sectionSpace(spacing))}>
       <Container className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
@@ -172,7 +175,11 @@ function StepTick({ reduce }: { reduce: boolean }) {
     <span ref={ref} aria-hidden className="pointer-events-none absolute inset-0">
       <motion.span
         initial={reduce ? false : start}
-        animate={reduce ? { scale: 1, rotate: 0, transition: { duration: 0 } } : revealTo(shown, start, { scale: 1, rotate: 0 })}
+        animate={
+          reduce
+            ? { scale: 1, rotate: 0, transition: { duration: 0 } }
+            : revealTo(shown, start, { scale: 1, rotate: 0 })
+        }
         transition={{ type: 'spring', stiffness: 420, damping: 16 }}
         className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-paper"
       >

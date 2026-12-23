@@ -429,9 +429,14 @@
 }
 
 /* A section scrolled off screen (or in a background tab) marks itself data-paused (useOnScreen): every endless
-   animation inside it stops until it comes back, so the phone does no work for motion nobody can see. */
+   animation inside it stops until it comes back, so the phone does no work for motion nobody can see. The ::before
+   and ::after layers stop too (`*` alone does not reach them), so a glow drawn on one stays in step with the rest. */
 [data-paused],
-[data-paused] * {
+[data-paused]::before,
+[data-paused]::after,
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
   animation-play-state: paused !important;
 }
 
@@ -1608,4 +1613,252 @@
 .what-we-do-photo {
   -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+
+/* ---------- About: "Why Staffing and Training Under One Roof" and "How We Work" (app/about-us/page.tsx) ----------
+   Under One Roof (client, 23 Dec 2026: no motion, too much white): the three reasons as the site's coloured cards,
+   the Results cards' look (.results-card: navy for employers, wine for candidates, and here navy into wine for the
+   one team), with the light running round each edge and a ring spreading from each icon in turn, left to right.
+   How We Work: on wide screens a light runs along a line through a dot above each step, one step every 2 seconds,
+   and each step lights up (its icon turns red) as the light arrives; on smaller screens the steps light up in the
+   same order. Both pause off screen (PauseOffScreen); reduced motion: no rings, no light, no lit steps. */
+.one-roof-both {
+  --results-accent: #ffffff;
+  --results-edge: rgb(255 255 255 / 0.9);
+  background: linear-gradient(135deg, var(--color-ink-2) 0%, #6d0f2a 100%);
+  box-shadow:
+    var(--shadow-lift),
+    0 30px 80px -36px rgb(46 58 190 / 0.45),
+    0 30px 80px -36px rgb(229 35 45 / 0.35);
+}
+.one-roof-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  opacity: 0;
+  pointer-events: none;
+  animation: one-roof-ping 3.6s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * 1.2s);
+}
+@keyframes one-roof-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  55%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+/* The line runs from the first step's middle to the last one's: four columns with three 1rem gaps. Below lg (steps
+   in two columns or one) it is hidden but kept, not display: none, so its animations start with the steps' and a
+   tablet turned sideways shows the light and the lit step together. */
+.how-track {
+  position: relative;
+  height: 2px;
+  margin: 0 calc((100% - 3rem) / 8) 2.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgb(169 179 255 / 0.35), rgb(255 122 128 / 0.45));
+}
+@media (width < 64rem) {
+  .how-track {
+    position: absolute;
+    visibility: hidden;
+  }
+}
+.how-dot {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--i) * 100% / 3);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 9999px;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  background: var(--color-ink);
+}
+.how-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--color-brand);
+  box-shadow:
+    0 0 0 4px rgb(229 35 45 / 0.25),
+    0 0 16px rgb(229 35 45 / 0.8);
+  opacity: 0;
+  animation: how-lit 8s infinite;
+  animation-delay: calc(var(--i) * 2s);
+}
+/* The light: the runner spans the line and slides along it by its own length, slowing at each dot. */
+.how-runner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  animation: how-run 8s infinite;
+}
+.how-runner::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px rgb(229 35 45 / 0.6),
+    0 0 18px 4px rgb(229 35 45 / 0.7);
+}
+@keyframes how-run {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  4% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(33.333%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  50% {
+    transform: translateX(66.667%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  75% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+  88%,
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+/* A lit step: a red glow from its corner and a red border fade in, and its icon turns red. */
+.how-step {
+  isolation: isolate;
+}
+.how-step::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid rgb(255 122 128 / 0.55);
+  background: radial-gradient(120% 90% at 0% 0%, rgb(229 35 45 / 0.2), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  animation: how-lit 8s infinite;
+  animation-delay: calc(var(--i) * 2s);
+}
+.how-icon {
+  isolation: isolate;
+}
+.how-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-brand);
+  box-shadow: 0 0 24px rgb(229 35 45 / 0.65);
+  opacity: 0;
+  animation: how-lit 8s infinite;
+  animation-delay: calc(var(--i) * 2s);
+}
+@keyframes how-lit {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  22% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+/* The steps light up in turn instead, so the big numbers' own glow (CardNumber) stays off here. */
+.how-steps .card-number-glow {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .one-roof-ping,
+  .how-runner {
+    display: none;
+  }
+  .how-dot::after,
+  .how-step::after,
+  .how-icon::before {
+    animation: none;
+  }
+}
+
+/* ---------- About: "Our Commitment Doesn't End at Joining", "Careers Built with ARA" (about-us/page.tsx) ----------
+   Client, 23 Dec 2026: no white sections left on About. After Joining: navy cards (the Results card navy, without its
+   edge light: five running lights side by side would be busy), and a red line fills along the foot of each card in
+   turn, left to right, holds and fades, again and again: support that keeps going. Careers Built: the band in the
+   wine red of the "Careers We've Launched" card. Off screen the lines stop (PauseOffScreen); reduced motion: the red
+   lines full and still. */
+.joining-card {
+  background: linear-gradient(160deg, var(--color-ink-2) 0%, var(--color-ink) 55%, #080b38 100%);
+  box-shadow:
+    var(--shadow-lift),
+    0 30px 80px -36px rgb(46 58 190 / 0.6);
+}
+.joining-bar {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.1);
+}
+.joining-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-brand-300));
+  box-shadow: 0 0 12px rgb(229 35 45 / 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: joining-fill 7s infinite;
+  animation-delay: calc(var(--i, 0) * 1.4s);
+}
+/* One card every 1.4s, five cards in the 7s cycle, so the wave runs on without a gap. */
+@keyframes joining-fill {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  16%,
+  40% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  52%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.careers-band {
+  background: linear-gradient(145deg, #a3151f 0%, #6d0f2a 52%, #2a0b33 100%);
+}
+/* The heading's small label is pink on dark sections (Eyebrow, text-brand-300): too faint on wine, so white here. */
+.careers-band .text-brand-300 {
+  color: rgb(255 255 255 / 0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .joining-bar::after {
+    animation: none;
+    transform: none;
+  }
 }

@@ -42,7 +42,7 @@ export default function HomePage() {
       <Divisions />
       {/* Proof for both audiences: clients we hire for, and where alumni work. */}
       <Later className="[--cv-h:766px] sm:[--cv-h:886px] lg:[--cv-h:729px]">
-        <Clientele />
+        <Clientele spacing="home" />
       </Later>
 
       {/* ── For businesses ── */}
@@ -78,9 +78,9 @@ export default function HomePage() {
       <Later className="[--cv-h:3076px] sm:[--cv-h:2275px] lg:[--cv-h:1434px]">
         <ServicesOverview />
       </Later>
-      <HiringFlow />
+      <HiringFlow spacing="home" />
       <Later className="[--cv-h:3684px] sm:[--cv-h:2136px] lg:[--cv-h:1884px]">
-        <WhyAra />
+        <WhyAra spacing="home" />
       </Later>
 
       {/* ── For individuals ── */}
@@ -99,9 +99,9 @@ export default function HomePage() {
       <Later className="[--cv-h:2810px] sm:[--cv-h:1760px] lg:[--cv-h:1281px]">
         <TrainingPillars />
       </Later>
-      <Journey eyebrow="Your journey" id="journey" />
+      <Journey eyebrow="Your journey" id="journey" spacing="home" />
       <Later className="[--cv-h:967px] sm:[--cv-h:967px] lg:[--cv-h:682px]">
-        <ProgramFinder />
+        <ProgramFinder spacing="home" />
       </Later>
 
       {/* ── Results and questions, for both ── */}
@@ -112,7 +112,7 @@ export default function HomePage() {
         <FaqTabs />
       </Later>
       <Later className="[--cv-h:1163px] sm:[--cv-h:1081px] lg:[--cv-h:658px]">
-        <ClosingCta />
+        <ClosingCta spacing="home" />
       </Later>
 
       <AudienceSwitch />

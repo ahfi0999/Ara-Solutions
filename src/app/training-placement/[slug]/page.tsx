@@ -17,7 +17,7 @@ import { Journey } from '@/components/home/Journey';
 import { Faq } from '@/components/home/Faq';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { ProgramCard } from '@/components/home/ProgramShowcase';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { shareImage } from '@/lib/share-image';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -202,29 +202,32 @@ export default async function ProgramPage({ params }: Props) {
         stories={storiesFor(programTrack?.slug, program.slug)}
         storiesTrack={programTrack?.name.replace(/ with AI$/, '')}
       />
-      <Journey />
-      <Faq
-        classroom
-        items={faqs}
-        title={
-          program.about ? (
-            <>
-              {program.shortName} Course <em>FAQs</em>
-            </>
-          ) : (
-            <>
-              About This <em>program</em>
-            </>
-          )
-        }
-      />
+      <Journey spacing="betweenLines" />
+      <div className="border-t border-line">
+        <Faq
+          classroom
+          spacing="afterLine"
+          items={faqs}
+          title={
+            program.about ? (
+              <>
+                {program.shortName} Course <em>FAQs</em>
+              </>
+            ) : (
+              <>
+                About This <em>program</em>
+              </>
+            )
+          }
+        />
+      </div>
       <ClosingCta
         line="training"
         defaultInterest={program.slug}
         title={`Ready to Start ${program.shortName}?`}
         intro="Request a Callback and an Advisor Will Share the Latest Batch Dates, Fees and a Detailed Syllabus."
       />
-      <section className="py-20 sm:py-24">
+      <section className={sectionSpace()}>
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { trainingApproach } from '@/content/company';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
+import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/Button';
 import { MediaBackground } from '@/components/motion/MediaBackground';
 import { TrainingPillarCards } from '@/components/home/TrainingPillarCards';
@@ -51,7 +52,10 @@ export function AudienceBand({
 /** "Why learn with ARA": what every program includes (the training twin of "Why ARA"). */
 export function TrainingPillars() {
   return (
-    <section id="why-learn" className="relative isolate overflow-hidden bg-ink py-20 text-white sm:py-28">
+    <section
+      id="why-learn"
+      className={cn('relative isolate overflow-hidden bg-ink text-white', sectionSpace('home'))}
+    >
       {/* Free Mixkit clip 48166, "Group of college students working together in a classroom" (Mixkit licence). */}
       <MediaBackground
         video="/videos/learn-classroom.mp4"

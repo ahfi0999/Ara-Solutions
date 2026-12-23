@@ -6,7 +6,7 @@ import { caseStudies } from '@/content/records';
 import { allPrograms } from '@/content/programs';
 import { stats } from '@/content/site';
 import { trackHref, trackPrograms, tracks } from '@/content/tracks';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/Button';
 import { CountUp } from '@/components/motion/primitives';
@@ -245,7 +245,7 @@ function ResultsCore() {
  */
 export function ResultsSplit() {
   return (
-    <section id="results" className="py-20 sm:py-28">
+    <section id="results" className={sectionSpace('home')}>
       <Container>
         <SectionHeading
           eyebrow="Results"
@@ -303,7 +303,7 @@ export function ResultsSplit() {
 /** Staffing page: the full businesses card, alone and across the page. */
 export function HiringResults() {
   return (
-    <section id="results" className="py-20 sm:py-28">
+    <section id="results" className={cn('border-t border-line', sectionSpace('afterLine'))}>
       <Container>
         <SectionHeading
           eyebrow="Results"
@@ -357,7 +357,7 @@ export function HiringResults() {
 /** Training page: the full individuals card, alone and across the page. "Explore Tracks" goes to the page's tracks. */
 export function TrainingResults() {
   return (
-    <section id="results" className="py-20 sm:py-28">
+    <section id="results" className={sectionSpace('beforeLine')}>
       <Container>
         <SectionHeading
           eyebrow="Results"

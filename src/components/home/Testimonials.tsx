@@ -1,7 +1,8 @@
 import { Mail } from 'lucide-react';
 import { testimonials } from '@/content/testimonials';
 import { site } from '@/content/site';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { cn } from '@/lib/cn';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { StoriesBoard } from '@/components/home/StoriesBoard';
 
 /**
@@ -9,12 +10,20 @@ import { StoriesBoard } from '@/components/home/StoriesBoard';
  * opposite directions (or every story in a grid), and an invitation to share a story. Renders nothing if there
  * are no stories.
  */
-export function Testimonials() {
+export function Testimonials({
+  spacing = 'normal',
+}: {
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
+}) {
   const items = testimonials;
   if (!items.length) return null;
 
   return (
-    <section id="student-stories" className="overflow-hidden border-t border-line py-20 sm:py-28">
+    <section
+      id="student-stories"
+      className={cn('overflow-hidden border-t border-line', sectionSpace(spacing))}
+    >
       <Container>
         <SectionHeading
           eyebrow="Student Stories"

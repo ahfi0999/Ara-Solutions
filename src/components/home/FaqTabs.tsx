@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { hiringFaqs, trainingFaqs } from '@/content/home';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { FaqClassroom } from '@/components/home/FaqClassroom';
 
 const TABS = [
@@ -27,7 +27,7 @@ export function FaqTabs() {
     setFlips((count) => count + 1);
   };
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" className={sectionSpace('home')}>
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

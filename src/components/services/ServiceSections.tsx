@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Check, ChevronRight } from 'lucide-react';
 import { engagementComparison, roleCoverage, services, type Service } from '@/content/services';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { Spotlight } from '@/components/motion/primitives';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
@@ -88,7 +88,7 @@ export function ServiceHero({ service }: { service: Service }) {
 export function ServiceStory({ service }: { service: Service }) {
   const { story } = service;
   return (
-    <section className="py-20 sm:py-28">
+    <section className={sectionSpace('beforeLine')}>
       <Container className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
           <SectionHeading align="left" eyebrow={story.eyebrow} title={story.title} />
@@ -122,7 +122,7 @@ export function ServicePillars({ service }: { service: Service }) {
   const { pillars } = service;
   const count = pillars.items.length;
   return (
-    <section className="border-y border-line bg-paper/70 py-20 sm:py-28">
+    <section className={cn('border-y border-line bg-paper/70', sectionSpace())}>
       <Container>
         <SectionHeading eyebrow={pillars.eyebrow} title={pillars.title} />
         <div
@@ -154,7 +154,7 @@ export function ServiceProcess({ service }: { service: Service }) {
   const { process } = service;
   if (!process) return null;
   return (
-    <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+    <section className={cn('relative overflow-hidden bg-ink text-white', sectionSpace())}>
       <div aria-hidden className="grid-lines absolute inset-0" />
       <Container className="relative">
         <SectionHeading tone="dark" eyebrow={process.eyebrow} title={process.title} intro={process.intro} />
@@ -208,7 +208,7 @@ export function RoleCoverage() {
     },
   ];
   return (
-    <section className="py-20 sm:py-28">
+    <section className={sectionSpace('afterLine')}>
       <Container>
         <SectionHeading
           eyebrow="Talent coverage"
@@ -240,9 +240,16 @@ export function RoleCoverage() {
 }
 
 /** Contract vs permanent hiring comparison. */
-export function EngagementComparison({ highlight }: { highlight: string }) {
+export function EngagementComparison({
+  highlight,
+  spacing = 'normal',
+}: {
+  highlight: string;
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
+}) {
   return (
-    <section className="py-20 sm:py-28">
+    <section className={sectionSpace(spacing)}>
       <Container>
         <SectionHeading
           eyebrow="Engagement comparison"

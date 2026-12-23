@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 import { allPrograms, type Program } from '@/content/programs';
 import { accent } from '@/lib/accent';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { Spotlight, Tilt, useReducedMotionSafe, useReplayInView } from '@/components/motion/primitives';
 import { ProgramExplorer } from './ProgramExplorer';
 import { ProgramBanner } from '@/components/visuals/ProgramBanner';
@@ -116,7 +116,7 @@ function Heading() {
 /** Homepage training section: track tabs + grid, the first 6 courses (flagship programs first), "View all" when there are more. */
 export function ProgramShowcase() {
   return (
-    <section id="programs" className="py-20 sm:py-28">
+    <section id="programs" className={sectionSpace('home')}>
       <Container>
         <Heading />
         <div className="mt-12">

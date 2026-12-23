@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useInView } from 'motion/react';
 import { Check, Database, Search, Timer } from 'lucide-react';
 import { hiringProcess, sourcingChannels } from '@/content/home';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/Button';
 import { EASE, useReducedMotionSafe } from '@/components/motion/primitives';
 
@@ -1353,23 +1353,22 @@ function DesktopDiagram() {
 }
 
 /**
- * ARA's hiring process, from requirement to joining, with its two sourcing channels.
- * `eyebrow` and `approachLink` let the Approach page reuse it (without linking to itself).
+ * ARA's hiring process, from requirement to joining, with its two sourcing channels: on the home page and the
+ * Staffing page (About links to the Staffing one rather than repeating it).
  */
 export function HiringFlow({
-  eyebrow = 'How We Hire',
-  approachLink = true,
+  spacing = 'normal',
 }: {
-  eyebrow?: string;
-  approachLink?: boolean;
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
 }) {
   return (
-    <section id="how-we-hire" className="py-20 sm:py-28">
+    <section id="how-we-hire" className={sectionSpace(spacing)}>
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             align="left"
-            eyebrow={eyebrow}
+            eyebrow="How We Hire"
             title={
               <>
                 From Requirement <em>to Recruitment</em>
@@ -1377,16 +1376,14 @@ export function HiringFlow({
             }
             intro="Two Sourcing Channels. One Complete Hiring Journey. Profiles from Our Own Database Reach You in Hours; Open-Market Candidates Are Fully Assessed First."
           />
-          {approachLink && (
-            <ButtonLink
-              href="/about-us/#our-approach"
-              variant="ghost-dark"
-              arrow
-              className="shrink-0 self-start lg:self-auto"
-            >
-              See Our Approach
-            </ButtonLink>
-          )}
+          <ButtonLink
+            href="/about-us/#our-approach"
+            variant="ghost-dark"
+            arrow
+            className="shrink-0 self-start lg:self-auto"
+          >
+            See Our Approach
+          </ButtonLink>
         </div>
         <DesktopDiagram />
         <FlowStory />

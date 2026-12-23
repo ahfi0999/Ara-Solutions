@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Briefcase, CloudCog, Code2, Database, HeartPulse, Truck, Users } from 'lucide-react';
 import { roleGroups } from '@/content/home';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { ServiceCards } from '@/components/services/ServiceSections';
 import { cn } from '@/lib/cn';
@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn';
 /** Staffing services overview. */
 export function ServicesOverview() {
   return (
-    <section id="services" className="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+    <section id="services" className={cn('relative overflow-hidden bg-ink text-white', sectionSpace('home'))}>
       <div aria-hidden className="grid-lines absolute inset-0" />
       <Container className="relative">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

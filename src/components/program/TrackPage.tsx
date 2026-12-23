@@ -17,7 +17,7 @@ import { site, trainingLine } from '@/content/site';
 import { getHub, type TrackHub } from '@/content/hubs';
 import { trackHref, trackListedCourses, trackPrograms, tracks, type Track } from '@/content/tracks';
 import { PageHero } from '@/components/ui/PageHero';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { LinkedText } from '@/components/ui/LinkedText';
 import { ProgramCard } from '@/components/home/ProgramShowcase';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
@@ -118,7 +118,7 @@ export function TrackPage({ track }: { track: Track }) {
         )}
       </PageHero>
 
-      <section className="py-16 sm:py-24">
+      <section className={sectionSpace(hub ? 'beforeLine' : 'normal')}>
         <Container>
           {programs.length > 0 && (
             <>
@@ -312,7 +312,7 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
   return (
     <>
       {/* Compare the courses */}
-      <section id="compare" className="scroll-mt-24 py-20 sm:py-28">
+      <section id="compare" className={cn('scroll-mt-24 border-t border-line', sectionSpace('betweenLines'))}>
         <Container>
           <SectionHeading
             eyebrow="Compare"
@@ -345,7 +345,7 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
       </section>
 
       {/* Which course is right for you */}
-      <section className="py-20 sm:py-28">
+      <section className={cn('border-t border-line', sectionSpace('betweenLines'))}>
         <Container>
           <SectionHeading eyebrow="Where to start" title={hub.chooser.title} intro={hub.chooser.intro} />
           <CareerFlow
@@ -366,7 +366,10 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
       </section>
 
       {/* Careers and salaries */}
-      <section id="careers" className="scroll-mt-24 bg-canvas py-20 sm:py-28">
+      <section
+        id="careers"
+        className={cn('scroll-mt-24 border-t border-line bg-canvas', sectionSpace('betweenLines'))}
+      >
         <Container>
           <SectionHeading eyebrow="Careers" title={hub.careers.title} intro={hub.careers.intro} />
           <SalaryTable caption={hub.careers.title} salaries={hub.careers.salaries} />
@@ -380,7 +383,10 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
       </section>
 
       {/* Certifications */}
-      <section id="certifications" className="scroll-mt-24 py-20 sm:py-28">
+      <section
+        id="certifications"
+        className={cn('scroll-mt-24 border-t border-line', sectionSpace('afterLine'))}
+      >
         <Container>
           <SectionHeading
             eyebrow="Certifications"
@@ -491,17 +497,20 @@ function HubSections({ track, hub }: { track: Track; hub: TrackHub }) {
         stories={storiesFor(track.slug)}
         storiesTrack={track.name.replace(/ with AI$/, '')}
       />
-      <Journey eyebrow="Training & Placement" />
+      <Journey eyebrow="Training & Placement" spacing="betweenLines" />
       {/* The chalkboard FAQ, as on the Training & Placement page and the course pages. */}
-      <Faq
-        classroom
-        items={hub.faqs}
-        title={
-          <>
-            {track.name} Course <em>FAQs</em>
-          </>
-        }
-      />
+      <div className="border-t border-line">
+        <Faq
+          classroom
+          spacing="afterLine"
+          items={hub.faqs}
+          title={
+            <>
+              {track.name} Course <em>FAQs</em>
+            </>
+          }
+        />
+      </div>
     </>
   );
 }
@@ -563,7 +572,7 @@ export function SalaryTable({ caption, salaries }: { caption: string; salaries: 
 /** The navy "Why ARA" section: one numbered card per point, with an icon in order (hiring, live, projects, placement). */
 export function WhyAra({ title, items }: { title: string; items: { title: string; text: string }[] }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-20 text-white sm:py-28">
+    <section className={cn('relative isolate overflow-hidden bg-ink text-white', sectionSpace())}>
       <DarkGlow />
       <Container>
         <SectionHeading tone="dark" eyebrow="Why ARA" title={title} />
@@ -623,7 +632,7 @@ function OtherTracks({ current }: { current: Track }) {
     })
     .filter((item) => item !== null);
   return (
-    <section className="py-20 sm:py-24">
+    <section className={sectionSpace()}>
       <Container>
         <SectionHeading
           eyebrow="Explore more"
