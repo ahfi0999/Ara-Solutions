@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { getService, serviceFit, staffingFaqs } from '@/content/services';
 import { seoFor } from '@/content/seo';
 import { PageHero } from '@/components/ui/PageHero';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { ButtonLink } from '@/components/ui/Button';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { EngagementComparison, ServiceCards } from '@/components/services/ServiceSections';
@@ -87,7 +87,7 @@ export default function ServicesPage() {
         </div>
       </PageHero>
 
-      <section className="py-20 sm:py-28">
+      <section className={sectionSpace('beforeLine')}>
         <Container>
           <SectionHeading
             eyebrow="What we provide"
@@ -106,17 +106,20 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <Clientele alumni={false} className="border-t border-line" />
+      <Clientele alumni={false} className="border-t border-line" spacing="betweenLines" />
       {/* Drawn only when it nears the screen (Later), so its endless motion costs nothing until then. */}
-      <Later className="[--cv-h:1290px] sm:[--cv-h:1101px] lg:[--cv-h:853px]">
+      <Later className="[--cv-h:1235px] sm:[--cv-h:983px] lg:[--cv-h:758px]">
         <HiringResults />
       </Later>
       <WhyAra />
-      <HiringFlow />
-      <EngagementComparison highlight="none" />
+      <HiringFlow spacing="beforeLine" />
+      <div className="border-t border-line">
+        <EngagementComparison highlight="none" spacing="betweenLines" />
+      </div>
       <div className="border-t border-line">
         <Faq
           scene="pinboard"
+          spacing="afterLine"
           items={staffingFaqs}
           title={
             <>

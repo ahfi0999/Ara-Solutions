@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { alumniCompanies, clientele } from '@/content/home';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { ButtonLink } from '@/components/ui/Button';
 import { LogoMarquee, type MarqueeLogo } from '@/components/home/LogoMarquee';
@@ -38,9 +38,12 @@ export function Clientele({
   alumniLabel = 'And Where the Professionals We Trained Now Work',
   hireHref,
   more,
+  spacing = 'normal',
 }: {
   alumni?: boolean;
   className?: string;
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
   title?: ReactNode;
   alumniLabel?: string;
   /** Link "Hire with ARA" to this page instead of opening the enquiry form. */
@@ -49,7 +52,7 @@ export function Clientele({
   more?: ReactNode;
 }) {
   return (
-    <section id="clients" className={cn('py-20 sm:py-28', className)}>
+    <section id="clients" className={cn(sectionSpace(spacing), className)}>
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading

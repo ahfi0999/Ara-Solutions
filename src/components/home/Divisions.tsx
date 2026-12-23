@@ -1,6 +1,6 @@
 import { Building2, GraduationCap } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { ButtonLink } from '@/components/ui/Button';
 import { Spotlight } from '@/components/motion/primitives';
@@ -37,7 +37,7 @@ const DIVISIONS = [
 /** The two sides of ARA Solutions, side by side. */
 export function Divisions() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className={sectionSpace('home')}>
       <Container>
         <SectionHeading
           eyebrow="What we do"

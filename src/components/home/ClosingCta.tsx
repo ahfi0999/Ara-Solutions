@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { site, staffingLine, trainingLine, whatsappLink } from '@/content/site';
-import { Container } from '@/components/ui/Section';
+import { cn } from '@/lib/cn';
+import { Container, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
 import { MediaBackground } from '@/components/motion/MediaBackground';
 
@@ -13,6 +14,7 @@ export function ClosingCta({
   line = 'staffing',
   actions,
   email = false,
+  spacing = 'normal',
 }: {
   title?: string;
   intro?: string;
@@ -23,6 +25,8 @@ export function ClosingCta({
   actions?: ReactNode;
   /** Also list the email address with the phone and WhatsApp. */
   email?: boolean;
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
 }) {
   const contact = line === 'training' ? trainingLine : staffingLine;
   const message =
@@ -30,7 +34,10 @@ export function ClosingCta({
       ? "Hi ARA Solutions, I'd like to know more about your programs."
       : "Hi ARA Solutions, I'd like to talk to your team.";
   return (
-    <section id="enquire" className="aurora relative isolate overflow-hidden py-20 text-white sm:py-28">
+    <section
+      id="enquire"
+      className={cn('aurora relative isolate overflow-hidden text-white', sectionSpace(spacing))}
+    >
       <MediaBackground
         video="/videos/cta-handshake.mp4"
         mobileVideo="/videos/cta-handshake-mobile.mp4"

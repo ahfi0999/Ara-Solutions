@@ -1,11 +1,20 @@
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
+import { cn } from '@/lib/cn';
 import { MediaBackground } from '@/components/motion/MediaBackground';
 import { WhyAraBento } from '@/components/home/WhyAraBento';
 
 /** Why companies choose ARA: the four pillars from ARA's pitch deck, plus reach and after-joining support. */
-export function WhyAra() {
+export function WhyAra({
+  spacing = 'normal',
+}: {
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
+}) {
   return (
-    <section id="why-ara" className="relative isolate overflow-hidden bg-ink py-20 text-white sm:py-28">
+    <section
+      id="why-ara"
+      className={cn('relative isolate overflow-hidden bg-ink text-white', sectionSpace(spacing))}
+    >
       <MediaBackground
         video="/videos/why-meeting.mp4"
         mobileVideo="/videos/why-meeting-mobile.mp4"

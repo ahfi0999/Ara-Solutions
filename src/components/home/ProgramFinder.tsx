@@ -7,7 +7,7 @@ import { ArrowLeft, RotateCcw, Sparkles } from 'lucide-react';
 import { getProgram, type ProgramSlug } from '@/content/programs';
 import { accent } from '@/lib/accent';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace, type SectionSpace } from '@/components/ui/Section';
 import { useEnquiry } from '@/components/enquiry/EnquiryProvider';
 
 type Answers = { who?: string; goal?: string; code?: string };
@@ -96,7 +96,12 @@ function recommend({ who, goal, code }: Answers): { slug: ProgramSlug; reason: s
 }
 
 /** Three-question quiz that recommends a program and leads into an advisor call. */
-export function ProgramFinder() {
+export function ProgramFinder({
+  spacing = 'normal',
+}: {
+  /** Space above and below: less on a side where another light section meets it (see sectionSpace). */
+  spacing?: SectionSpace;
+}) {
   const { open } = useEnquiry();
   const [answers, setAnswers] = useState<Answers>({});
   const [step, setStep] = useState(0);
@@ -114,7 +119,7 @@ export function ProgramFinder() {
   };
 
   return (
-    <section id="finder" className="py-20 sm:py-28">
+    <section id="finder" className={sectionSpace(spacing)}>
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <SectionHeading

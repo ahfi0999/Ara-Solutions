@@ -10,7 +10,7 @@ import { seoFor } from '@/content/seo';
 import { site, trainingLine } from '@/content/site';
 import { accent } from '@/lib/accent';
 import { cn } from '@/lib/cn';
-import { Container, SectionHeading } from '@/components/ui/Section';
+import { Container, SectionHeading, sectionSpace } from '@/components/ui/Section';
 import { PageHero } from '@/components/ui/PageHero';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { ProgramExplorer } from '@/components/home/ProgramExplorer';
@@ -163,7 +163,7 @@ export default function TrainingPlacementPage() {
       </PageHero>
 
       {/* Training tracks ("Explore Tracks" in the Results card leads here) */}
-      <section id="tracks" className="py-16 sm:py-20">
+      <section id="tracks" className={sectionSpace()}>
         <Container>
           {/* On phones this heading peeks into the first screen under the short top section, so it shows at once. */}
           <SectionHeading
@@ -185,8 +185,8 @@ export default function TrainingPlacementPage() {
       {/* Below the first screen, each section is drawn only when it nears the screen (Later; heights from the
           page as built). The journey measures itself while the page scrolls, so it is left as is. */}
       {/* Compare the tracks */}
-      <Later className="[--cv-h:2367px] sm:[--cv-h:1170px] lg:[--cv-h:923px]">
-        <section className="pb-16 sm:pb-24">
+      <Later className="[--cv-h:2272px] sm:[--cv-h:1122px] lg:[--cv-h:875px]">
+        <section className="pb-10 sm:pb-12">
           <Container>
             <SectionHeading
               eyebrow="Compare"
@@ -277,8 +277,8 @@ export default function TrainingPlacementPage() {
       </Later>
 
       {/* Which course is right for you */}
-      <Later className="[--cv-h:2023px] sm:[--cv-h:1387px] lg:[--cv-h:958px]">
-        <section className="bg-canvas py-20 sm:py-28">
+      <Later className="[--cv-h:1944px] sm:[--cv-h:1260px] lg:[--cv-h:802px]">
+        <section className={cn('border-t border-line bg-canvas', sectionSpace('betweenLines'))}>
           <Container>
             <SectionHeading eyebrow="Where to start" title={page.chooser.title} intro={page.chooser.intro} />
             <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -322,13 +322,16 @@ export default function TrainingPlacementPage() {
         </section>
       </Later>
 
-      <Later className="[--cv-h:967px] sm:[--cv-h:967px] lg:[--cv-h:682px]">
-        <ProgramFinder />
+      <Later className="border-t border-line [--cv-h:856px] sm:[--cv-h:840px] lg:[--cv-h:555px]">
+        <ProgramFinder spacing="betweenLines" />
       </Later>
 
       {/* Careers and salaries */}
-      <Later className="[--cv-h:2222px] sm:[--cv-h:1559px] lg:[--cv-h:1355px]">
-        <section id="careers" className="scroll-mt-24 bg-canvas py-20 sm:py-28">
+      <Later className="[--cv-h:2116px] sm:[--cv-h:1432px] lg:[--cv-h:1228px]">
+        <section
+          id="careers"
+          className={cn('scroll-mt-24 border-t border-line bg-canvas', sectionSpace('betweenLines'))}
+        >
           <Container>
             <SectionHeading eyebrow="Careers" title={page.careers.title} intro={page.careers.intro} />
             <SalaryTable caption={page.careers.title} salaries={page.careers.salaries} />
@@ -342,8 +345,11 @@ export default function TrainingPlacementPage() {
       </Later>
 
       {/* Certifications */}
-      <Later className="[--cv-h:3781px] sm:[--cv-h:2644px] lg:[--cv-h:1893px]">
-        <section id="certifications" className="scroll-mt-24 py-20 sm:py-28">
+      <Later className="[--cv-h:3542px] sm:[--cv-h:2516px] lg:[--cv-h:1766px]">
+        <section
+          id="certifications"
+          className={cn('scroll-mt-24 border-t border-line', sectionSpace('betweenLines'))}
+        >
           <Container>
             <SectionHeading
               eyebrow="Certifications"
@@ -406,22 +412,23 @@ export default function TrainingPlacementPage() {
         </section>
       </Later>
 
-      <Later className="[--cv-h:2005px] sm:[--cv-h:1519px] lg:[--cv-h:940px]">
+      <Later className="[--cv-h:1938px] sm:[--cv-h:1455px] lg:[--cv-h:876px]">
         <LmsPlatform />
       </Later>
-      <Later className="[--cv-h:1332px] sm:[--cv-h:891px] lg:[--cv-h:660px]">
+      <Later className="[--cv-h:1274px] sm:[--cv-h:827px] lg:[--cv-h:596px]">
         <WhyAra title={page.benefits.title} items={page.benefits.items} />
       </Later>
-      <Later className="[--cv-h:1335px] sm:[--cv-h:1050px] lg:[--cv-h:904px]">
+      <Later className="[--cv-h:1279px] sm:[--cv-h:954px] lg:[--cv-h:808px]">
         <TrainingResults />
       </Later>
-      <Later className="[--cv-h:696px] sm:[--cv-h:760px] lg:[--cv-h:760px]">
-        <AlumniMarquee className="border-b border-line bg-paper" stories={mixedStories()} />
+      <Later className="[--cv-h:697px] sm:[--cv-h:761px] lg:[--cv-h:761px]">
+        <AlumniMarquee className="border-y border-line bg-paper" stories={mixedStories()} />
       </Later>
-      <Journey eyebrow="How training and placement work" />
-      <Later className="[--cv-h:1671px] sm:[--cv-h:1465px] lg:[--cv-h:988px]">
+      <Journey eyebrow="How training and placement work" spacing="betweenLines" />
+      <Later className="border-t border-line [--cv-h:1588px] sm:[--cv-h:1370px] lg:[--cv-h:893px]">
         <Faq
           classroom
+          spacing="afterLine"
           items={page.faqs}
           title={
             <>
@@ -430,7 +437,7 @@ export default function TrainingPlacementPage() {
           }
         />
       </Later>
-      <Later className="[--cv-h:1192px] sm:[--cv-h:1132px] lg:[--cv-h:658px]">
+      <Later className="[--cv-h:1131px] sm:[--cv-h:1068px] lg:[--cv-h:594px]">
         <ClosingCta
           line="training"
           defaultInterest="not-sure"
@@ -440,8 +447,8 @@ export default function TrainingPlacementPage() {
       </Later>
 
       {/* Every course, by track: a link to each course page. */}
-      <Later className="[--cv-h:1458px] sm:[--cv-h:1034px] lg:[--cv-h:876px]">
-        <section className="border-t border-line py-20 sm:py-24">
+      <Later className="[--cv-h:1426px] sm:[--cv-h:1002px] lg:[--cv-h:844px]">
+        <section className={cn('border-t border-line', sectionSpace())}>
           <Container>
             <SectionHeading
               eyebrow="All Courses"
