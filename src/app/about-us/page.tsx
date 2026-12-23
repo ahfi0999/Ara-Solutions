@@ -24,6 +24,7 @@ import { allPrograms } from '@/content/programs';
 import { trackHref, trackPrograms, tracks } from '@/content/tracks';
 import { stats } from '@/content/site';
 import { shareImage } from '@/lib/share-image';
+import { cn } from '@/lib/cn';
 import { PageHero } from '@/components/ui/PageHero';
 import { Container, SectionHeading } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
@@ -176,21 +177,26 @@ export default function AboutPage() {
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
             <WhatWeDoCard
+              tone="blue"
               photo="/images/services/rpo.jpg"
               photoAlt="Recruitment team working together on laptops"
               title={about.forBusinesses.title}
               intro={about.forBusinesses.intro}
+              action={{ href: '/services/', label: 'See All Services' }}
             >
               <ul className="mt-6 grid gap-2.5">
                 {about.forBusinesses.services.map((service) => (
                   <li key={service.slug}>
                     <Link
                       href={`/services/${service.slug}/`}
-                      className="group flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors max-sm:flex-col max-sm:gap-3 hover:border-white/25 hover:bg-white/[0.06]"
+                      className={cn(
+                        WHAT_WE_DO_BLOCK,
+                        'flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-3',
+                      )}
                     >
                       <span>
                         <span className="block font-semibold tracking-tight">{service.name}</span>{' '}
-                        <span className="mt-0.5 block text-[15px] text-white/60">{service.text}</span>
+                        <span className="mt-0.5 block text-[15px] text-white/75">{service.text}</span>
                       </span>
                       <CardButton seed={service.slug}>View Service</CardButton>
                     </Link>
@@ -199,14 +205,18 @@ export default function AboutPage() {
               </ul>
             </WhatWeDoCard>
             <WhatWeDoCard
+              tone="red"
               photo="/videos/learn-classroom.jpg"
               photoAlt="Learners in a classroom training session with a trainer"
               title={about.forProfessionals.title}
               intro={about.forProfessionals.text}
+              action={{ href: '/training-placement/', label: 'See All Courses' }}
             >
-              <ul className="mt-6 flex flex-wrap gap-2">
+              {/* The tracks in the same blocks as the services, two to a row so both cards end level. */}
+              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                 {tracks.map((track) => {
                   const courses = trackPrograms(track);
+                  const one = courses.length === 1;
                   return (
                     <li key={track.slug}>
                       <Link
@@ -215,22 +225,21 @@ export default function AboutPage() {
                             ? trackHref(track)
                             : `/training-placement/${courses[0]?.program.slug ?? ''}/`
                         }
-                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[14px] transition-colors hover:border-white/35 hover:bg-white/10"
+                        className={cn(WHAT_WE_DO_BLOCK, 'flex h-full flex-col justify-between gap-2')}
                       >
-                        {track.name}{' '}
-                        <span className="text-white/50">
-                          {courses.length} {courses.length === 1 ? 'Course' : 'Courses'}
+                        <span className="block font-semibold tracking-tight">{track.name}</span>{' '}
+                        <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                          <span className="text-[15px] text-white/75">
+                            {courses.length} {one ? 'Course' : 'Courses'}
+                          </span>{' '}
+                          {/* A track with one course leads straight to it. */}
+                          <CardButton seed={track.slug}>{one ? 'View Course' : 'View Courses'}</CardButton>
                         </span>
                       </Link>
                     </li>
                   );
                 })}
               </ul>
-              <div className="mt-auto pt-8">
-                <ButtonLink href="/training-placement/" variant="light" arrow>
-                  See All Courses
-                </ButtonLink>
-              </div>
             </WhatWeDoCard>
           </div>
         </Container>
@@ -670,23 +679,39 @@ function PartIntro({
   );
 }
 
-/** One of the two "What we do" cards: a photo on top, then the title, intro and the card's own content. */
+/** A block in the "What we do" cards (a staffing service or a training track): the same look in both cards. */
+const WHAT_WE_DO_BLOCK =
+  'group rounded-2xl border border-white/15 bg-white/[0.06] p-4 transition-colors hover:border-white/40 hover:bg-white/[0.12]';
+
+/**
+ * One of the two "What we do" cards, navy for businesses and wine red for individuals (.what-we-do-card in
+ * globals.css): a photo on top, then the title, intro, the card's blocks, and a button to the full list at the foot.
+ */
 function WhatWeDoCard({
+  tone,
   photo,
   photoAlt,
   title,
   intro,
+  action,
   children,
 }: {
+  tone: 'blue' | 'red';
   photo: string;
   photoAlt: string;
   title: string;
   intro: string;
+  action: { href: string; label: string };
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
-      <div className="relative h-48 overflow-hidden sm:h-56">
+    <div
+      className={cn(
+        'what-we-do-card flex flex-col overflow-hidden rounded-3xl border',
+        tone === 'red' && 'what-we-do-card-red',
+      )}
+    >
+      <div className="what-we-do-photo relative h-48 overflow-hidden sm:h-56">
         {/* eslint-disable-next-line @next/next/no-img-element -- static card photo */}
         <img
           src={photo}
@@ -696,12 +721,16 @@ function WhatWeDoCard({
           decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-ink/20 to-ink" />
       </div>
-      <div className="flex flex-1 flex-col gap-0 p-7 sm:p-8">
+      <div className="flex flex-1 flex-col p-7 sm:p-8">
         <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-        <p className="mt-2 leading-relaxed text-white/65">{intro}</p>
+        <p className="mt-2 leading-relaxed text-white/80">{intro}</p>
         {children}
+        <div className="mt-auto pt-8">
+          <ButtonLink href={action.href} variant="light" arrow>
+            {action.label}
+          </ButtonLink>
+        </div>
       </div>
     </div>
   );

@@ -1594,3 +1594,18 @@
     animation: none;
   }
 }
+
+/* ---------- About, "What we do": the two cards (WhatWeDoCard in app/about-us/page.tsx) ----------
+   In the site's own card colours (client, 23 Dec 2026): the logo navy for businesses, and for individuals the same
+   wine red as the "Careers We've Launched" card (.results-card-wine). Each photo fades out into its card. */
+.what-we-do-card {
+  background: var(--color-navy);
+  border-color: rgb(255 255 255 / 0.12);
+}
+.what-we-do-card-red {
+  background: linear-gradient(145deg, #a3151f 0%, #6d0f2a 52%, #2a0b33 100%);
+}
+.what-we-do-photo {
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
