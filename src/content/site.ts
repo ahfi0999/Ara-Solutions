@@ -71,8 +71,9 @@ export const stats: readonly Stat[] = [
 ];
 
 /**
- * The homepage hero's strip: three figures for staffing and three for training, side by side. The training side
- * has no figures from the client yet, so it names what every program includes (claims the site already makes).
+ * The homepage hero's strip: staffing figures and training points side by side, with "3 Decades" shared by both
+ * between them (heroSharedStat, from the client's sketch of 22 Dec 2026). The training side has no figures from
+ * the client yet, so it names what every program includes (claims the site already makes).
  * "1,000+ Professionals Placed" waits until the client says whether it counts staffing or training placements.
  */
 export type StatGroup = { key: 'staffing' | 'training'; title: string; stats: readonly Stat[] };
@@ -84,7 +85,6 @@ export const heroStatGroups: readonly StatGroup[] = [
     stats: [
       { value: 10000, suffix: '+', label: 'Screened Talent Profiles' },
       { value: 48, suffix: ' Hrs', label: 'To a Targeted Shortlist' },
-      { value: 30, suffix: '+', text: '3 Decades', label: "Our Founders' IT Experience" },
     ],
   },
   {
@@ -98,6 +98,14 @@ export const heroStatGroups: readonly StatGroup[] = [
     ],
   },
 ];
+
+/** Shared by staffing and training: shown between the two boxes in the hero's strip. */
+export const heroSharedStat: Stat = {
+  value: 30,
+  suffix: '+',
+  text: '3 Decades',
+  label: "Our Founders' IT Experience",
+};
 
 /** A phone line: the number as shown, its tel: link and its WhatsApp number. */
 export type ContactLine = { phone: string; phoneHref: string; whatsapp: string };
