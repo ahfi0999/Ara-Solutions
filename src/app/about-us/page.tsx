@@ -38,6 +38,7 @@ import { Figure } from '@/components/motion/primitives';
 import { Faq } from '@/components/home/Faq';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { CardButton } from '@/components/ui/CardButton';
+import { AraBridge } from '@/components/visuals/AraBridge';
 import { CardNumber } from '@/components/motion/CardNumber';
 
 export const metadata: Metadata = {
@@ -135,15 +136,21 @@ export default function AboutPage() {
       {/* 2. About ARA Solutions */}
       <section className="py-20 sm:py-28">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <SectionHeading
-            align="left"
-            eyebrow="Who we are"
-            title={
-              <>
-                About <em>ARA Solutions</em>
-              </>
-            }
-          />
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="Who we are"
+              title={
+                <>
+                  About <em>ARA Solutions</em>
+                </>
+              }
+            />
+            {/* Wide screens: ARA between businesses and learners fills the space under the heading. */}
+            <Reveal className="mt-14 hidden lg:block" delay={0.15}>
+              <AraBridge />
+            </Reveal>
+          </div>
           <div className="space-y-5 text-lg leading-relaxed text-muted lg:pt-10">
             {about.story.map((paragraph, index) => (
               <p key={paragraph.slice(0, 24)} className={index === 0 ? 'text-xl text-text' : undefined}>
@@ -500,18 +507,18 @@ export default function AboutPage() {
                         // it fits a third of a phone screen.
                         const [number, unit] = metric.value.split(/ (.+)/);
                         return (
-                        <div key={metric.label} className="min-w-0 rounded-2xl bg-canvas p-3 sm:p-4">
-                          <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                            <Figure value={number} />
-                            {unit && (
-                              <>
-                                {' '}
-                                <span className="text-base font-semibold sm:text-xl">{unit}</span>
-                              </>
-                            )}
-                          </dd>
-                          <dt className="mt-1 text-[13px] leading-snug text-muted">{metric.label}</dt>
-                        </div>
+                          <div key={metric.label} className="min-w-0 rounded-2xl bg-canvas p-3 sm:p-4">
+                            <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                              <Figure value={number} />
+                              {unit && (
+                                <>
+                                  {' '}
+                                  <span className="text-base font-semibold sm:text-xl">{unit}</span>
+                                </>
+                              )}
+                            </dd>
+                            <dt className="mt-1 text-[13px] leading-snug text-muted">{metric.label}</dt>
+                          </div>
                         );
                       })}
                     </dl>

@@ -26,6 +26,11 @@ export const about = {
     'Our Founders Bring 30 Years of Combined Experience in the IT Industry. They Know What Employers Look for, and That Shapes Everything We Do.',
     'We Believe Learning Is the Surest Way to Grow as Technology Keeps Changing. We Support Our Clients and Learners at Every Step, from the First Conversation to the First Day on the Job.',
   ],
+  /** The picture beside the story on wide screens (AraBridge): ARA between the two sides it serves. */
+  bridge: {
+    businesses: { title: 'Businesses', text: 'Hire the Right People' },
+    learners: { title: 'Learners', text: 'Build Careers in IT' },
+  },
   forBusinesses: {
     title: 'For Businesses: Staffing and Recruitment',
     intro: 'We Provide IT and Non-IT Talent Through the Model That Suits You.',
