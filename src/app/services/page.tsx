@@ -10,10 +10,12 @@ import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
 import { EngagementComparison, ServiceCards } from '@/components/services/ServiceSections';
 import { RoleGroups } from '@/components/home/HomeSections';
 import { Clientele } from '@/components/home/Clientele';
+import { HiringResults } from '@/components/home/Results';
 import { WhyAra } from '@/components/home/WhyAra';
 import { HiringFlow } from '@/components/home/HiringFlow';
 import { Faq } from '@/components/home/Faq';
 import { ClosingCta } from '@/components/home/ClosingCta';
+import { Later } from '@/components/ui/Later';
 
 export const metadata: Metadata = {
   ...seoFor('/services/'),
@@ -105,6 +107,10 @@ export default function ServicesPage() {
       </section>
 
       <Clientele alumni={false} className="border-t border-line" />
+      {/* Drawn only when it nears the screen (Later), so its endless motion costs nothing until then. */}
+      <Later className="[--cv-h:1290px] sm:[--cv-h:1101px] lg:[--cv-h:853px]">
+        <HiringResults />
+      </Later>
       <WhyAra />
       <HiringFlow />
       <EngagementComparison highlight="none" />

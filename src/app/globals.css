@@ -963,10 +963,11 @@
   }
 }
 
-/* ---------- Home "Results" block (ResultsSplit) ----------
-   Two cards, navy for businesses and wine for individuals, joined on wide screens by the ARA core (a pulsing ARA
-   disc with light flowing out to both cards). A light slowly runs round each card's edge, a faint scan line
-   passes down it, and its bars fill as it rises in. Reduced motion: all still, bars full. */
+/* ---------- "Results" cards (components/home/Results.tsx) ----------
+   Navy for businesses and wine for individuals: each full card alone on the Staffing or Training page, and a short
+   version of both on the home page, joined on wide screens by the ARA core (a pulsing ARA disc with light flowing
+   out to both cards). A light slowly runs round each card's edge, a faint scan line passes down it, and its bars
+   fill as it rises in. Reduced motion: all still, bars full. */
 .results-card {
   --results-accent: #a9b3ff;
   --results-line: rgb(169 179 255 / 0.18);
@@ -1098,6 +1099,13 @@
 .reveal[data-revealed] .results-bar > span {
   transform: none;
   transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0s);
+}
+/* The full card's figures side by side (laptops), every column with a bar: each bar sits at the foot of its column,
+   so the bars line up (ResultsRows alignBars). */
+@media (width >= 64rem) {
+  .results-bars-aligned .results-bar {
+    margin-top: auto;
+  }
 }
 .results-chip {
   border: 1px solid rgb(255 255 255 / 0.22);

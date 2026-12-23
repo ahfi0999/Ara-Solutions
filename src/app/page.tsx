@@ -11,7 +11,8 @@ import { WhyAra } from '@/components/home/WhyAra';
 import { ProgramShowcase } from '@/components/home/ProgramShowcase';
 import { Journey } from '@/components/home/Journey';
 import { ProgramFinder } from '@/components/home/ProgramFinder';
-import { AudienceBand, ResultsSplit, TrainingPillars } from '@/components/home/AudienceSections';
+import { AudienceBand, TrainingPillars } from '@/components/home/AudienceSections';
+import { ResultsSplit } from '@/components/home/Results';
 import { FaqTabs } from '@/components/home/FaqTabs';
 import { AudienceSwitch } from '@/components/home/AudienceSwitch';
 import { ClosingCta } from '@/components/home/ClosingCta';
@@ -104,7 +105,7 @@ export default function HomePage() {
       </Later>
 
       {/* ── Results and questions, for both ── */}
-      <Later className="[--cv-h:2560px] sm:[--cv-h:1900px] lg:[--cv-h:1300px]">
+      <Later className="[--cv-h:1238px] sm:[--cv-h:1152px] lg:[--cv-h:789px]">
         <ResultsSplit />
       </Later>
       <Later className="[--cv-h:1248px] sm:[--cv-h:1074px] lg:[--cv-h:988px]">
