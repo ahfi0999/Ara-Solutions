@@ -19,7 +19,11 @@ export function SmoothScroll() {
       // Lenis already honours the page's scroll-padding-top / scroll-margin-top, so no extra offset here.
       anchors: true,
       stopInertiaOnNavigate: true,
-      // Let nested scroll areas (dialogs, mobile menu) scroll natively.
+      // A scroll area in the page (the FAQ's question list and answer board) scrolls while it can, then the page
+      // takes over. Never mark one data-lenis-prevent: that also stops the page at the area's end (Lenis gives it
+      // overscroll-behavior: contain), so the page could not be scrolled past the FAQ (fixed 23 Dec 2026).
+      allowNestedScroll: true,
+      // Windows over the page (dialogs, the mobile menu, the chat panel) scroll on their own and keep the page still.
       prevent: (node) => node.closest('dialog, #mobile-menu, [data-lenis-prevent]') !== null,
     });
     // Smooth jumps to a section (a "#section" link, the audience switch):

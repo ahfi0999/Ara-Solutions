@@ -187,10 +187,7 @@ export function FaqClassroom({
           </filter>
         </svg>
       )}
-      <div
-        data-lenis-prevent
-        className="lg:-mx-3 lg:h-full lg:overflow-y-auto lg:px-3 lg:[mask-image:linear-gradient(to_bottom,transparent,black_14px,black_calc(100%-36px),transparent)] lg:[scrollbar-color:rgb(13_17_80/0.18)_transparent] lg:[scrollbar-width:thin]"
-      >
+      <div className="lg:-mx-3 lg:h-full lg:overflow-y-auto lg:px-3 lg:[mask-image:linear-gradient(to_bottom,transparent,black_14px,black_calc(100%-36px),transparent)] lg:[scrollbar-color:rgb(13_17_80/0.18)_transparent] lg:[scrollbar-width:thin]">
         <ol className="divide-y divide-line border-y border-line">
           {items.map((item, index) => {
             const open = index === active;
@@ -307,7 +304,6 @@ export function FaqClassroom({
                   aria-live="polite"
                   aria-label="Answer"
                   style={CORK}
-                  data-lenis-prevent
                   className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-[2px] px-8 pb-6 pt-7 shadow-[inset_0_3px_10px_rgb(60_28_5/0.45),inset_0_0_0_1px_rgb(60_28_5/0.35)] [scrollbar-width:none]"
                 >
                   <AnimatePresence mode="wait" initial={false}>
@@ -339,7 +335,6 @@ export function FaqClassroom({
                     aria-live="polite"
                     aria-label="Answer"
                     style={SLATE}
-                    data-lenis-prevent
                     className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden rounded-[2px] px-10 pb-7 pt-8 text-white shadow-[inset_0_3px_10px_rgb(0_0_0/0.55),inset_0_0_0_1px_rgb(0_0_0/0.4)] [scrollbar-width:none]"
                   >
                     <EraserHaze />
