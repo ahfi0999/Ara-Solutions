@@ -259,10 +259,13 @@ export const trainingPillars = [
 ] as const;
 
 /**
- * The home page's Results block: the wording from the client's design (Dec 2026), in ARA Title Case. Each hiring
+ * The Results cards: the wording from the client's design (Dec 2026), in ARA Title Case. The full cards sit on the
+ * Staffing and Training pages; the home page shows a short version (each number with its label only). Each hiring
  * row takes its number from its case study in records.ts (caseId), so the figure is always the real one.
  */
 export const resultsCopy = {
+  /** The home page's short individuals card: the label under each number. */
+  short: { placed: 'Professionals Placed', courses: 'Courses', tracks: 'Career Tracks' },
   businesses: [
     {
       caseId: 'rpo-healthcare',

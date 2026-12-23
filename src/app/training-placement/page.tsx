@@ -17,6 +17,7 @@ import { ProgramExplorer } from '@/components/home/ProgramExplorer';
 import { ProgramFinder } from '@/components/home/ProgramFinder';
 import { ClosingCta } from '@/components/home/ClosingCta';
 import { AlumniMarquee } from '@/components/home/AlumniMarquee';
+import { TrainingResults } from '@/components/home/Results';
 import { mixedStories } from '@/content/testimonials';
 import { Journey } from '@/components/home/Journey';
 import { Faq } from '@/components/home/Faq';
@@ -161,8 +162,8 @@ export default function TrainingPlacementPage() {
         </div>
       </PageHero>
 
-      {/* Training tracks */}
-      <section className="py-16 sm:py-20">
+      {/* Training tracks ("Explore Tracks" in the Results card leads here) */}
+      <section id="tracks" className="py-16 sm:py-20">
         <Container>
           {/* On phones this heading peeks into the first screen under the short top section, so it shows at once. */}
           <SectionHeading
@@ -231,7 +232,10 @@ export default function TrainingPlacementPage() {
                       ai: '—',
                     };
                     return (
-                      <tr key={track.slug} className="border-b border-line last:border-0 max-md:flex max-md:flex-col max-md:p-5">
+                      <tr
+                        key={track.slug}
+                        className="border-b border-line last:border-0 max-md:flex max-md:flex-col max-md:p-5"
+                      >
                         <th scope="row" className="p-5 max-md:-order-1 max-md:block max-md:p-0">
                           <Link href={trackLink(track)} className="group flex items-center gap-3">
                             <span className={cn('size-2 shrink-0 rounded-full', trackAccent(track).dot)} />
@@ -329,7 +333,9 @@ export default function TrainingPlacementPage() {
             <SectionHeading eyebrow="Careers" title={page.careers.title} intro={page.careers.intro} />
             <SalaryTable caption={page.careers.title} salaries={page.careers.salaries} />
             <p className="mt-4 text-sm text-faint">{page.careers.salaryNote}</p>
-            <h3 className="mt-14 text-center text-xl font-semibold tracking-tight">{page.careers.pathTitle}</h3>
+            <h3 className="mt-14 text-center text-xl font-semibold tracking-tight">
+              {page.careers.pathTitle}
+            </h3>
             <PathSteps steps={page.careers.path} />
           </Container>
         </section>
@@ -405,6 +411,9 @@ export default function TrainingPlacementPage() {
       </Later>
       <Later className="[--cv-h:1332px] sm:[--cv-h:891px] lg:[--cv-h:660px]">
         <WhyAra title={page.benefits.title} items={page.benefits.items} />
+      </Later>
+      <Later className="[--cv-h:1335px] sm:[--cv-h:1050px] lg:[--cv-h:904px]">
+        <TrainingResults />
       </Later>
       <Later className="[--cv-h:696px] sm:[--cv-h:760px] lg:[--cv-h:760px]">
         <AlumniMarquee className="border-b border-line bg-paper" stories={mixedStories()} />
