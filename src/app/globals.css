@@ -1287,3 +1287,143 @@
     transform: none;
   }
 }
+
+/* Hero strip: the shared "3 Decades" box (SharedStat) is joined to the staffing box (blue) and the training box (red)
+   by a line across the gap (--hero-gap): up and down when the boxes are stacked, left and right side by side (xl, 1280px and wider).
+   A small light runs along each line, out from the shared box; it stops with the hero's other motion when the hero
+   is off screen (data-paused). Reduced motion: lines only. */
+.hero-shared {
+  position: relative;
+}
+.hero-shared::before,
+.hero-shared::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: var(--hero-gap);
+  margin-left: -1px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.hero-shared::before {
+  bottom: 100%;
+  background: linear-gradient(to top, rgb(169 177 255 / 0.25), rgb(169 177 255 / 0.9));
+}
+.hero-shared::after {
+  top: 100%;
+  background: linear-gradient(to bottom, rgb(255 150 156 / 0.25), rgb(255 150 156 / 0.9));
+}
+.hero-light {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: 2.4s linear infinite;
+}
+.hero-light-staffing {
+  bottom: 100%;
+  background: #dfe3ff;
+  box-shadow: 0 0 10px #6f86ff;
+  animation-name: hero-light-up;
+}
+.hero-light-training {
+  top: 100%;
+  background: #ffd6da;
+  box-shadow: 0 0 10px var(--color-brand);
+  animation-name: hero-light-down;
+  animation-delay: 1.2s;
+}
+@media (width >= 80rem) {
+  .hero-shared::before,
+  .hero-shared::after {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    width: var(--hero-gap);
+    height: 2px;
+    margin: -1px 0 0;
+  }
+  .hero-shared::before {
+    right: 100%;
+    background: linear-gradient(to left, rgb(169 177 255 / 0.25), rgb(169 177 255 / 0.9));
+  }
+  .hero-shared::after {
+    left: 100%;
+    background: linear-gradient(to right, rgb(255 150 156 / 0.25), rgb(255 150 156 / 0.9));
+  }
+  .hero-light {
+    top: 50%;
+    bottom: auto;
+    margin: -3px 0 0;
+  }
+  .hero-light-staffing {
+    left: auto;
+    right: 100%;
+    animation-name: hero-light-left;
+  }
+  .hero-light-training {
+    left: 100%;
+    animation-name: hero-light-right;
+  }
+}
+@keyframes hero-light-up {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(-1 * var(--hero-gap)));
+    opacity: 0;
+  }
+}
+@keyframes hero-light-down {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(var(--hero-gap));
+    opacity: 0;
+  }
+}
+@keyframes hero-light-left {
+  from {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(-1 * var(--hero-gap)));
+    opacity: 0;
+  }
+}
+@keyframes hero-light-right {
+  from {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(var(--hero-gap));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-light {
+    display: none;
+  }
+}

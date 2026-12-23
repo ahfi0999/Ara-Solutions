@@ -3,11 +3,18 @@
 import { motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { BriefcaseBusiness, GraduationCap } from 'lucide-react';
-import { heroStatGroups, site } from '@/content/site';
+import { heroSharedStat, heroStatGroups, site, type StatGroup } from '@/content/site';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Section';
 import { EnquiryButton } from '@/components/enquiry/EnquiryProvider';
-import { CountUp, EASE, Magnetic, RiseWords, useOnScreen, useReducedMotionSafe } from '@/components/motion/primitives';
+import {
+  CountUp,
+  EASE,
+  Magnetic,
+  RiseWords,
+  useOnScreen,
+  useReducedMotionSafe,
+} from '@/components/motion/primitives';
 import { TalentOrbit } from '@/components/visuals/TalentOrbit';
 import { HeroNetwork } from '@/components/visuals/HeroNetwork';
 import { MediaBackground } from '@/components/motion/MediaBackground';
@@ -33,6 +40,61 @@ const STAT_TONES = {
     icon: 'text-[#ffb3b7]',
   },
 } as const;
+
+/** One of the two stat boxes: staffing (two figures) or training (three points). */
+function StatBox({ group }: { group: StatGroup }) {
+  const tone = STAT_TONES[group.key];
+  return (
+    <div className={cn('rounded-2xl border px-5 py-4 backdrop-blur sm:px-7 sm:py-5 xl:px-5', tone.box)}>
+      <p className="flex items-center gap-2 text-[13px] font-medium text-white/75">
+        <tone.Icon aria-hidden className={cn('size-4', tone.icon)} />
+        {group.title}
+      </p>
+      <dl
+        className={cn(
+          'mt-2.5 grid gap-x-4 sm:gap-x-6 xl:gap-x-4',
+          group.stats.length === 2 ? 'grid-cols-2' : 'grid-cols-3',
+        )}
+      >
+        {group.stats.map((stat) => (
+          <div key={stat.label} className="flex min-w-0 flex-col gap-1">
+            <dt className="order-2 text-[12px] leading-snug text-white/55 sm:text-[13px]">{stat.label}</dt>
+            <dd className="order-1 text-lg font-semibold leading-tight tracking-tight sm:text-2xl xl:text-[22px] min-[100rem]:text-[26px]">
+              {stat.text ?? <CountUp value={stat.value} suffix={stat.suffix} />}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/**
+ * "3 Decades", shared by staffing and training (the client's sketch, 22 Dec 2026): a third box between the two, in
+ * both of their colours, joined to each by a line with a small light running out to it (.hero-shared in
+ * globals.css): left and right side by side, up and down when the boxes are stacked.
+ */
+function SharedStat() {
+  return (
+    <div className="hero-shared mx-auto flex w-full max-w-[17rem] flex-col items-center justify-center rounded-2xl border border-white/25 bg-[linear-gradient(135deg,rgb(64_76_220/0.4),rgb(229_35_45/0.42))] px-4 py-4 text-center shadow-[0_14px_34px_-18px_rgb(140_60_180/0.75)] backdrop-blur sm:py-5 xl:max-w-none">
+      <span aria-hidden className="hero-light hero-light-staffing" />
+      <span aria-hidden className="hero-light hero-light-training" />
+      <p className="flex items-center gap-1.5 text-[13px] font-medium text-white/75">
+        <BriefcaseBusiness aria-hidden className="size-4 text-[#a9b1ff]" />
+        <GraduationCap aria-hidden className="size-4 text-[#ffb3b7]" />
+        For Both
+      </p>
+      <dl className="mt-2.5 flex flex-col items-center gap-1">
+        <dt className="order-2 text-balance text-[12px] leading-snug text-white/60 sm:text-[13px] xl:max-w-[8.5rem]">
+          {heroSharedStat.label}
+        </dt>
+        <dd className="order-1 whitespace-nowrap text-lg font-semibold leading-tight tracking-tight sm:text-2xl xl:text-[22px] min-[100rem]:text-[26px]">
+          {heroSharedStat.text}
+        </dd>
+      </dl>
+    </div>
+  );
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -118,34 +180,16 @@ export function Hero() {
       </Container>
 
       <Container className="mt-16 sm:mt-20">
-        {/* Staffing and training as two separate boxes, side by side (stacked on phones and tablets). */}
-        <div data-hero-stats className="rise-in grid gap-3 lg:grid-cols-2 lg:gap-4" style={rise(0.6)}>
-          {heroStatGroups.map((group) => {
-            const tone = STAT_TONES[group.key];
-            return (
-              <div
-                key={group.key}
-                className={cn('rounded-2xl border px-5 py-4 backdrop-blur sm:px-7 sm:py-5', tone.box)}
-              >
-                <p className="flex items-center gap-2 text-[13px] font-medium text-white/75">
-                  <tone.Icon aria-hidden className={cn('size-4', tone.icon)} />
-                  {group.title}
-                </p>
-                <dl className="mt-2.5 grid grid-cols-3 gap-x-4 sm:gap-x-6">
-                  {group.stats.map((stat) => (
-                    <div key={stat.label} className="flex min-w-0 flex-col gap-1">
-                      <dd className="order-1 text-lg font-semibold leading-tight tracking-tight sm:text-2xl lg:text-xl xl:text-[26px]">
-                        {stat.text ?? <CountUp value={stat.value} suffix={stat.suffix} />}
-                      </dd>
-                      <dt className="order-2 text-[12px] leading-snug text-white/55 sm:text-[13px]">
-                        {stat.label}
-                      </dt>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            );
-          })}
+        {/* Staffing and training as two separate boxes, side by side on screens 1280px and wider (stacked below that, where the training words would not fit), with the
+            shared "3 Decades" box between them, joined to both. The two side boxes are always the same width. */}
+        <div
+          data-hero-stats
+          className="rise-in grid gap-[var(--hero-gap)] [--hero-gap:1.25rem] xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          style={rise(0.6)}
+        >
+          <StatBox group={heroStatGroups[0]} />
+          <SharedStat />
+          <StatBox group={heroStatGroups[1]} />
         </div>
       </Container>
       {/* Background: drifting aurora, moving talent network, cursor light. Last in the hero's markup (it sits
