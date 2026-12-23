@@ -162,3 +162,9 @@ export const navigation: NavEntry[] = [
 ];
 
 export const isGroup = (entry: NavEntry): entry is NavGroup => 'items' in entry;
+
+/**
+ * The site footer's last link under Staffing and under Training & Placement, to the full list (client, 23 Dec
+ * 2026). The header menus keep the longer names (each group's `footer` above).
+ */
+export const footerMoreLabel = 'View More';
