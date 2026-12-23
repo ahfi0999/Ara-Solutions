@@ -1435,3 +1435,162 @@
     display: none;
   }
 }
+
+/* About page: ARA between businesses and learners (AraBridge), under "About ARA Solutions" on wide screens.
+   One 2.8s cycle shared by every part, so they stay in step: ARA pulses as two lights set off along the lines,
+   each light reaches its side at 62%, and that side's ring spreads out as it arrives. The lights travel by
+   transform only. Off screen it pauses (data-paused); reduced motion: lines and circles only. */
+.ara-bridge-link {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+}
+.ara-bridge-link-navy {
+  background: linear-gradient(90deg, rgb(46 58 190 / 0.85), rgb(79 107 255 / 0.3));
+}
+.ara-bridge-link-red {
+  background: linear-gradient(90deg, rgb(229 35 45 / 0.3), rgb(229 35 45 / 0.85));
+}
+/* A light travels a line: the runner spans the line and slides along it by its own length, carrying the dot. */
+.ara-bridge-runner {
+  position: absolute;
+  inset: 0;
+}
+.ara-bridge-runner::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #fff;
+}
+.ara-bridge-to-left {
+  animation: ara-bridge-to-left 2.8s linear infinite;
+}
+.ara-bridge-to-left::before {
+  right: 0;
+  box-shadow:
+    0 0 0 2px rgb(79 107 255 / 0.9),
+    0 0 14px 2px rgb(79 107 255 / 0.8);
+}
+.ara-bridge-to-right {
+  animation: ara-bridge-to-right 2.8s linear infinite;
+}
+.ara-bridge-to-right::before {
+  left: 0;
+  box-shadow:
+    0 0 0 2px rgb(229 35 45 / 0.9),
+    0 0 14px 2px rgb(229 35 45 / 0.75);
+}
+@keyframes ara-bridge-to-left {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+@keyframes ara-bridge-to-right {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+.ara-bridge-side-navy {
+  background: linear-gradient(150deg, var(--color-ink-2), var(--color-ink));
+  box-shadow: 0 12px 28px -12px rgb(46 58 190 / 0.7);
+  --ara-bridge-ring: rgb(79 107 255 / 0.75);
+}
+.ara-bridge-side-red {
+  background: linear-gradient(150deg, #f0444d, #a3151f);
+  box-shadow: 0 12px 28px -12px rgb(229 35 45 / 0.65);
+  --ara-bridge-ring: rgb(229 35 45 / 0.7);
+}
+.ara-bridge-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--ara-bridge-ring);
+  opacity: 0;
+  animation: ara-bridge-ping 2.8s ease-out infinite;
+}
+@keyframes ara-bridge-ping {
+  0%,
+  60% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+.ara-bridge-pulse {
+  position: absolute;
+  inset: 12px;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(79 107 255 / 0.6);
+  opacity: 0;
+  animation: ara-bridge-pulse 2.8s ease-out infinite;
+}
+.ara-bridge-pulse-red {
+  border-color: rgb(229 35 45 / 0.55);
+  animation-delay: 0.18s;
+}
+@keyframes ara-bridge-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  45%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.ara-bridge-orbit {
+  animation: spin 12s linear infinite;
+}
+.ara-bridge-disc {
+  position: relative;
+  box-shadow:
+    0 10px 30px -8px rgb(13 17 80 / 0.35),
+    0 0 0 1px rgb(13 17 80 / 0.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ara-bridge-runner,
+  .ara-bridge-ping,
+  .ara-bridge-pulse {
+    display: none;
+  }
+  .ara-bridge-orbit {
+    animation: none;
+  }
+}
