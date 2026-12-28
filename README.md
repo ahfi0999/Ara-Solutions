@@ -31,7 +31,21 @@ Build settings are in `amplify.yml` at the repository root.
 | `dev` | Development | automatically on every push |
 | `main` | Live website (arasolutions.in) | automatically on every push |
 
-Normal flow: work and test on `dev` → bring the same change to `main` to go live. These are the only two branches.
+These are the only two branches. Never create others (no feature branches).
+
+### Releasing a change (pull request from `dev` into `main`)
+
+1. Work and test locally, then commit on `dev` and push it. The dev site updates.
+2. Open a pull request on GitHub **from `dev` into `main`**, with a short note in plain words saying what changed:
+   `gh pr create --base main --head dev --title "…" --body "…"`
+3. Merge it with **Create a merge commit** (`gh pr merge --merge`). Main updates and Amplify puts the change live in a
+   few minutes. Do not use squash or rebase: they give `main` copies of the commits instead of the commits themselves,
+   so `dev` and `main` drift apart and the next pull request lists old changes again.
+4. Check the live site.
+
+Each release is one pull request, so every change to the live site has its own page under **Pull requests → Closed**.
+Until December 2026 releases were copied straight onto `main` (cherry-picked). On 28 Dec 2026 `main` was merged into
+`dev` once without changing any file (`git merge -s ours origin/main`), so both branches share one history from then on.
 
 **Environment variables** are set per branch in the Amplify console (App settings → Environment variables),
 never committed to Git. The build copies them into `.env.production` so the server routes can read them:
