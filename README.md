@@ -6,8 +6,8 @@ Website for ARA Solutions, covering both sides of the business with the same str
 - **Services** (IT & non-IT staffing): Corp-to-Corp, Fulltime Staffing, RPO, International Consulting
 - **Training & Placement**: Salesforce, ServiceNow, AI & Machine Learning, Agentic AI, Cybersecurity, Full Stack with AI
 
-URLs match the original site (`/services/rpo/`, `/training-placement/servicenow/`, `/company/about/` ...), so existing
-links and search rankings carry over.
+URLs match the original site (`/services/rpo/`, `/training-placement/servicenow/` ...), so existing links and search
+rankings carry over. The About page is now `/about-us/`; the old `/company/...` links redirect to it.
 
 Built with **Next.js 15** (App Router, kept on 15 because AWS Amplify Hosting officially supports up to 15), **React 19**, **TypeScript**, **Tailwind CSS v4**, **Motion** and **Lucide** icons.
 
@@ -91,7 +91,7 @@ Its page, menu entries, enquiry option and sitemap entry are generated automatic
 ```
 src/
   app/                  routes: home, services/[slug], training-placement, training-placement/[slug],
-                        company/about (also Our Approach and Case Studies), careers, contact, privacy,
+                        about-us (also Our Approach and Case Studies), careers, contact, privacy,
                         api/enquiry, sitemap, robots, opengraph-image, not-found
   content/              all site content (single source of truth)
   components/
